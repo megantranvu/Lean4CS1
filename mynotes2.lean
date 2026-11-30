@@ -102,6 +102,7 @@ def myMap {α β : Type} (f : α → β) : List α → List β
 -- multiset is a set with multiplicity
 -- so bag is like unordered list
 
+<<<<<<< Updated upstream
 -- Semi-ring is a set with addition and multiplication (but no subtraction)
 -- &Truth startup does software verification
 
@@ -135,3 +136,7 @@ def myMap {α β : Type} (f : α → β) : List α → List β
 -- tactics are like proof shortcuts, they can be used to prove propositions
 -- look over E17
 -- a binary relation is any subset of the product set (could be empty, strict subset, full relation)
+=======
+-- a Semi-ring is a set with addition and multiplication (but no subtraction)
+-- &Truth startup does software verification
+>>>>>>> Stashed changes
