@@ -102,7 +102,6 @@ def myMap {α β : Type} (f : α → β) : List α → List β
 -- multiset is a set with multiplicity
 -- so bag is like unordered list
 
-<<<<<<< Updated upstream
 -- Semi-ring is a set with addition and multiplication (but no subtraction)
 -- &Truth startup does software verification
 
@@ -136,7 +135,54 @@ def myMap {α β : Type} (f : α → β) : List α → List β
 -- tactics are like proof shortcuts, they can be used to prove propositions
 -- look over E17
 -- a binary relation is any subset of the product set (could be empty, strict subset, full relation)
-=======
 -- a Semi-ring is a set with addition and multiplication (but no subtraction)
 -- &Truth startup does software verification
->>>>>>> Stashed changes
+
+
+-- 11/30
+-- first order logic vs higher order logic:
+-- first order logic quantifies over sets
+-- higher order logic can quantify over functions and predicates too
+
+-- moving into relations (like relational database)
+
+inductive Dog
+| A
+| B
+| C
+| D
+| E
+
+open Dog
+
+def Friendly (d : Dog) : Prop := -- the Friendly predicate is a function that takes a Dog and returns a Prop
+  d = A ∨ d = E
+
+def Friendly' : Dog → Prop := -- different way to write same predicate
+  fun (d : Dog) => (d = A ∨ d = E)
+
+theorem FriendlyA : Friendly A :=
+  Or.inl rfl
+
+theorem NotFriendlyB : ¬ Friendly B :=
+  fun (h : Friendly B) => match h with
+  | Or.inl h => nomatch h
+  | Or.inr h => nomatch h
+
+def White (d : Dog) : Prop :=
+  d = A ∨ d = C
+
+theorem WhiteA : White A :=
+  Or.inl rfl
+
+def FriendlyAndWhite (d : Dog) : Prop :=
+  Friendly d ∧ White d
+
+theorem FriendlyAndWhiteA : FriendlyAndWhite A :=
+  And.intro FriendlyA WhiteA
+
+-- read set theory chap
+-- really study the table
+-- practice how to write Set complement in Lean
+-- skim over relations chap
+-- software foundations book series by a guy from UPenn, 6-7 vols
