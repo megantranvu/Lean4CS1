@@ -75,6 +75,7 @@
 - [Theory, Implementation, and Proof](./FPCourse/ClassNotes/E15_Theory_Impl_Proof.md)
 - [Graph Folds and Specification Validation](./FPCourse/ClassNotes/E16_GraphFold.md)
 - [Sets](./FPCourse/ClassNotes/E17_Sets.md)
+- [Sets: Library Proof Supplement](./FPCourse/ClassNotes/E17_Sets_LibraryProofs.md)
 - [Relations](./FPCourse/ClassNotes/E18_Relations.md)
 
 ---
