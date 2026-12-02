@@ -77,6 +77,7 @@
 - [Sets](./FPCourse/ClassNotes/E17_Sets.md)
 - [Sets: Library Proof Supplement](./FPCourse/ClassNotes/E17_Sets_LibraryProofs.md)
 - [Sets: Tactic Mode](./FPCourse/ClassNotes/E17_Sets_TacticMode.md)
+- [Introduction to Relations](./FPCourse/ClassNotes/E18_Intro_Relations.md)
 - [Relations](./FPCourse/ClassNotes/E18_Relations.md)
 
 ---

@@ -28,7 +28,9 @@ abbrev Rel (α β : Type*) := α → β → Prop
 -- Example relations:
 def divides : Rel Nat Nat := fun m n => ∃ k, n = m * k
 def sameLength : Rel (List α) (List β) := fun xs ys => xs.length = ys.length
-def lePair : Rel Nat Nat := (· ≤ ·)
+abbrev  lePair : Rel Nat Nat := (· ≤ ·)
+
+example : lePair 2 3 := by decide
 
 -- Membership in a relation:
 example : divides 3 12 := ⟨4, rfl⟩
