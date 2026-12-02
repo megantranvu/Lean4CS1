@@ -186,3 +186,33 @@ theorem FriendlyAndWhiteA : FriendlyAndWhite A :=
 -- practice how to write Set complement in Lean
 -- skim over relations chap
 -- software foundations book series by a guy from UPenn, 6-7 vols
+
+-- 12/2
+-- relation is predicate on pairs of elements from sets
+-- properties of relations:
+-- single valued (each element maps to at most one element)
+
+-- diff between abbrev and def:
+-- abbrev is like a type alias, it doesn't create a new type
+-- def creates a new definition, which can be used to define functions or predicates
+
+-- take a look at E17 sets tactic mode
+-- what is term mode vs tactic mode
+-- what is the power of decide
+
+inductive Person where
+| Tom
+| Mary
+| Joe
+| Lu
+
+open Person
+
+inductive ID : Person → Nat → Prop where
+| J1 : ID Joe 1
+| M2 : ID Mary 2
+| T3 : ID Tom 3
+| J4 : ID Joe 4
+
+example : ¬ (ID Joe 3) :=
+  fun h => nomatch h
