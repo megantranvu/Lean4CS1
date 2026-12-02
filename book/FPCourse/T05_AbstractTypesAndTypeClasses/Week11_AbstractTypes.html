@@ -1,0 +1,675 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Abstract Types - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-e45a8380.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-8d7b9f98.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">-- FPCourse/T05_AbstractTypesAndTypeClasses/Week11_AbstractTypes.lean
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Option.Basic
+</code></pre>
+<h1 id="abstract-types"><a class="header" href="#abstract-types">Abstract Types</a></h1>
+<h2 id="abstraction-via-type-classes"><a class="header" href="#abstraction-via-type-classes">Abstraction via type classes</a></h2>
+<p>An <em>abstract type</em> presents an interface — a collection of operations
+with specified types — while hiding the implementation.  Callers program
+against the interface; the implementation can change without affecting
+callers.</p>
+<p>In Lean, type classes express abstract types.  A class declaration is an
+interface.  An instance declaration is an implementation.  Laws stated in
+the class are the <em>specification</em>: propositions that every implementation
+must satisfy.</p>
+<p>The connection to Week 10: the specification for <code>Dict</code> is relational.
+A dictionary is a partial function — a relation where each key maps to
+at most one value.  The laws of <code>Dict</code> are laws of partial functions.</p>
+<pre><code class="language-lean">namespace Week11
+</code></pre>
+<h2 id="111--the-dict-interface"><a class="header" href="#111--the-dict-interface">11.1  The Dict interface</a></h2>
+<p>A dictionary maps keys to values.  Operations: empty dict, insert,
+lookup, and delete.</p>
+<pre><code class="language-lean">class Dict (d : Type → Type → Type) where
+  empty  : d k v
+  insert : k → v → d k v → d k v
+  lookup : [DecidableEq k] → k → d k v → Option v
+  delete : [DecidableEq k] → k → d k v → d k v
+</code></pre>
+<h2 id="112--laws-the-specification-for-dict"><a class="header" href="#112--laws-the-specification-for-dict">11.2  Laws: the specification for Dict</a></h2>
+<p>The laws below are propositions that every <code>Dict</code> implementation must
+satisfy.  They define what it MEANS to be a dictionary.</p>
+<p>These are relational specifications in the sense of Week 10: they
+describe how the abstract state (a partial function from keys to values)
+changes under each operation.</p>
+<pre><code class="language-lean">class LawfulDict (d : Type → Type → Type) [DecidableEq k] extends Dict d where
+  lookup_empty  : ∀ (key : k), lookup key (empty : d k v) = none
+  lookup_insert_same : ∀ (key : k) (val : v) (m : d k v),
+      lookup key (insert key val m) = some val
+  lookup_insert_diff : ∀ (k1 k2 : k) (val : v) (m : d k v),
+      k1 ≠ k2 → lookup k1 (insert k2 val m) = lookup k1 m
+  lookup_delete_same : ∀ (key : k) (m : d k v),
+      lookup key (delete key m) = none
+  lookup_delete_diff : ∀ (k1 k2 : k) (m : d k v),
+      k1 ≠ k2 → lookup k1 (delete k2 m) = lookup k1 m
+</code></pre>
+<h2 id="113--association-list-implementation"><a class="header" href="#113--association-list-implementation">11.3  Association list implementation</a></h2>
+<p>An association list stores key-value pairs in a list.</p>
+<pre><code class="language-lean">def AList (k v : Type) := List (k × v)
+
+def AList.empty : AList k v := []
+
+def AList.insert (key : k) (val : v) (m : AList k v) : AList k v :=
+  (key, val) :: m
+
+def AList.lookup [DecidableEq k] (key : k) : AList k v → Option v
+  | []            =&gt; none
+  | (k, v) :: t  =&gt; if key == k then some v else AList.lookup key t
+
+def AList.delete [DecidableEq k] (key : k) : AList k v → AList k v
+  | []            =&gt; []
+  | (k, v) :: t  =&gt; if key == k then AList.delete key t
+                    else (k, v) :: AList.delete key t
+
+instance : Dict AList where
+  empty  := AList.empty
+  insert := AList.insert
+  lookup := AList.lookup
+  delete := AList.delete
+
+-- Verify the laws hold.  Provided as term-mode proofs:
+theorem alist_lookup_empty [DecidableEq k] (key : k) :
+    AList.lookup key (AList.empty : AList k v) = none :=
+  rfl
+
+theorem alist_lookup_insert_same [DecidableEq k] (key : k) (val : v) (m : AList k v) :
+    AList.lookup key (AList.insert key val m) = some val := by
+  simp [AList.lookup, AList.insert]
+
+theorem alist_lookup_insert_diff [DecidableEq k] {k1 k2 : k} (val : v)
+    (m : AList k v) (hne : k1 ≠ k2) :
+    AList.lookup k1 (AList.insert k2 val m) = AList.lookup k1 m := by
+  simp [AList.lookup, AList.insert, hne]
+
+theorem alist_lookup_delete_same [DecidableEq k] (key : k) (m : AList k v) :
+    AList.lookup key (AList.delete key m) = none := by
+  induction m with
+  | nil =&gt; rfl
+  | cons hd t ih =&gt;
+    obtain ⟨k', v'⟩ := hd
+    by_cases h : key = k'
+    · subst h; simp [AList.delete, ih]
+    · simp [AList.delete, AList.lookup, h, ih]
+
+theorem alist_lookup_delete_diff [DecidableEq k] {k1 k2 : k} (m : AList k v)
+    (hne : k1 ≠ k2) :
+    AList.lookup k1 (AList.delete k2 m) = AList.lookup k1 m := by
+  induction m with
+  | nil =&gt; rfl
+  | cons hd t ih =&gt;
+    obtain ⟨k', v'⟩ := hd
+    by_cases h : k2 = k'
+    · subst h; simp [AList.delete, AList.lookup, ih, hne]
+    · by_cases h1 : k1 = k'
+      · subst h1; simp [AList.delete, AList.lookup, h]
+      · simp [AList.delete, AList.lookup, h, h1, ih]
+</code></pre>
+<p>All five laws now hold for <code>AList</code>, so we can package the implementation together with
+its proofs as a <code>LawfulDict</code> instance — the formal claim that <code>AList</code> <em>satisfies the
+dictionary specification</em>, not merely that it type-checks against the <code>Dict</code> interface.</p>
+<pre><code class="language-lean">instance {k : Type} [DecidableEq k] : LawfulDict (d := AList) (k := k) where
+  toDict := inferInstance
+  lookup_empty := alist_lookup_empty
+  lookup_insert_same := alist_lookup_insert_same
+  lookup_insert_diff := fun _ _ val m h =&gt; alist_lookup_insert_diff val m h
+  lookup_delete_same := alist_lookup_delete_same
+  lookup_delete_diff := fun _ _ m h =&gt; alist_lookup_delete_diff m h
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>AList.insert</code> then <code>AList.lookup</code>.</strong> <code>insert</code> conses <code>(key, val)</code> onto
+the front; <code>lookup</code> scans front-to-back. <strong>Predict</strong> what looking up a just-inserted key
+returns, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (AList.lookup 1 (AList.insert 1 100 (AList.empty : AList Nat Nat)))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>AList.lookup</code> on an absent key (<code>lookup_empty</code>).</strong> <strong>Predict</strong>, from
+<code>lookup_empty</code>, what <code>lookup</code> returns for a key that was never inserted, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (AList.lookup 5 (AList.insert 1 100 (AList.empty : AList Nat Nat)))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — the most recent <code>insert</code> wins (<code>lookup_insert_same</code>).</strong> <code>insert</code> never
+deletes the old pair, but <code>lookup</code> finds the front one first. <strong>Predict</strong>, from
+<code>lookup_insert_same</code>, which value survives after inserting key <code>1</code> twice, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (AList.lookup 1 (AList.insert 1 200 (AList.insert 1 100 (AList.empty : AList Nat Nat))))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>AList.delete</code> removes a key (<code>lookup_delete_same</code>).</strong> <strong>Predict</strong>, from
+<code>lookup_delete_same</code>, what <code>lookup</code> returns for a key after it is deleted, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (AList.lookup 1 (AList.delete 1 (AList.insert 1 100 (AList.empty : AList Nat Nat))))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>delete</code> leaves other keys alone (<code>lookup_delete_diff</code>).</strong> Deleting key
+<code>1</code> must not disturb key <code>2</code>. <strong>Predict</strong>, from <code>lookup_delete_diff</code>, the lookup of <code>2</code>,
+then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (AList.lookup 2 (AList.delete 1 (AList.insert 2 20 (AList.insert 1 10 (AList.empty : AList Nat Nat)))))   -- predict first
+</code></pre>
+<h2 id="114--opaque-types-hiding-implementation-details"><a class="header" href="#114--opaque-types-hiding-implementation-details">11.4  Opaque types: hiding implementation details</a></h2>
+<p>The <code>opaque</code> keyword makes an identifier’s definition irreducible to
+the elaborator.  Proofs about an <code>opaque</code> value must work through the
+interface, not by unfolding the definition.</p>
+<p>This is abstraction enforced by the type system: callers cannot depend
+on the implementation details even if they tried.</p>
+<pre><code class="language-lean">-- A counter type with an opaque implementation
+opaque Counter : Type := Nat
+
+@[instance] axiom Counter.instNonempty : Nonempty Counter
+
+noncomputable opaque Counter.zero  : Counter
+noncomputable opaque Counter.incr  : Counter → Counter
+noncomputable opaque Counter.value : Counter → Nat
+
+-- The specification is stated separately as axioms about the interface:
+axiom Counter.value_zero : Counter.value Counter.zero = 0
+axiom Counter.value_incr : ∀ c, Counter.value (Counter.incr c) =
+                                Counter.value c + 1
+
+-- Note: in a production library, these axioms would be proved as theorems
+-- using the concrete implementation.  The opaque/axiom pattern separates
+-- the interface (what callers see) from the implementation.
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — an <code>opaque</code> value cannot be evaluated.</strong> Unlike <code>AList</code>, a <code>Counter</code> has
+no reducible definition, so <code>#eval Counter.value Counter.zero</code> would fail to compute —
+everything you can know about it lives in the axioms. So here we <code>#check</code> instead of
+<code>#eval</code>. <strong>Predict</strong> the <em>type</em> Lean reports for <code>Counter.value_incr</code> (a <code>∀</code>-statement
+about the interface), then check.</p>
+</blockquote>
+<pre><code class="language-lean">#check @Counter.value_incr   -- predict the ∀-statement; opaque, so no #eval
+</code></pre>
+<h2 id="115--stack-another-abstract-type"><a class="header" href="#115--stack-another-abstract-type">11.5  Stack: another abstract type</a></h2>
+<p>A stack supports push, pop, and peek, with a size operation.
+The specification: push then pop returns the original element and stack.</p>
+<pre><code class="language-lean">class Stack (s : Type → Type) where
+  empty : s α
+  push  : α → s α → s α
+  pop   : s α → Option (α × s α)
+  size  : s α → Nat
+
+class LawfulStack (s : Type → Type) extends Stack s where
+  pop_empty  : pop (empty : s α) = none
+  pop_push   : ∀ (x : α) (st : s α),
+      pop (push x st) = some (x, st)
+  size_empty : size (empty : s α) = 0
+  size_push  : ∀ (x : α) (st : s α),
+      size (push x st) = size st + 1
+
+-- List implementation of Stack:
+instance : Stack List where
+  empty := []
+  push  := List.cons
+  pop   := fun
+    | []      =&gt; none
+    | h :: t  =&gt; some (h, t)
+  size  := List.length
+
+instance : LawfulStack List where
+  pop_empty  := rfl
+  pop_push   := fun _ _ =&gt; rfl
+  size_empty := rfl
+  size_push  := fun _ _ =&gt; rfl
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>pop</code> undoes <code>push</code> (<code>pop_push</code>).</strong> For the <code>List</code> stack, <code>push</code> is
+<code>cons</code> and <code>pop</code> splits head from tail. <strong>Predict</strong>, from <code>pop_push</code>, the pair returned
+after pushing <code>5</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (Stack.pop (Stack.push 5 ([1, 2, 3] : List Nat)))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>push</code> grows <code>size</code> by one (<code>size_push</code>).</strong> <strong>Predict</strong>, from
+<code>size_push</code>, the size after one <code>push</code> onto a 3-element stack, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (Stack.size (Stack.push 5 ([1, 2, 3] : List Nat)))   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>pop</code> on the empty stack (<code>pop_empty</code>).</strong> <strong>Predict</strong>, from <code>pop_empty</code>,
+what <code>pop</code> returns when there is nothing to remove, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (Stack.pop ([] : List Nat))   -- predict first
+</code></pre>
+<h2 id="116--representation-independence"><a class="header" href="#116--representation-independence">11.6  Representation independence</a></h2>
+<p>The key property of abstract types: any two implementations satisfying
+the laws are <em>observationally equivalent</em> from the caller’s perspective.</p>
+<p>This is not just informal.  Given two <code>LawfulDict</code> instances <code>D1</code> and <code>D2</code>,
+any sequence of <code>empty</code>, <code>insert</code>, <code>lookup</code>, <code>delete</code> operations produces
+the same <code>lookup</code> results in both.</p>
+<p>This can be stated as a theorem schema — for each sequence of operations,
+the <code>lookup</code> results agree.  We will not prove this in full generality;
+stating it precisely is the skill being practiced.</p>
+<blockquote>
+<p><strong>Checkpoint — observations are what implementations must share.</strong> Representation
+independence says two lawful stacks agree on every <em>observation</em> (<code>pop</code>, <code>size</code>), even
+if their internals differ. A push-push-pop sequence is such an observation. <strong>Predict</strong>
+the LIFO result below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (Stack.pop (Stack.push 9 (Stack.push 8 ([] : List Nat))))   -- predict first (LIFO)
+</code></pre>
+<h2 id="117--representation-invariants-and-abstraction-functions"><a class="header" href="#117--representation-invariants-and-abstraction-functions">11.7  Representation invariants and abstraction functions</a></h2>
+<p>A concrete representation usually admits values the abstract type should never observe.
+An <code>AList</code> can hold <em>duplicate keys</em> — <code>[(1, 10), (1, 20)]</code> — yet a dictionary is a
+partial function, so a key must map to at most one value.  A <strong>representation invariant</strong>
+carves the legal representations out of the concrete type, and an <strong>abstraction function</strong>
+maps each legal representation to the abstract value it denotes.</p>
+<p>Lean expresses “the values satisfying an invariant” with a <em>refinement type</em> (subtype)
+<code>{ x // Inv x }</code>: a pair of a value <code>x</code> and a proof that <code>Inv x</code> holds.  The invariant
+below is <em>“keys are distinct”</em> — <code>(m.map Prod.fst).Nodup</code>.  The provided value carries a
+machine-checked proof that its three keys are distinct.  You will <em>read</em> this proof in the
+exercises, never author one.</p>
+<pre><code class="language-lean">def wfExample : { m : AList Nat Nat // (m.map Prod.fst).Nodup } :=
+  ⟨[(1, 10), (2, 20), (3, 30)], by decide⟩
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — the representation invariant is decidable.</strong> <code>Nodup</code> over a concrete list
+of <code>DecidableEq</code> keys is decidable — which is exactly why <code>by decide</code> can discharge the
+proof inside <code>wfExample</code>. <strong>Predict</strong> the Boolean below — do <code>wfExample</code>’s keys satisfy
+the invariant? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((([(1, 10), (2, 20), (3, 30)] : AList Nat Nat).map Prod.fst).Nodup)   -- predict first
+</code></pre>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<p>Each exercise carries a banner — <code>[id] · competency · tier · level · target</code> — and,
+where it asks you to build something, an <strong>acceptance check</strong>: paste it beneath your
+definition in your own file and it must succeed.  <code>#guard</code> is silent on success and
+errors on failure, so the compiler is your grader.  See <code>EXERCISE_CONVENTIONS.md</code> for
+the schema.  Do every <strong>core</strong> exercise; <strong>stretch</strong> exercises go deeper and are
+optional.</p>
+<hr>
+<p><strong>[E11.1]</strong> · <em>specification writing</em> · tier 1 · <strong>core</strong> · target <code>AList.size</code></p>
+<p>Add a <code>size</code> operation to the association-list dictionary and specify how it relates to
+the other operations.  Define <code>AList.size (m : AList k v) : Nat</code>, then state — as <code>Prop</code>s
+in your own words — the two laws <em>“the empty dict has size 0”</em> and <em>“<code>insert</code> grows size
+by exactly one”</em> (<code>AList</code> never deduplicates, so the second holds literally, even for a
+repeated key).  Confirm them on instances; the checks are the grader.  Effort: 1 line of
+code; then say which check is the <em>boundary</em> case and which law each remaining check
+witnesses.</p>
+<pre><code class="language-lean">#guard AList.size (AList.empty : AList Nat Nat) = 0
+#guard AList.size (AList.insert 1 10 (AList.empty : AList Nat Nat)) = 1
+#guard AList.size (AList.insert 1 99 (AList.insert 1 10 (AList.empty : AList Nat Nat))) = 2
+#guard AList.size (AList.delete 1 (AList.insert 1 10 (AList.empty : AList Nat Nat))) = 0
+</code></pre>
+<hr>
+<p><strong>[E11.2]</strong> · <em>decidability identification</em> · tier 1 · <strong>stretch</strong></p>
+<p>For each proposition about the dictionary, say <strong>whether <code>decide</code> can close it and why</strong>
+(finite domain? decidable predicate? <code>DecidableEq</code> keys?) <em>before</em> checking — the
+judgment is the point, not the tool-use:</p>
+<p>(a) <code>AList.lookup 2 (AList.insert 2 20 (AList.insert 1 10 (AList.empty : AList Nat Nat))) = some 20</code>
+(b) <code>∀ key ∈ ([1,2,3] : List Nat), AList.lookup key (AList.insert key 0 (AList.empty : AList Nat Nat)) = some 0</code>
+(c) <code>∀ (m : AList Nat Nat) (key : Nat), AList.lookup key (AList.insert key 0 m) = some 0</code></p>
+<pre><code class="language-lean">#guard AList.lookup 2 (AList.insert 2 20 (AList.insert 1 10 (AList.empty : AList Nat Nat))) = some 20
+#guard decide (∀ key ∈ ([1, 2, 3] : List Nat),
+    AList.lookup key (AList.insert key 0 (AList.empty : AList Nat Nat)) = some 0) = true
+-- (c) has no check on purpose: say why decide cannot close a ∀ over ALL AList values,
+--     and name the §11.2 law that settles it instead.
+</code></pre>
+<hr>
+<p><strong>[E11.3]</strong> · <em>counterexample finding</em> · tier 1 · <strong>core</strong> · target <code>insertOrderCounterexample</code></p>
+<p>A student claims <em>“<code>insert</code> order never matters: inserting two pairs and then looking up
+any key gives the same answer regardless of the order of the two inserts.”</em>  It is
+<strong>wrong</strong> whenever the two keys coincide (the shadowing from §11.3).  Find inputs where
+swapping two inserts changes a lookup, and encode the witness so the check <strong>succeeds</strong>
+(it confirms the two sides differ):</p>
+<pre><code class="language-lean">#guard AList.lookup 1 (AList.insert 1 200 (AList.insert 1 100 (AList.empty : AList Nat Nat)))
+     ≠ AList.lookup 1 (AList.insert 1 100 (AList.insert 1 200 (AList.empty : AList Nat Nat)))
+</code></pre>
+<p>Then state, in one line, the <em>correct</em> condition under which insert order is irrelevant
+(it is exactly the hypothesis of <code>lookup_insert_diff</code>).</p>
+<hr>
+<p><strong>[E11.4]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>core</strong> · target <code>peek</code></p>
+<p>Derive <code>peek [Stack s] : s α → Option α</code> — the top element without removing it — from the
+<code>Stack</code> interface alone.  Produce a <strong>derivation trace</strong> in the Week 2 §2.6 format (the
+trace is the graded artifact), then the <code>def</code>.  <em>First-step hint:</em> the only operation that
+inspects a stack is <code>pop : s α → Option (α × s α)</code>; apply it first, then turn
+<code>Option (α × s α)</code> into <code>Option α</code> — which functor operation does that with a projection?
+Effort: ~3 trace steps, 1 line of code.</p>
+<pre><code class="language-lean">#guard peek ([1, 2, 3] : List Nat) = some 1
+#guard peek ([] : List Nat) = none
+#guard peek (Stack.push 7 ([1, 2] : List Nat)) = some 7
+</code></pre>
+<hr>
+<p><strong>[E11.5]</strong> · <em>type reading (free theorems)</em> · tier 2 · <strong>stretch</strong></p>
+<p>Read two abstract signatures without running anything.</p>
+<p>(a) <code>Stack.pop : s α → Option (α × s α)</code>, polymorphic in the element type <code>α</code> and abstract
+in the container <code>s</code>.  State two things <strong>every</strong> inhabitant must satisfy (can it
+manufacture an <code>α</code> it was never given?  can a returned <code>α</code> be anything other than one
+already in the stack?) and one thing the type <strong>cannot</strong> force (e.g. LIFO vs FIFO order —
+why is that beyond the reach of the type?).</p>
+<p>(b) <code>Dict.lookup : k → d k v → Option v</code>.  What does polymorphism in <code>v</code> forbid <code>lookup</code>
+from doing to the values it returns, and why must every non-<code>none</code> result be a value that
+was previously <code>insert</code>ed?  (Builds on §7.2.  No code to submit.)</p>
+<hr>
+<p><strong>[E11.6]</strong> · <em>specification reading</em> · tier 3 · <strong>core</strong></p>
+<p>§11.7 provides <code>wfExample : { m : AList Nat Nat // (m.map Prod.fst).Nodup }</code> — a
+well-formed dictionary carrying a machine-checked proof of its representation invariant.
+<strong>Read</strong> it (do not author any proof) and explain, in prose:</p>
+<p>(a) what the invariant <code>(m.map Prod.fst).Nodup</code> asserts about the representation, and why a
+dictionary needs it (relate it to <em>“a key maps to at most one value”</em> from §11.2);
+(b) what the <code>by decide</code> inside <code>wfExample</code> actually verified, and why that check is
+<em>decidable</em> here;
+(c) the <strong>abstraction function</strong> — which partial function from keys to values does
+<code>wfExample</code> denote?
+(d) which <code>AList</code> operation from §11.3 can produce a value that <em>violates</em> the invariant,
+and confirm the violation with the check below (a correct duplicate-key witness makes the
+inequality-to-<code>false</code> check succeed):</p>
+<pre><code class="language-lean">#guard decide ((([(1, 10), (1, 20)] : List (Nat × Nat)).map Prod.fst).Nodup) = false
+</code></pre>
+<h2 id="this-is-a-reading-task-the-graded-artifact-is-your-four-part-explanation-not-a-proof"><a class="header" href="#this-is-a-reading-task-the-graded-artifact-is-your-four-part-explanation-not-a-proof">This is a reading task: the graded artifact is your four-part explanation, not a proof.</a></h2>
+<p><strong>[E11.7]</strong> · <em>specification writing</em> · tier 1 · <strong>stretch</strong> · target <code>Queue</code></p>
+<p>Define a <code>Queue</code> type class in the style of §11.4’s <code>Stack</code> — <code>empty</code>, <code>enqueue</code>,
+<code>dequeue : q α → Option (α × q α)</code>, and <code>size</code> — together with a <code>LawfulQueue</code> extension
+stating its laws.  The decisive law is <strong>FIFO</strong>: dequeuing returns the <em>oldest</em> element, not
+the most recently enqueued.  State the laws; do not prove them.  Give the <code>List</code>-backed
+instance and confirm the laws on instances:</p>
+<pre><code class="language-lean">#guard (Queue.dequeue (Queue.enqueue 2 (Queue.enqueue (1 : Nat) (Queue.empty : List Nat)))).map Prod.fst = some 1
+#guard (Queue.dequeue (Queue.empty : List Nat)).isNone
+#guard Queue.size (Queue.enqueue 2 (Queue.enqueue (1 : Nat) (Queue.empty : List Nat))) = 2
+</code></pre>
+<p>Compare with <code>LawfulStack</code> (§11.4): exactly one law changes.  Which one, and why does that
+single change reverse the order of every observation?</p>
+<hr>
+<p><strong>[E11.8]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>stretch</strong> · target <code>TwoListStack</code></p>
+<p>Give a second <code>Stack</code> implementation with a different representation:</p>
+<pre><code class="language-lean">structure TwoListStack (α : Type) where
+  front : List α
+  back  : List α
+</code></pre>
+<p><code>push</code> conses onto <code>back</code>; <code>pop</code> takes from <code>front</code>, and when <code>front</code> is empty it first
+rebalances by reversing <code>back</code> into it.  Produce a derivation trace for <code>pop</code> — the trace is
+the graded artifact — then the <code>def</code>s, and write the <code>LawfulStack</code> law statements for this
+representation (statements only).  <em>First-step hint:</em> <code>pop</code> eliminates <code>front</code> first
+(<code>[]</code> vs <code>y :: ys</code>); only the <code>[]</code> branch touches <code>back</code>.  Effort: ~5 trace steps, ~8 lines.</p>
+<pre><code class="language-lean">#guard (TwoListStack.push 2 (TwoListStack.push (1 : Nat) TwoListStack.empty)).size = 2
+#guard ((TwoListStack.push 2 (TwoListStack.push (1 : Nat) TwoListStack.empty)).pop).map Prod.fst = some 1
+#guard (TwoListStack.pop (TwoListStack.empty : TwoListStack Nat)).isNone
+</code></pre>
+<hr>
+<p><strong>[E11.9]</strong> · <em>specification writing</em> · tier 1 (+ tier-3 reading) · <strong>core</strong></p>
+<p>State the <strong>representation-independence</strong> theorem for <code>Stack</code>: <em>for any two <code>LawfulStack</code>
+instances <code>S1</code> and <code>S2</code>, any program built only from <code>push</code>, <code>pop</code>, <code>size</code>, and <code>empty</code>
+produces the same observable results in both.</em>  Write it as precisely as you can in Lean —
+you must first decide what “program” and “observable result” are, as types, before the
+statement can be written at all; that decision is the exercise.  Do not prove it.  Then,
+using E11.8’s <code>TwoListStack</code> alongside the <code>List</code> instance of §11.4, confirm the claim on one
+concrete program by checking that both representations yield the same observation.</p>
+<p>Say in two sentences which of the <code>LawfulStack</code> laws your statement actually depends on.
+This is the exercise the unit points at: a client may rely on the laws, never on the
+representation.</p>
+<pre><code class="language-lean">end Week11
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/T04_SetsAndRelations/Week10_SetsRelations.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/T05_AbstractTypesAndTypeClasses/Week12_TypeClassesDecidable.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/T04_SetsAndRelations/Week10_SetsRelations.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/T05_AbstractTypesAndTypeClasses/Week12_TypeClassesDecidable.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
