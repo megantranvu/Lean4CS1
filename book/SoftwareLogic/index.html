@@ -1,0 +1,467 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Course Page and Schedule - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <div style="text-align: center; margin: 0.6rem 0 1.8rem;">
+  
+<div style="font-size: 2.8em; font-weight: 700; line-height: 1.05;">Software Logic</div>
+
+  
+<div style="font-size: 1.22em; font-weight: 500; line-height: 1.12; margin-top: 0.38em;">Intellectual Control, Assurance, and Accountability</div>
+
+  
+<div style="font-size: 1.22em; font-weight: 500; line-height: 1.12; margin-top: 0.04em;">in the Era of Agentic Software Engineering and Autoformalized Mathematics</div>
+
+  
+<div style="font-size: 1.05em; font-weight: 500; line-height: 1.2; margin-top: 0.9em;">Kevin Sullivan</div>
+
+  
+<div style="font-size: 0.95em; font-weight: 400; line-height: 1.2; margin-top: 0.15em;">CS6501-010 Fall 2026</div>
+
+</div>
+
+<ul>
+<li><strong>Instructor:</strong> Kevin Sullivan · <a href="mailto:sullivan@virginia.edu">sullivan@virginia.edu</a></li>
+<li><strong>Department:</strong> Computer Science, University of Virginia</li>
+<li><strong>Meetings:</strong> Mondays &amp; Wednesdays, 11:00 AM – 12:15 PM · Rice 508 — 28 sessions</li>
+<li><strong>Office hours:</strong> Tuesdays, 1:00 – 3:00 PM · Rice 508</li>
+<li><strong>Course book (living):</strong> <a href="https://kevinsullivan.github.io/Lean4CS1">https://kevinsullivan.github.io/Lean4CS1</a> · source: <a href="https://github.com/kevinsullivan/Lean4CS1">https://github.com/kevinsullivan/Lean4CS1</a></li>
+</ul>
+<blockquote>
+<p>This syllabus is subject to change. Any such changes will be pre-announced and documented
+here.</p>
+</blockquote>
+<hr>
+<h2 id="about-this-course"><a class="header" href="#about-this-course">About This Course</a></h2>
+<p>Software development is being transformed by AI in at least two big ways. First, AI is
+automating the production of a great deal of imperative code. Second, combined with the
+breakout success of proof assistants for formalization of abstract mathematical statements
+and proofs, AI promises far greater practicality and utility of formal specification and
+proof construction in routine industrial software production.</p>
+<p>As of Fall 2026 there is exploding interest in the use of Lean for both formal mathematics and
+formal software specification and verification. A snapshot of where that stood at the start of
+this semester is in the appendix, <a href="../lean4-industry.html">Lean 4 beyond research</a>.</p>
+<p>However big challenges remain. Even with formal and machine-checked specifications, the
+rate at which generative AIs can produce specifications and proofs, now mixed together
+with ordinary programming types and functions and effects, means that one’s constructions
+can easily escape one’s intellectual control, even when it’s all formalized and proven.</p>
+<p>The problem with loss of intellectual control is that it’s antithetical to good faith acceptance of
+accountability for harmful failures that were, or could and should have been, foreseen and averted.
+The social equation is you-are-accountable implies you-are-less-likely-to-fail implies
+I-can-trust-you-more and act accordingly. That trust is what a user pays for: assurances that the
+product is fit for use in all agreed respects, and the freedom to ignore the complexity behind them
+because someone else has taken care of it. The same reasoning underpins a legal system in which
+real people are punished. (At least that’s the theory.) And trust of that kind is crucial to the
+success of a system and of the society around it.</p>
+<p>This course will emphasize the development of formal specification architectures as a
+vital practice for both guiding generative AIs to produce useful results and to maintain
+the intellectual control necessary for human beings to be held accountable for the harmful
+failures their systems produce.</p>
+<p>Durable intellectual control depends on abstract software specification and proofs rooted in the
+generalized mathematics of the application domain, stating that theory precisely, and certifying
+separate computable implementations against it. It is also required for the sustained quality of
+evolving, long-lived software systems.</p>
+<p>What formal methods give the developer is justified confidence that they can actually uphold the
+assurances their users are paying for and then relying upon. That confidence rests on two distinct
+objects of trust: the validity of the statements of the formal theory itself and verification of
+the proof certificates that connect implementation to the abstract theories they are required to
+implement in some form. Lean 4 provides a practical language in which theories, implementations,
+and proofs can coexist, but it does not eliminate either obligation: one must understand the
+mathematics being formalized, and one must understand the trusted proof-checking base on which that
+confidence depends.</p>
+<p>This is a course for graduate students in computer science. The course has two main threads:
+learning to think and express concepts formally in Lean 4, and learning deep and abiding principles
+of intellectual control over software through readings of seminal papers leading up to the present
+moment.</p>
+<h2 id="mathematical-thread-two-parts"><a class="header" href="#mathematical-thread-two-parts">Mathematical Thread: Two Parts</a></h2>
+<p>The mathematical thread in this course is in two parts.</p>
+<ul>
+<li><strong>Part I — Certified Computation (the FP book).</strong> A functional-programming foundation, taught
+through the Curry–Howard correspondence, in which specifications are types. Students learn to read
+and write specifications as types, to derive terms that inhabit them, and to check their claims
+with the compiler. Part I does not assess proof construction. The proofs it contains are provided
+for students to read.</li>
+<li><strong>Part II — Proof Construction.</strong> Part II builds on the Part I foundations and asks students to
+produce proofs of their own. The objects of study carry over (data, specifications, recursion,
+higher-order functions, sets, relations, type classes), reoriented from <code>Type</code> to <code>Prop</code>. Part II
+follows the discipline general theory → separate computable realization → certified bridge, and
+works toward the endpoint the semester is designed around: institutions and the satisfaction
+condition.</li>
+</ul>
+<p>Lean is used from Week 1 onward. Part II changes the kind of work students do in Lean; it does not
+introduce Lean.</p>
+<h2 id="schedule-fall-2026--mondays--wednesdays"><a class="header" href="#schedule-fall-2026--mondays--wednesdays">Schedule (Fall 2026 · Mondays &amp; Wednesdays)</a></h2>
+<p>Two tracks run in parallel and are scheduled independently. <strong>Paper readings</strong> (Line I) keep
+their weekly cadence: one theme per paper-week, with full bibliographic references and PDF links
+given in each paper cell. A set is due at the session where it is listed and, where a <code>↳ (cont.)</code>
+cell appears, carries into that week’s second session. The exception is <strong>Week 2</strong>, which carries
+two sets: <strong>set 1 due Wed Sep 2</strong> and <strong>set 2 due Mon Sep 7</strong>. The <strong>Part I book track</strong>
+is compressed to <strong>two chapters per class session</strong> (one each on Wed Sep 16 and Mon Sep 28), run in order, beginning
+<strong>Wed Sep 2</strong>; once
+the book is complete (Mon Sep 28) the class proceeds to <strong>Part II</strong> (Lean programming and proof
+construction). Class does not meet Mon Oct 5 (fall reading days) or Wed Nov 25 (Thanksgiving);
+Labor Day (Mon Sep 7) meets. 28 sessions total.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: right">#</th><th>Date</th><th>Paper readings (Line I — by week)</th><th>Part I book (2 ch/session, starts Sep 2) → Part II</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 1</strong> · course intro &amp; Lean setup</td><td><em>Aug 26 + Aug 31</em></td><td></td></tr>
+<tr><td style="text-align: right">1</td><td>Wed Aug 26</td><td><em>course intro — no paper reading due</em></td><td><em>course intro · Lean/Mathlib setup — no chapter due</em></td></tr>
+<tr><td style="text-align: right">2</td><td>Mon Aug 31</td><td><em>intro — no paper reading due (Paper set 1 due Wed Sep 2 ▸)</em></td><td><em>course intro · Lean/Mathlib setup — no chapter due</em></td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 2</strong> · Part I book · 2 ch/session</td><td><em>Sep 02 + Sep 07</em></td><td></td></tr>
+<tr><td style="text-align: right">3</td><td>Wed Sep 02</td><td><strong>Paper set 1 — Wk 1: Software as Intellectual Instrument.</strong><br>— Brooks, <a href="https://andymatuschak.org/files/papers/Brooks%20-%201977%20-%20The%20computer%20scientist%20as%20toolsmith.pdf">“The Computer ‘Scientist’ as Toolsmith”</a>, <em>Information Processing 77</em>, 1977, pp. 625–634.<br>— Hutchins, Hollan &amp; Norman, <a href="https://hci.ucsd.edu/hollan/direct-manip.pdf">“Direct Manipulation Interfaces”</a>, <em>Human–Computer Interaction</em> 1(4), 1985, pp. 311–338.</td><td>Algebraic Types — Computation &amp; Logic · Expressions, Types, Values</td></tr>
+<tr><td style="text-align: right">4</td><td>Mon Sep 07 · Labor Day (meets)</td><td><strong>Paper set 2 — Wk 2: Program Understanding.</strong><br>— Simon, <a href="https://www2.econ.iastate.edu/tesfatsi/ArchitectureOfComplexity.HSimon1962.pdf">“The Architecture of Complexity”</a>, <em>Proc. Am. Philosophical Society</em> 106(6), 1962, pp. 467–482.<br>— Letovsky, “Cognitive Processes in Program Comprehension,” <em>J. Systems and Software</em> 7(4), 1987, pp. 325–339, <a href="https://doi.org/10.1016/0164-1212%2887%2990032-X">doi:10.1016/0164-1212(87)90032-X</a> — subscription; UVA Library.<br>— Brooks, <a href="https://www.cs.unc.edu/techreports/86-020.pdf">“No Silver Bullet”</a>, UNC TR86-020, 1986 (also <em>Computer</em> 20(4), 1987, pp. 10–19).</td><td>Functions &amp; Specifications · Recursion &amp; Termination</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 3</strong> · Part I book · 2 ch/session</td><td><em>Sep 09 + Sep 14</em></td><td></td></tr>
+<tr><td style="text-align: right">5</td><td>Wed Sep 09</td><td><strong>Wk 3: Conceptual Design.</strong><br>— Jackson, <a href="https://groups.csail.mit.edu/sdg/pubs/2015/concept-essay.pdf">“Towards a Theory of Conceptual Design for Software”</a>, <em>Onward! 2015</em>, pp. 282–296.<br>— Perez De Rosso &amp; Jackson, <a href="https://groups.csail.mit.edu/sdg/pubs/2016/gitless-oopsla16.pdf">“Purposes, Concepts, Misfits, and a Redesign of Git”</a>, <em>OOPSLA 2016</em>, pp. 292–310.</td><td>Algebraic Datatypes · Lists</td></tr>
+<tr><td style="text-align: right">6</td><td>Mon Sep 14</td><td>↳ <em>(wk 3 — cont.)</em></td><td>Trees &amp; BST Invariants · Polymorphism &amp; Decidability</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 4</strong> · Part I book · 2 ch/session</td><td><em>Sep 16 + Sep 21</em></td><td></td></tr>
+<tr><td style="text-align: right">7</td><td>Wed Sep 16</td><td><strong>Wk 4: Modularity &amp; Software Architecture.</strong><br>— Parnas, <a href="https://dl.acm.org/doi/pdf/10.1145/361598.361623">“On the Criteria To Be Used in Decomposing Systems into Modules”</a>, <em>CACM</em> 15(12), 1972, pp. 1053–1058.<br>— Perry &amp; Wolf, <a href="https://users.ece.utexas.edu/~perry/work/papers/swa-sen.pdf">“Foundations for the Study of Software Architecture”</a>, <em>ACM SIGSOFT SEN</em> 17(4), 1992, pp. 40–52.<br>— Garlan &amp; Shaw, <a href="https://www.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf">“An Introduction to Software Architecture”</a>, 1993, pp. 1–39.</td><td>Higher-Order Functions</td></tr>
+<tr><td style="text-align: right">8</td><td>Mon Sep 21</td><td>↳ <em>(wk 4 — cont.)</em></td><td>Specifications in Practice · Sets &amp; Relations</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 5</strong> · Part I book · 2 ch/session — <strong>book completes</strong></td><td><em>Sep 23 + Sep 28</em></td><td></td></tr>
+<tr><td style="text-align: right">9</td><td>Wed Sep 23</td><td><strong>Wk 5: Specification &amp; the Architecture of Claims.</strong><br>— Hoare, <a href="https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf">“An Axiomatic Basis for Computer Programming”</a>, <em>CACM</em> 12(10), 1969, pp. 576–580, 583.<br>— Dijkstra, <a href="https://www.cs.utexas.edu/~EWD/ewd04xx/EWD472.PDF">“Guarded Commands, Nondeterminacy and Formal Derivation of Programs”</a>, <em>CACM</em> 18(8), 1975, pp. 453–457.</td><td>Abstract Types · Type Classes &amp; Decidability</td></tr>
+<tr><td style="text-align: right">10</td><td>Mon Sep 28</td><td>↳ <em>(wk 5 — cont.)</em></td><td>Curry–Howard ← <strong>Part I book complete</strong></td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 6</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em> — <strong>begins</strong></td><td><em>Sep 30 + Oct 07</em> · (reading-day break between sessions)</td><td></td></tr>
+<tr><td style="text-align: right">11</td><td>Wed Sep 30</td><td><strong>Wk 6: Abstraction, Types &amp; Intellectual Compression.</strong><br>— Liskov &amp; Zilles, <a href="https://gleitzman.com/media/docs/adt-liskov.pdf">“Programming with Abstract Data Types”</a>, 1974, pp. 50–59.<br>— Reynolds, <a href="https://home.ttic.edu/~dreyer/course/papers/reynolds.pdf">“Types, Abstraction and Parametric Polymorphism”</a>, <em>Information Processing 83</em>, pp. 513–523.<br>— Wadler, <a href="https://www.pure.ed.ac.uk/ws/portalfiles/portal/20001186/propositions_as_types.pdf">“Propositions as Types”</a>, <em>CACM</em> 58(12), 2015, pp. 75–84.</td><td>⟶ <strong>Part II begins</strong> (all Part II topics tentative) ‡ · <strong>Relations</strong> — abstract theory <code>A→B→Prop</code>: id, converse, composition, orders</td></tr>
+<tr><td style="text-align: right">12</td><td>Wed Oct 07 · post-reading-day</td><td>↳ <em>(wk 6 — cont.)</em></td><td>‡ Relations — computable: finite relations as pair-lists; decidable membership</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 7</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Oct 12 + Oct 14</em></td><td></td></tr>
+<tr><td style="text-align: right">13</td><td>Mon Oct 12</td><td><strong>Wk 7: Semantics: Making Meaning Explicit.</strong><br>— Plotkin, <a href="https://homepages.inf.ed.ac.uk/gdp/publications/sos_jlap.pdf">“A Structural Approach to Operational Semantics”</a>, <em>JLAP</em> 60–61, 2004, pp. 17–139.<br>— Goguen &amp; Burstall, <a href="https://dl.acm.org/doi/pdf/10.1145/147508.147524">“Institutions: Abstract Model Theory for Specification and Programming”</a>, <em>JACM</em> 39(1), 1992, pp. 95–146.</td><td>‡ Relations — <strong>bridge</strong>: executable ops agree extensionally with abstract theory</td></tr>
+<tr><td style="text-align: right">14</td><td>Wed Oct 14</td><td>↳ <em>(wk 7 — cont.)</em></td><td>‡ <strong>Transition systems</strong> — transition relations; reflexive/transitive closure</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 8</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Oct 19 + Oct 21</em></td><td></td></tr>
+<tr><td style="text-align: right">15</td><td>Mon Oct 19</td><td><strong>Wk 8: Formal Proof as an Intellectual Tool.</strong><br>— Leroy, <a href="https://xavierleroy.org/publi/compcert-CACM.pdf">“Formal Verification of a Realistic Compiler”</a>, <em>CACM</em> 52(7), 2009, pp. 107–115.<br>— Trusted-base limitation: Lean 4.32.2 kernel soundness fix — <a href="https://lean-lang.org/doc/reference/latest/releases/v4.32.2/">release notes</a>, <a href="https://github.com/leanprover/lean4/issues/14576">issue #14576</a>.</td><td>‡ Transition systems — computable: finite-state graph + reachability search</td></tr>
+<tr><td style="text-align: right">16</td><td>Wed Oct 21</td><td>↳ <em>(wk 8 — cont.)</em></td><td>‡ Transition systems — <strong>bridge</strong>: computed reachability iff abstract; invariant soundness</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 9</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Oct 26 + Oct 28</em></td><td></td></tr>
+<tr><td style="text-align: right">17</td><td>Mon Oct 26</td><td><strong>Wk 9: Construction by Meaning-Preserving Transformation.</strong><br>— Meertens, <a href="https://www.kestrel.edu/people/meertens/publications/papers/Algorithmics.pdf">“Algorithmics—Towards Programming as a Mathematical Activity”</a>, 1986, pp. 289–334.<br>— Backus, <a href="https://dl.acm.org/doi/pdf/10.1145/359576.359579">“Can Programming Be Liberated from the von Neumann Style?”</a>, <em>CACM</em> 21(8), 1978, pp. 613–641.</td><td>‡ <strong>Relational algebra</strong> — extensional operators + laws</td></tr>
+<tr><td style="text-align: right">18</td><td>Wed Oct 28</td><td>↳ <em>(wk 9 — cont.)</em></td><td>‡ Relational algebra — computable: finite tables; select/project/join/union/diff/rename</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 10</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Nov 02 + Nov 04</em></td><td></td></tr>
+<tr><td style="text-align: right">19</td><td>Mon Nov 02</td><td><strong>Wk 10: Behavior, State, Time &amp; Invariants.</strong><br>— Clarke, Emerson &amp; Sistla, <a href="https://dl.acm.org/doi/pdf/10.1145/5397.5399">“Automatic Verification of Finite-State Concurrent Systems…”</a>, <em>TOPLAS</em> 8(2), 1986, pp. 244–263.<br>— Lamport, <a href="https://www.cs.cornell.edu/courses/cs614/2002sp/Clocks.Lamport.1.pdf">“Time, Clocks, and the Ordering of Events in a Distributed System”</a>, <em>CACM</em> 21(7), 1978, pp. 558–565.</td><td>‡ Relational algebra — <strong>bridge</strong>: each operator denotes its abstract counterpart</td></tr>
+<tr><td style="text-align: right">20</td><td>Wed Nov 04</td><td>↳ <em>(wk 10 — cont.)</em></td><td>‡ <strong>Inductive relational algebra</strong> — query syntax + compositional denotation</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 11</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Nov 09 + Nov 11</em></td><td></td></tr>
+<tr><td style="text-align: right">21</td><td>Mon Nov 09</td><td><strong>Wk 11: Representation, Refinement &amp; Substitutability.</strong><br>— Hoare, “Proof of Correctness of Data Representations,” <em>Acta Informatica</em> 1(4), 1972, pp. 271–281, <a href="https://doi.org/10.1007/BF00289507">doi:10.1007/BF00289507</a> — subscription; UVA Library.<br>— Liskov &amp; Wing, <a href="https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf">“A Behavioral Notion of Subtyping”</a>, <em>TOPLAS</em> 16(6), 1994, pp. 1811–1841.</td><td>‡ Inductive rel. algebra — computable: evaluator/compiler over finite relations</td></tr>
+<tr><td style="text-align: right">22</td><td>Wed Nov 11</td><td>↳ <em>(wk 11 — cont.)</em></td><td>‡ Inductive rel. algebra — <strong>bridge</strong>: evaluation preserves denotation (structural)</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 12</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Nov 16 + Nov 18</em></td><td></td></tr>
+<tr><td style="text-align: right">23</td><td>Mon Nov 16</td><td><strong>Wk 12: Evidence, Autoformalization &amp; the Economics of Proof.</strong><br>— Claessen &amp; Hughes, <a href="http://www.eecs.northwestern.edu/~robby/courses/395-495-2009-fall/quick.pdf">“QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs”</a>, <em>ICFP 2000</em>, pp. 268–279.<br>— Wu et al., <a href="https://papers.nips.cc/paper_files/paper/2022/file/d0c6bc641a56bebee9d985b937307367-Paper-Conference.pdf">“Autoformalization with Large Language Models”</a>, <em>NeurIPS 2022</em>.</td><td>‡ <strong>Categories</strong> — objects, morphisms, identity, composition, functoriality</td></tr>
+<tr><td style="text-align: right">24</td><td>Wed Nov 18</td><td>↳ <em>(wk 12 — cont.)</em></td><td>‡ Signatures, sentences, models, interpretations, satisfaction</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 13</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Nov 23 + Nov 30</em> · (Thanksgiving break between sessions)</td><td></td></tr>
+<tr><td style="text-align: right">25</td><td>Mon Nov 23</td><td><strong>Wk 13: Trust &amp; Machine-Generated Verified Construction.</strong><br>— Necula, <a href="https://dl.acm.org/doi/pdf/10.1145/263699.263712">“Proof-Carrying Code”</a>, <em>POPL 1997</em>, pp. 106–119.<br>— Thompson, <a href="https://web.mit.edu/6.857/OldStuff/Fall03/ref/Thompson-ReflectionsOnTrustingTrust.pdf">“Reflections on Trusting Trust”</a>, <em>CACM</em> 27(8), 1984, pp. 761–763.<br>— Saltzer, Reed &amp; Clark, <a href="https://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15712-s12/www/papers/saltzer84.pdf">“End-to-End Arguments in System Design”</a>, <em>TOCS</em> 2(4), 1984, pp. 277–288.<br>— Aggarwal, Parno &amp; Welleck, <a href="https://proceedings.mlr.press/v267/aggarwal25a.html">“AlphaVerus: Bootstrapping Formally Verified Code Generation…”</a>, <em>ICML 2025</em>, pp. 587–615.</td><td>‡ Concrete categories/finite models; executable satisfaction; <strong>bridge</strong> (functor laws; exec ⟺ abstract)</td></tr>
+<tr><td style="text-align: right">26</td><td>Mon Nov 30 · post-Thanksgiving</td><td>↳ <em>(wk 13 — cont.)</em></td><td>‡ <strong>Institutions</strong> — signature category; sentence &amp; model functors; indexed satisfaction</td></tr>
+<tr><td style="text-align: right"></td><td><strong>▸ Week 14</strong> · Part II · Lean prog. &amp; proof — <em>tentative</em></td><td><em>Dec 02 + Dec 07</em></td><td></td></tr>
+<tr><td style="text-align: right">27</td><td>Wed Dec 02</td><td><strong>Wk 14: Understanding Change, Evolution &amp; Accountability.</strong><br>— Sillito, Murphy &amp; De Volder, <a href="https://citeseerx.ist.psu.edu/document?doi=3dda5d9a5e4eb27760e8a4a381a1057ce0ba7d65&amp;repid=rep1&amp;type=pdf">“Questions Programmers Ask During Software Evolution Tasks”</a>, <em>FSE 2006</em>, pp. 23–34.<br>— Lehman, <a href="https://users.ece.utexas.edu/~perry/education/SE-Intro/lehman.pdf">“Programs, Life Cycles, and Laws of Software Evolution”</a>, <em>Proc. IEEE</em> 68(9), 1980, pp. 1060–1076.<br>— Parnas, <a href="https://plg.uwaterloo.ca/~migod/846/papers/parnas-SwAging.pdf">“Software Aging”</a>, <em>ICSE 1994</em>, pp. 279–287.</td><td>‡ Institutions — package the semester’s machinery as a concrete executable institution; <strong>satisfaction condition</strong></td></tr>
+<tr><td style="text-align: right">28</td><td>Mon Dec 07 · last class</td><td>↳ <em>(wk 14 — cont.)</em></td><td>‡ <strong>Endpoint</strong> — prove the satisfaction condition; project synthesis &amp; recoverability</td></tr>
+</tbody>
+</table>
+</div>
+<p>‡ <strong>Part II topics (sessions 11–28) are tentative.</strong> The per-topic pacing (≈3 sessions each) is
+provisional. Part II keeps the discipline general theory → separate computable realization →
+certified bridge.</p>
+<hr>
+<h2 id="grading"><a class="header" href="#grading">Grading</a></h2>
+<p>Course grades will be based on two components, weighted equally.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Component</th><th>Weight</th></tr>
+</thead>
+<tbody>
+<tr><td>Participation</td><td>50%</td></tr>
+<tr><td>Two to three projects — details TBD</td><td>50%</td></tr>
+</tbody>
+</table>
+</div>
+<p>Participation means demonstrated preparation for and participation in class, including attendance
+and active participation in discussions. You have two “just out” days for the semester: two class
+meetings you may miss for any reason, with no explanation needed and no cost to your grade. Beyond
+those, habitual absences or inattention will result in losses against full credit, assessed
+periodically by the instructor. If you have special circumstances, talk with the instructor to reach
+a common understanding.</p>
+<p>The competencies above describe what the work is assessed against. Weekly exercise sets are
+machine-checked for immediate feedback and count as preparation for class.</p>
+<hr>
+<h2 id="course-materials-in-this-book"><a class="header" href="#course-materials-in-this-book">Course Materials in This Book</a></h2>
+<p>The Part I book track above draws on the <a href="../FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.html">CS1 Full Course</a>
+chapters listed here. Part II builds new theory on top of these chapters. It introduces no further
+book chapters.</p>
+<p><strong>Unit 1 — Expressions, Functions, Recursion</strong></p>
+<ul>
+<li><a href="../FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.html">Week 0: Algebraic Types — Computation and Logic</a></li>
+<li><a href="../FPCourse/T01_ExpressionsFunctionsRecursion/W01_ExpressionsTypesValues.html">Week 1: Expressions, Types, and Values</a></li>
+<li><a href="../FPCourse/T01_ExpressionsFunctionsRecursion/W02_FunctionsSpecifications.html">Week 2: Functions and Specifications</a></li>
+<li><a href="../FPCourse/T01_ExpressionsFunctionsRecursion/W03_RecursionTermination.html">Week 3: Recursion and Termination</a></li>
+</ul>
+<p><strong>Unit 2 — Algebraic Datatypes, Lists, Trees, Decidability</strong></p>
+<ul>
+<li><a href="../FPCourse/T02_InductiveTypes/W04_AlgebraicDatatypes.html">Week 4: Algebraic Datatypes</a></li>
+<li><a href="../FPCourse/T02_InductiveTypes/W05_Lists.html">Week 5: Lists</a></li>
+<li><a href="../FPCourse/T02_InductiveTypes/W06_Trees.html">Week 6: Trees and BST Invariants</a></li>
+<li><a href="../FPCourse/T02_InductiveTypes/W07_PolymorphismDecidability.html">Week 7: Polymorphism and Decidability</a></li>
+</ul>
+<p><strong>Unit 3 — Higher-Order Functions, Specifications</strong></p>
+<ul>
+<li><a href="../FPCourse/T03_HigherOrderAndSpecification/W08_HigherOrderFunctions.html">Week 8: Higher-Order Functions</a></li>
+<li><a href="../FPCourse/T03_HigherOrderAndSpecification/W09_Specifications.html">Week 9: Specifications in Practice</a></li>
+</ul>
+<p><strong>Unit 4 — Sets and Relations</strong></p>
+<ul>
+<li><a href="../FPCourse/T04_SetsAndRelations/W10_SetsRelations.html">Week 10: Sets and Relations</a></li>
+</ul>
+<p><strong>Unit 5 — Abstract Types, Type Classes</strong></p>
+<ul>
+<li><a href="../FPCourse/T05_AbstractTypesAndTypeClasses/W11_AbstractTypes.html">Week 11: Abstract Types</a></li>
+<li><a href="../FPCourse/T05_AbstractTypesAndTypeClasses/W12_TypeClassesDecidable.html">Week 12: Type Classes and Decidability</a></li>
+</ul>
+<p><strong>Unit 6 — Curry-Howard</strong></p>
+<ul>
+<li><a href="../FPCourse/T06_StreamsAndCurryHoward/W14_CurryHoward.html">Week 14: The Curry-Howard Correspondence</a></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../setup.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../setup.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid-3a6b472a.min.js"></script>
+        <script src="../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

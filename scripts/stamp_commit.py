@@ -6,9 +6,9 @@ contain its own hash.  Substituting here rather than in the built HTML means it
 happens on every build mdBook runs -- including each `mdbook serve` rebuild,
 which rewrites book/cover.html and so would undo any post-build edit.
 
-Set BOOK_COMMIT to override what is stamped.  CI does: its convert and NFC
-steps rewrite tracked Markdown, so the working tree is dirty by this point and
-an otherwise clean build of a pushed commit would be labelled "-dirty".
+The book is built locally and committed under book/ -- CI only publishes it,
+it never runs mdBook -- so this always stamps whatever HEAD is at build time.
+Set BOOK_COMMIT to override what is stamped.
 """
 import json
 import os

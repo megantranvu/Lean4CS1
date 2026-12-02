@@ -1,0 +1,767 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Foldable: Generalizing Fold Beyond List - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="foldable-generalizing-fold-beyond-list"><a class="header" href="#foldable-generalizing-fold-beyond-list">Foldable: Generalizing Fold Beyond <code>List</code></a></h1>
+<p>Last class we fixed <em>one</em> half of <code>fold</code>’s type signature,
+<code>(α → α → α) → α → List α → α</code>. A bare <code>op</code>/<code>id</code> pair isn’t
+enough structure to guarantee <code>fold</code> means anything – <code>op</code>
+has to be associative, and <code>id</code> has to be a genuine identity
+for it – so we bundled the two together with proofs into a
+<code>Monoid</code>, and wrote a <code>mfold [Monoid α] : List α → α</code> that
+can’t be handed a broken pair the way the original could.</p>
+<p>Today we fix the <em>other</em> half: <code>List</code>. Nothing about folding
+is actually about lists. You can fold a <code>Tree Nat</code> down to its
+sum the same way you fold a <code>List Nat</code>; you can fold an
+<code>Option Nat</code> (treating <code>none</code> as “nothing to add”). Right now,
+doing either means writing a brand-new <code>treeFold</code>/<code>optionFold</code>
+by hand, each one re-deriving the exact same shape <code>mfold</code>
+already has. We’ll name that shape – <code>Foldable</code> – so writing
+it once, per container, is enough.</p>
+<pre><code class="language-lean">namespace GeneralizedFold
+</code></pre>
+<h2 id="recap-monoid-bundled-and-proved"><a class="header" href="#recap-monoid-bundled-and-proved">Recap: <code>Monoid</code>, Bundled and Proved</a></h2>
+<p>Same class as last time, restated so this file stands on its
+own. See <code>E09_abstractAlgebra.lean</code> if any of this is unfamiliar –
+<code>op</code>/<code>id</code> and the two laws that make folding with them safe.</p>
+<pre><code class="language-lean">class Monoid (α : Type) where
+  op      : α → α → α
+  id      : α
+  assoc   : ∀ a b c, op (op a b) c = op a (op b c)
+  idLeft  : ∀ a, op id a = a
+  idRight : ∀ a, op a id = a
+
+instance : Monoid Nat where
+  op      := (· + ·)
+  id      := 0
+  assoc   := Nat.add_assoc
+  idLeft  := Nat.zero_add
+  idRight := Nat.add_zero
+
+instance : Monoid String where
+  op      := (· ++ ·)
+  id      := ""
+  assoc   := fun _ _ _ =&gt; String.append_assoc
+  idLeft  := fun _ =&gt; String.empty_append
+  idRight := fun _ =&gt; String.append_empty
+
+/-- Last class's `mfold`, word for word: fold a `List α` with whatever
+`Monoid α` typeclass resolution finds. -/
+def mfold {α : Type} [Monoid α] : List α → α
+| List.nil      =&gt; Monoid.id
+| List.cons h t =&gt; Monoid.op h (mfold t)
+
+#eval mfold (α := Nat) [2, 3, 4]   -- 9
+</code></pre>
+<h2 id="the-same-problem-one-level-up"><a class="header" href="#the-same-problem-one-level-up">The Same Problem, One Level Up</a></h2>
+<p>Here’s a binary tree of our own, nothing fancy – a <code>leaf</code>, or
+a <code>node</code> carrying a left subtree, a value, and a right subtree.</p>
+<pre><code class="language-lean">inductive Tree (α : Type) where
+| leaf
+| node (l : Tree α) (v : α) (r : Tree α)
+
+def sampleTree : Tree Nat :=
+  Tree.node
+    (Tree.node Tree.leaf 1 Tree.leaf)
+    2
+    (Tree.node Tree.leaf 3 Tree.leaf)
+</code></pre>
+<p>Suppose you want the sum of every value in a <code>Tree Nat</code> – the
+tree’s version of <code>mfold</code>’s job. Nothing from <code>mfold</code> is reusable
+for this: its argument type is pinned to <code>List α</code>, and a <code>Tree α</code>
+isn’t a <code>List α</code>. So you write it again, by hand, from scratch.</p>
+<pre><code class="language-lean">def treeSum : Tree Nat → Nat
+| Tree.leaf =&gt; 0
+| Tree.node l v r =&gt; treeSum l + v + treeSum r
+
+#eval treeSum sampleTree   -- 6
+</code></pre>
+<p>Look at <code>treeSum</code> next to <code>mfold</code> (or last class’s hand-rolled
+<code>sumNat</code>, for that matter): same shape, same “combine the
+pieces with <code>+</code>, bottom out at <code>0</code>” idea, different container.
+Multiply the three of them by every container type you’ll ever
+want to fold, and every element-monoid you’ll ever want to fold
+<em>with</em>, and you get a wall of near-identical functions that
+differ only in which container they pattern-match on. That’s
+exactly the smell <code>Monoid</code> itself was invented to fix for <code>op</code>
+and <code>id</code> – except now it’s the <em>container</em>, <code>List</code> vs. <code>Tree</code>
+vs. whatever comes next, that needs abstracting over.</p>
+<h2 id="aside-option"><a class="header" href="#aside-option">Aside: <code>Option</code></a></h2>
+<p>One of the containers below will be <code>Option</code>, so a quick look at
+it first. <code>Option α</code> means “maybe an <code>α</code>, maybe nothing” – exactly
+the shape you need when a function has no sensible answer for some
+inputs:</p>
+<pre><code class="language-lean">inductive Option (α : Type) where
+| none
+| some (a : α)
+</code></pre>
+<p><code>Nat.zero</code> has no predecessor – there’s nothing one less than
+zero – so a safe <code>pred</code> hands back <code>none</code> there instead of lying
+and calling it zero again:</p>
+<pre><code class="language-lean">#check (Option)
+
+def pred : Nat → Option Nat
+| Nat.zero   =&gt; none
+| Nat.succ n =&gt; some n
+
+#eval pred 0   -- none
+#eval pred 5   -- some 4
+</code></pre>
+<p>Same idea for <code>List.head?</code> (already in Lean): an empty list has no
+first element, so it answers <code>none</code> instead of crashing.</p>
+<pre><code class="language-lean">#eval ([] : List Nat).head?        -- none
+#eval ([1, 2, 3] : List Nat).head? -- some 1
+</code></pre>
+<h2 id="foldable-a-typeclass-over-containers-not-values"><a class="header" href="#foldable-a-typeclass-over-containers-not-values"><code>Foldable</code>: A Typeclass Over Containers, Not Values</a></h2>
+<p>Every <code>Monoid</code> we’ve written is parameterized by a <em>concrete
+type</em>: <code>Monoid Nat</code> is about the type <code>Nat</code>, full stop; <code>Monoid String</code> is about the type <code>String</code>. Both <code>Nat</code> and <code>String</code> have
+kind <code>Type</code> – they are themselves types, so something can have
+type <code>Nat</code> or type <code>String</code>.</p>
+<p><code>List</code>, <code>Tree</code>, and <code>Option</code>, on their own, are not concrete types
+at all – there’s no value <code>x : List</code>, the way there’s a value <code>x : Nat</code>. Each one is a function <em>from</em> a type <em>to</em> a type: hand <code>List</code>
+the type <code>Nat</code> and you get back the type <code>List Nat</code>; hand it
+<code>String</code> and you get <code>List String</code>. Same for <code>Tree</code> and <code>Option</code>.
+That makes <code>List</code>, <code>Tree</code>, and <code>Option</code> values of the kind <code>Type → Type</code> – one level up from <code>Nat</code> and <code>String</code>’s kind, <code>Type</code>:</p>
+<pre><code class="language-lean">#check (Nat : Type)
+#check (List : Type → Type)
+#check (Tree : Type → Type)
+#check (Option : Type → Type)
+</code></pre>
+<p><code>Foldable</code>’s parameter <code>F</code> lives at that same level: not <code>F := Nat</code>, a <code>Type</code>, but <code>F := List</code> or <code>F := Tree</code> or <code>F := Option</code>,
+each a <code>Type → Type</code>. That’s the whole difference from <code>Monoid</code>:
+<code>Monoid</code> asks “what concrete type is this about?”; <code>Foldable</code> asks
+“what type-building container is this about?”</p>
+<p>The one method, <code>foldr</code>, is exactly <code>List.foldr</code>’s signature
+(and exactly <code>reduce</code>’s, from before we ever introduced
+<code>Monoid</code>) with <code>List</code> replaced by the class’s own type
+parameter <code>F</code>: given a combining step <code>α → β → β</code> and a base
+case <code>β</code>, turn an <code>F α</code> into a <code>β</code>.</p>
+<pre><code class="language-lean">class Foldable (F : Type → Type) where
+  foldr {α β : Type} : (α → β → β) → β → F α → β
+</code></pre>
+<p><code>List</code>’s instance doesn’t even need new code – Lean’s own
+<code>List.foldr</code> already has exactly the right shape.</p>
+<pre><code class="language-lean">instance : Foldable List where
+  foldr := List.foldr
+</code></pre>
+<p><code>Option</code>’s is the shortest possible <code>Foldable</code>: a <code>none</code> has no
+elements to fold over, so it just returns the base case; a
+<code>some a</code> has exactly one, so it combines <code>a</code> with the base case
+and stops.</p>
+<pre><code class="language-lean">instance : Foldable Option where
+  foldr f z
+  | none =&gt; z
+  | some a =&gt; f a z
+</code></pre>
+<p>And <code>Tree</code>’s is <code>treeSum</code>’s recursion, generalized: fold the
+left subtree, combine the value, fold the right subtree –
+except now <code>f</code>/<code>z</code> are parameters instead of <code>+</code>/<code>0</code> baked in.
+It’s written as a plain recursive <code>def</code> first, <code>treeFoldr</code>,
+rather than directly inside the <code>instance</code>: the recursive calls
+need to call <em>themselves</em>, and while an ordinary <code>def</code> can
+always do that, an <code>instance</code>’s own method can’t yet call
+<em>itself</em> by typeclass search – the instance isn’t registered
+until the whole declaration finishes elaborating. <code>instance : Foldable Tree where foldr := treeFoldr</code> just points the class
+at the already-recursive function.</p>
+<pre><code class="language-lean">def treeFoldr {α β : Type} (f : α → β → β) (z : β) : Tree α → β
+| Tree.leaf =&gt; z
+| Tree.node l v r =&gt; treeFoldr f (f v (treeFoldr f z r)) l
+
+instance : Foldable Tree where
+  foldr := treeFoldr
+
+#eval Foldable.foldr (· + ·) 0 [1, 2, 3]        -- 6
+#eval Foldable.foldr (· + ·) 0 (some 5)         -- 5
+#eval Foldable.foldr (· + ·) 0 (none : Option Nat) -- 0
+#eval Foldable.foldr (· + ·) 0 sampleTree       -- 6
+</code></pre>
+<h2 id="what-you-get-for-free"><a class="header" href="#what-you-get-for-free">What You Get For Free</a></h2>
+<p><code>Foldable.foldr</code> alone is already enough to define a handful of
+useful operations <em>once</em>, generically over <code>F</code>, instead of once
+per container:</p>
+<ul>
+<li><code>toList</code>: every element, in the order <code>foldr</code> visits them,
+collected into a plain <code>List</code> – handy when you want to fall
+back on everything <code>List</code> already has, for any container you
+can <code>Foldable.foldr</code> over.</li>
+<li><code>size</code>: how many elements, by combining each one with “add
+one to the count” instead of doing anything with its value.</li>
+<li><code>fold</code>: last class’s <code>mfold</code>, except it now works on <em>any</em>
+<code>Foldable</code>, because <code>Monoid.op</code>/<code>Monoid.id</code> are exactly the
+<code>(α → β → β)</code>/<code>β</code> that <code>foldr</code> wants once you set <code>β := α</code>.</li>
+</ul>
+<pre><code class="language-lean">def toList {F : Type → Type} [Foldable F] {α : Type} (xs : F α) : List α :=
+  Foldable.foldr List.cons [] xs
+
+def size {F : Type → Type} [Foldable F] {α : Type} (xs : F α) : Nat :=
+  Foldable.foldr (fun _ n =&gt; n + 1) 0 xs
+
+def fold {F : Type → Type} [Foldable F] {α : Type} [Monoid α] (xs : F α) : α :=
+  Foldable.foldr Monoid.op Monoid.id xs
+
+#eval toList sampleTree            -- [1, 2, 3]
+#eval toList (some "hi")           -- ["hi"]
+#eval toList (none : Option Nat)   -- []
+
+#eval size sampleTree              -- 3
+#eval size [1, 2, 3, 4]            -- 4
+#eval size (none : Option Nat)     -- 0
+
+#eval fold (α := Nat) sampleTree           -- 6, via Monoid Nat
+#eval fold (α := Nat) [2, 3, 4]            -- 9, agrees with mfold
+#eval fold (α := String) (some "only one") -- "only one"
+</code></pre>
+<p><code>fold</code> on a <code>List</code> and <code>mfold</code> compute the same answer on every
+input – <code>Foldable List</code>’s <code>foldr</code> just <em>is</em> <code>List.foldr</code>, and
+<code>mfold</code>’s recursion is <code>List.foldr Monoid.op Monoid.id</code> unrolled
+by hand. <code>mfold</code> wasn’t wrong; it was <code>fold</code> with <code>F</code> hardwired
+to <code>List</code> before <code>Foldable</code> existed to say so.</p>
+<h2 id="a-second-example-lawfulmap"><a class="header" href="#a-second-example-lawfulmap">A Second Example: <code>LawfulMap</code></a></h2>
+<p><code>Foldable</code> followed one recipe: a typeclass over a <em>container</em>
+<code>F : Type → Type</code>; a method whose own <em>element types</em> (<code>α</code>/<code>β</code>)
+are separate parameters, not fixed by <code>F</code>; and, same as <code>Monoid</code>,
+laws bundled in as proof fields so only well-behaved instances
+compile. <code>map</code> fits the same recipe.</p>
+<p>The two laws say what “map” has to mean for <em>any</em> container, not
+just <code>List</code>: <code>mapId</code> says mapping the identity function changes
+nothing – same shape, nothing dropped or duplicated. <code>mapComp</code>
+says mapping with <code>g</code> and then <code>h</code> matches mapping with their
+composite in one pass – each element is transformed on its own,
+in place, independent of the other elements and independent of
+whether you do it in one step or two.</p>
+<pre><code class="language-lean">class LawfulMap (F : Type → Type) where
+  map     : {α β : Type} → (α → β) → F α → F β
+  mapId   : ∀ {α : Type} (xs : F α), map id xs = xs
+  mapComp : ∀ {α β γ : Type} (g : α → β) (h : β → γ) (xs : F α),
+    map (h ∘ g) xs = map h (map g xs)
+</code></pre>
+<p><code>List</code>’s instance is <code>List.map</code> itself, with the two laws proved
+by induction on the list.</p>
+<pre><code class="language-lean">instance : LawfulMap List where
+  map     := List.map
+  mapId   := by intro α xs; induction xs &lt;;&gt; simp_all
+  mapComp := by intro α β γ g h xs; induction xs &lt;;&gt; simp_all
+</code></pre>
+<p><code>Option</code>’s instance leaves <code>none</code> alone and maps under <code>some</code> –
+both laws check by cases, no induction needed since there’s no
+recursive structure to induct on.</p>
+<pre><code class="language-lean">instance : LawfulMap Option where
+  map     := Option.map
+  mapId   := by intro α xs; cases xs &lt;;&gt; rfl
+  mapComp := by intro α β γ g h xs; cases xs &lt;;&gt; rfl
+</code></pre>
+<p><code>Tree</code>’s instance is <code>treeMap</code>, structured exactly like <code>treeFoldr</code>
+above: recurse left, transform the value, recurse right. Same
+self-recursion rule applies – it’s a plain <code>def</code> first, not
+written directly inside the <code>instance</code>. The two laws then follow
+by induction on the tree, exactly as they did for <code>List</code>.</p>
+<pre><code class="language-lean">def treeMap {α β : Type} (f : α → β) : Tree α → Tree β
+| Tree.leaf =&gt; Tree.leaf
+| Tree.node l v r =&gt; Tree.node (treeMap f l) (f v) (treeMap f r)
+
+instance : LawfulMap Tree where
+  map     := treeMap
+  mapId   := by intro α xs; induction xs &lt;;&gt; simp_all [treeMap]
+  mapComp := by intro α β γ g h xs; induction xs &lt;;&gt; simp_all [treeMap]
+
+#eval LawfulMap.map (· + 1) [1, 2, 3]            -- [2, 3, 4]
+#eval LawfulMap.map (· + 1) (some 5)             -- some 6
+#eval LawfulMap.map (· + 1) (none : Option Nat)  -- none
+#eval LawfulMap.map (· + 1) sampleTree            -- Tree with 2, 3, 4
+</code></pre>
+<p>And exactly like <code>Foldable.foldr</code> bought <code>toList</code>/<code>size</code>/<code>fold</code>
+for free, <code>LawfulMap.map</code> alone is enough to write one generic
+function that works over any container at all – no <code>F</code>-specific
+code, just the method the laws are attached to.</p>
+<pre><code class="language-lean">def increment {F : Type → Type} [LawfulMap F] (xs : F Nat) : F Nat :=
+  LawfulMap.map (· + 1) xs
+
+#eval increment [1, 2, 3]            -- [2, 3, 4]
+#eval increment (some 5)             -- some 6
+#eval increment (none : Option Nat)  -- none
+#eval toList (LawfulMap.map (· + 1) sampleTree)  -- [2, 3, 4]
+</code></pre>
+<h2 id="exercises"><a class="header" href="#exercises">EXERCISES</a></h2>
+<ol>
+<li>
+<p>Give <code>Array</code> a <code>Foldable</code> instance (Lean’s <code>Array.foldr</code> has
+the right shape already, same as <code>List</code>’s did). Confirm
+<code>size</code>/<code>toList</code>/<code>fold</code> all work on an <code>Array Nat</code> with no
+changes to those three definitions.</p>
+</li>
+<li>
+<p>Define <code>sum {F : Type → Type} [Foldable F] (xs : F Nat) : Nat</code>
+directly from <code>Foldable.foldr</code> (no <code>Monoid</code> involved), and
+confirm it agrees with <code>fold (α := Nat)</code> on every example
+above – <code>Monoid Nat</code> already means <code>+</code>/<code>0</code>, so the two
+should compute the same answer. Then build a <code>Monoid Nat</code>
+<em>value</em> using <code>*</code>/<code>1</code> (same <code>natMulMonoid</code> idea as last
+class’s exercises – it can’t be a second <code>instance</code> for the
+same reason), and define <code>product</code> by calling
+<code>Foldable.foldr</code> with that value’s <code>op</code>/<code>id</code> directly,
+since <code>fold</code> itself can only ever find the one registered
+<code>Monoid Nat</code> instance.</p>
+</li>
+<li>
+<p>Define <code>any</code>/<code>all : {F : Type → Type} → [Foldable F] → (α → Bool) → F α → Bool</code> directly from <code>Foldable.foldr</code> (no
+<code>Monoid</code> needed – <code>Bool</code> with <code>||</code>/<code>false</code> and <code>&amp;&amp;</code>/<code>true</code>
+are both monoids, but you can also just write the recursion
+by hand with <code>foldr</code> as the primitive). Check <code>any</code>/<code>all</code>
+against <code>sampleTree</code> and a <code>List Nat</code>.</p>
+</li>
+<li>
+<p><code>Tree</code>’s <code>foldr</code> above visits left-subtree, value,
+right-subtree – “in-order.” Define a <em>second</em> <code>Tree</code>
+container, <code>PreTree</code>, identical to <code>Tree</code> except its
+<code>Foldable</code> instance visits value-left-right instead
+(“pre-order”), and confirm <code>toList</code> on the same shape of
+tree gives a different list depending on which one you used.
+(You cannot give <code>Tree</code> itself a second <code>Foldable</code> instance
+for the same reason <code>Nat</code> couldn’t wear two <code>Monoid</code>s –
+typeclass resolution needs one canonical choice per type.)</p>
+</li>
+<li>
+<p>Lean’s own <code>for x in xs do ...</code> loop syntax is backed by a
+typeclass with the same flavor as <code>Foldable</code>, <code>ForIn</code>, except
+it abstracts over <em>how to iterate with side effects</em> rather
+than <em>how to combine into one value</em>. Look up <code>ForIn</code> and
+write a one-paragraph comparison: what does <code>Foldable.foldr</code>
+buy you that <code>ForIn</code>’s <code>forIn</code> doesn’t, and vice versa?</p>
+</li>
+</ol>
+<h2 id="answers"><a class="header" href="#answers">ANSWERS</a></h2>
+<h3 id="exercise-1-array-as-foldable"><a class="header" href="#exercise-1-array-as-foldable">Exercise 1: <code>Array</code> as <code>Foldable</code></a></h3>
+<p>The pattern is now clear: for any container with a <code>foldr</code>
+operation that matches <code>(α → β → β) → β → F α → β</code>, we just
+point the <code>Foldable</code> instance at that existing function.
+<code>Array</code> is no exception – Lean already ships with <code>Array.foldr</code>,
+which has exactly the right shape. This is the easiest instance
+to write because we’re literally just delegating to something
+that already exists.</p>
+<pre><code class="language-lean">instance : Foldable Array where
+  foldr := Array.foldr
+
+#eval size (#[1, 2, 3, 4] : Array Nat)    -- 4
+#eval toList (#[5, 6] : Array Nat)        -- [5, 6]
+#eval fold (#[2, 3, 4] : Array Nat)       -- 9
+</code></pre>
+<p>Notice that <code>size</code>, <code>toList</code>, and <code>fold</code> work unchanged. That’s
+the whole point of <code>Foldable</code> – once the instance exists, every
+generic function built on top of <code>foldr</code> instantly works for
+this new container, no re-implementation needed.</p>
+<h3 id="exercise-2-sum-and-product"><a class="header" href="#exercise-2-sum-and-product">Exercise 2: <code>sum</code> and <code>product</code></a></h3>
+<p>We can define <code>sum</code> directly from <code>Foldable.foldr</code> without
+reaching for <code>Monoid</code> at all. All we need is to pass <code>+</code> as the
+combining step and <code>0</code> as the base case – the same choice that
+the <code>Monoid Nat</code> instance makes for <code>op</code> and <code>id</code>.</p>
+<pre><code class="language-lean">def sum {F : Type → Type} [Foldable F] (xs : F Nat) : Nat :=
+  Foldable.foldr (· + ·) 0 xs
+
+#eval sum sampleTree           -- 6
+#eval sum [2, 3, 4]            -- 9
+#eval sum (some 5)             -- 5
+#eval sum (none : Option Nat)  -- 0
+</code></pre>
+<p>Check: <code>fold (α := Nat)</code> on the same inputs also computes <code>6</code>,
+<code>9</code>, <code>5</code>, and <code>0</code> respectively. They agree because they’re using
+the same combining strategy – one is written out explicitly
+with <code>(· + ·)</code> and <code>0</code>, the other looks them up via the
+<code>Monoid Nat</code> typeclass instance, but they’re the same numbers.</p>
+<p>Now, for products: <code>Monoid Nat</code> is fixed to <code>+</code> and <code>0</code>, so
+we can’t make it also mean <code>*</code> and <code>1</code> via a second instance
+(typeclass resolution needs one answer per type). Instead,
+we’ll build a <code>Monoid Nat</code> <em>value</em>, and pass its <code>op</code>/<code>id</code>
+fields directly to <code>Foldable.foldr</code>.</p>
+<pre><code class="language-lean">@[instance_reducible]
+def natMulMonoid : Monoid Nat where
+  op      := (· * ·)
+  id      := 1
+  assoc   := Nat.mul_assoc
+  idLeft  := Nat.one_mul
+  idRight := Nat.mul_one
+
+def product {F : Type → Type} [Foldable F] (xs : F Nat) : Nat :=
+  Foldable.foldr natMulMonoid.op natMulMonoid.id xs
+
+#eval product sampleTree           -- 6 (1 * 2 * 3)
+#eval product [2, 3, 4]            -- 24
+#eval product (some 5)             -- 5
+#eval product (none : Option Nat)  -- 1
+</code></pre>
+<p>The key insight: <code>Monoid</code> is just a bundle of data (<code>op</code>, <code>id</code>,
+and proofs). When you can’t register it as an instance, you
+just pass it as an explicit value and unpack the fields you
+need with dot notation.</p>
+<h3 id="exercise-3-any-and-all"><a class="header" href="#exercise-3-any-and-all">Exercise 3: <code>any</code> and <code>all</code></a></h3>
+<p>These operations ask a question about the elements rather than
+combining them into a single result. The “base case” is whether
+we’ve found what we’re looking for yet, and the “combining step”
+checks one element and asks: “does this make our overall answer
+true or false?”</p>
+<p>For <code>any</code>, we’re looking for <em>at least one</em> element that satisfies
+the predicate. Start from <code>false</code> (we haven’t found a match yet),
+and short-circuit to <code>true</code> as soon as we encounter an element
+where <code>p x</code> is true. Logically, combining is OR: <code>(p x) || accumulator</code>.</p>
+<p>For <code>all</code>, we’re checking that <em>every</em> element satisfies the
+predicate. Start from <code>true</code> (no violations yet), and flip to
+<code>false</code> if we find even one element where <code>p x</code> is false.
+Logically, combining is AND: <code>(p x) &amp;&amp; accumulator</code>.</p>
+<pre><code class="language-lean">def any {F : Type → Type} [Foldable F] {α : Type} (p : α → Bool) (xs : F α) : Bool :=
+  Foldable.foldr (fun x acc =&gt; p x || acc) false xs
+
+def all {F : Type → Type} [Foldable F] {α : Type} (p : α → Bool) (xs : F α) : Bool :=
+  Foldable.foldr (fun x acc =&gt; p x &amp;&amp; acc) true xs
+
+#eval any (· &gt; 2) sampleTree              -- true (3 &gt; 2)
+#eval any (· &gt; 5) sampleTree              -- false (none exceed 5)
+#eval any (· &gt; 2) [1, 2, 3, 4]            -- true (3, 4 exceed 2)
+
+#eval all (· &gt; 0) sampleTree              -- true (all are positive)
+#eval all (· &gt; 2) sampleTree              -- false (1 and 2 are not &gt; 2)
+#eval all (· &gt; 0) [1, 2, 3, 4]            -- true (all are positive)
+</code></pre>
+<p>Notice: <code>any</code> and <code>all</code> work the same on <code>Tree</code>, <code>List</code>, and
+<code>Option</code> – all thanks to <code>Foldable</code>. The predicate is generic
+(we could pass any <code>α → Bool</code> function), the container is generic,
+and the logic is container-agnostic. This is abstraction paying
+off: one definition, infinite reuse.</p>
+<h3 id="exercise-4-pre-order-traversal-with-pretree"><a class="header" href="#exercise-4-pre-order-traversal-with-pretree">Exercise 4: Pre-order Traversal with <code>PreTree</code></a></h3>
+<p>The <code>Tree</code> instance above uses in-order traversal: left subtree,
+then the value, then the right subtree. But folding isn’t married
+to any particular order – the recursive structure is the same,
+only the arrangement changes.</p>
+<p><code>PreTree</code> is structurally identical to <code>Tree</code> (same constructors,
+same shape). The only difference is its <code>Foldable</code> instance: when
+you reach a <code>node</code>, visit the value <em>first</em>, then the left subtree,
+then the right subtree. Because a type can only have one canonical
+<code>Foldable</code> instance, and we want to show that <em>different orders
+are possible</em>, we need a separate type.</p>
+<pre><code class="language-lean">inductive PreTree (α : Type) where
+| leaf
+| node (v : α) (l : PreTree α) (r : PreTree α)
+</code></pre>
+<p>Notice we rearranged the fields in the <code>node</code> constructor:
+<code>v : α</code> comes before the subtrees, matching the pre-order
+traversal (visit value first). This isn’t strictly necessary
+for the instance to work, but it makes the structure self-documenting.</p>
+<p>For pre-order folding, the key insight is: we want the combining
+function to see elements in pre-order (value first, then left,
+then right). In <code>foldr</code> terms, that means:
+<code>f v (foldr-left-subtree (foldr-right-subtree z))</code></p>
+<p>This threads the value through as the first element, then folds
+the left subtree into that result, then folds the right subtree
+into the left’s result.</p>
+<pre><code class="language-lean">def preTreeFoldr {α β : Type} (f : α → β → β) (z : β) : PreTree α → β
+| PreTree.leaf =&gt; z
+| PreTree.node v l r =&gt; f v (preTreeFoldr f (preTreeFoldr f z r) l)
+
+instance : Foldable PreTree where
+  foldr := preTreeFoldr
+
+-- Same tree shape, but as a PreTree:
+def samplePreTree : PreTree Nat :=
+  PreTree.node
+    2
+    (PreTree.node 1 PreTree.leaf PreTree.leaf)
+    (PreTree.node 3 PreTree.leaf PreTree.leaf)
+
+#eval toList sampleTree       -- [1, 2, 3]  (in-order)
+#eval toList samplePreTree    -- [2, 1, 3]  (pre-order)
+</code></pre>
+<p>Pre-order visits the value before its subtrees, so <code>2</code> comes
+first, then <code>1</code> from the left, then <code>3</code> from the right.
+In-order visits left subtree, then value, then right subtree,
+giving us the sorted order: <code>1</code>, <code>2</code>, <code>3</code>. One tree structure,
+two different instances, two different traversal orders. The
+whole point of <code>Foldable</code> is that we don’t have to rewrite
+<code>toList</code> – it works off <code>foldr</code> alone, and <code>foldr</code>’s implementation
+<em>is</em> the traversal order.</p>
+<h3 id="exercise-5-foldablefoldr-vs-forin"><a class="header" href="#exercise-5-foldablefoldr-vs-forin">Exercise 5: <code>Foldable.foldr</code> vs. <code>ForIn</code></a></h3>
+<p><code>Foldable</code> and <code>ForIn</code> are solving related but distinct problems.
+<code>Foldable.foldr</code> takes a container and a pure combining function
+(no side effects allowed), and uses the function to thread values
+through a computation that produces one final result. <code>ForIn</code> is
+designed for imperative-style <code>for x in xs do ...</code> loops: it
+threads side effects (printing, modifying mutable state, throwing
+exceptions) through the iteration, and the goal is often <em>not</em> to
+produce a final value but just to perform those effects in order.</p>
+<p>For example, with <code>Foldable</code>, you combine values into one result:</p>
+<pre><code class="language-lean">#eval fold sampleTree  -- one number: 6
+</code></pre>
+<p>With <code>ForIn</code>, you perform side effects for each element (on a <code>List</code>,
+which has a <code>ForIn</code> instance):</p>
+<pre><code class="language-lean">def printList (xs : List Nat) : IO Unit := do
+  for x in xs do
+    IO.println s!"Element: {x}"
+
+#eval printList [1, 2, 3]
+-- Prints:
+-- Element: 1
+-- Element: 2
+-- Element: 3
+</code></pre>
+<p><code>foldr</code> gives you compositional abstraction – you can nest folds,
+combine fold results, reason about what one fold computes – while
+<code>forIn</code> is built for sequential iteration with side effects, where
+that kind of composition doesn’t make as much sense. In other
+words: <code>Foldable</code> is for <em>functional</em> consumption of containers,
+<code>ForIn</code> is for <em>imperative</em> iteration over them. You could
+implement <code>ForIn</code> using <code>Foldable</code> (fold over each element,
+performing the effect), but <code>forIn</code> is often backed by different
+recursion that’s optimized for side effects, while <code>foldr</code> is
+optimized for pure functional composition.</p>
+<pre><code class="language-lean">end GeneralizedFold
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/sideNotes_20261026.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E11_Groups.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/sideNotes_20261026.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E11_Groups.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

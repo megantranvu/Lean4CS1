@@ -1,0 +1,870 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Theory, Implementation, and Proof - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
+</code></pre>
+<h1 id="e15-theory-implementation-and-proof"><a class="header" href="#e15-theory-implementation-and-proof">E15: Theory, Implementation, and Proof</a></h1>
+<h2 id="architecture"><a class="header" href="#architecture">Architecture</a></h2>
+<p>This lesson demonstrates a fundamental pattern in mathematics and software:</p>
+<ol>
+<li>
+<p><strong>Theory Layer</strong>: Abstract definitions and axioms</p>
+<ul>
+<li><code>AffineSpaceTheory</code> and <code>VectorSpaceTheory</code> state what properties structures must have</li>
+<li>No specific types; works over arbitrary type parameters</li>
+</ul>
+</li>
+<li>
+<p><strong>Implementation Layer</strong>: Concrete instances</p>
+<ul>
+<li>Three implementations, over ℚ, ℚ² and ℚ³, each giving points and vectors
+their own distinct types</li>
+<li>Each satisfies the abstract theory</li>
+</ul>
+</li>
+<li>
+<p><strong>Proof Bridge</strong>: Theorems showing each implementation satisfies the theory</p>
+<ul>
+<li>Proves that concrete instances meet abstract requirements</li>
+<li>Justifies using abstract reasoning to derive facts about implementations</li>
+</ul>
+</li>
+</ol>
+<p>This pattern separates <em>what we require</em> (theory) from <em>what we provide</em> (implementation),
+with proofs connecting them. This is the essence of abstraction.</p>
+<pre><code class="language-lean">namespace TheoryImplProof
+</code></pre>
+<h2 id="theory-layer-abstract-requirements-for-geometric-structures"><a class="header" href="#theory-layer-abstract-requirements-for-geometric-structures">Theory Layer: Abstract Requirements for Geometric Structures</a></h2>
+<p>We abstract the essential properties that make something an affine or vector space,
+without committing to any specific type. Rather than re-documenting Group and
+AffineSpace axioms (see E13 and E14), we provide a minimal recap here.</p>
+<h3 id="abstract-theory-recap-and-abstraction"><a class="header" href="#abstract-theory-recap-and-abstraction">Abstract Theory: Recap and Abstraction</a></h3>
+<p>From E13, a Group has operation, identity, associativity, and inverses.
+From E14, an AffineSpace has a Group acting on points via vadd/vsub.
+Now we formalize these patterns generically over arbitrary types.</p>
+<pre><code class="language-lean">class Group (α : Type) where
+  op      : α → α → α
+  id      : α
+  assoc   : ∀ a b c : α, op (op a b) c = op a (op b c)
+  idLeft  : ∀ a : α, op id a = a
+  idRight : ∀ a : α, op a id = a
+  inv     : α → α
+  invLeft : ∀ a : α, op (inv a) a = id
+  invRight: ∀ a : α, op a (inv a) = id
+
+instance [Group α] : Add α where add := Group.op
+instance [Group α] : Neg α where neg := Group.inv
+instance [Group α] : Zero α where zero := Group.id
+
+class AffineSpaceTheory (V : Type) (P : Type) where
+  [groupV : Group V]
+  vadd    : V → P → P
+  vsub    : P → P → V
+  vaddAssoc : ∀ v w : V, ∀ p : P, vadd v (vadd w p) = vadd (groupV.op v w) p
+  vaddZero  : ∀ p : P, vadd groupV.id p = p
+  vsubAdd   : ∀ p q : P, vadd (vsub q p) p = q
+  addVsub   : ∀ v : V, ∀ p : P, vsub (vadd v p) p = v
+
+/- Standard notation typeclasses -/
+class VAdd (V : Type) (P : Type) where vadd : V → P → P
+class VSub (P : Type) (V : Type) where vsub : P → P → V
+
+instance {V P}[AffineSpaceTheory V P] : VAdd V P where vadd := AffineSpaceTheory.vadd
+instance {V P} [AffineSpaceTheory V P] : VAdd V P where vadd := AffineSpaceTheory.vadd
+instance {V P} [AffineSpaceTheory V P] : VSub P V where vsub := AffineSpaceTheory.vsub
+
+-- Both at precedence 65, matching mathlib. `-ᵥ` must bind tighter than `=`
+-- (precedence 50), or a goal like `q -ᵥ p = v` fails to parse.
+infixl:65 " +ᵥ " =&gt; VAdd.vadd
+infixl:65 " -ᵥ " =&gt; VSub.vsub
+</code></pre>
+<h3 id="abstract-theory-vectorspacetheory"><a class="header" href="#abstract-theory-vectorspacetheory">Abstract Theory: VectorSpaceTheory</a></h3>
+<p>A vector space requires:</p>
+<ul>
+<li>scalars <code>F</code>, carrying multiplication, a <code>1</code>, and an additive group structure</li>
+<li>vectors <code>V</code>, carrying an additive group structure</li>
+<li>a scalar multiplication <code>smul : F → V → V</code></li>
+<li>four axioms relating the scalar operations to the vector ones</li>
+</ul>
+<p>We reuse our own <code>Group</code> class for the additive structure of <em>both</em> <code>F</code> and
+<code>V</code>, which is why <code>groupF</code> and <code>groupV</code> appear below. <code>groupF.op</code> is addition
+on scalars and <code>groupF.id</code> is the scalar <code>0</code>; likewise for vectors. Scalar
+multiplication and <code>1</code> come from Lean’s <code>Mul</code> and <code>One</code>.</p>
+<h3 id="module-or-vector-space-the-precise-difference"><a class="header" href="#module-or-vector-space-the-precise-difference">Module or Vector Space? The Precise Difference</a></h3>
+<p>A qualification about the name, since these four axioms are exactly the
+<em>module</em> axioms. The two notions have <strong>identical axioms</strong>; the difference is
+entirely a condition on the scalars:</p>
+<ul>
+<li>a <strong>module</strong> over <code>R</code> needs <code>R</code> to be a ring: scalars have <code>+</code>, <code>*</code>, <code>0</code>, <code>1</code></li>
+<li>a <strong>vector space</strong> over <code>K</code> needs <code>K</code> to be a <em>field</em>: additionally every
+non-zero scalar has a multiplicative inverse</li>
+</ul>
+<p>So a vector space is not a different structure. It is a module whose scalars
+can be divided by. Nothing in the axioms changes, which is exactly why every
+theorem below holds in both settings.</p>
+<p>What invertible scalars buy is the ability to <em>undo</em> a scaling. Over a field,
+if <code>a ≠ 0</code> then <code>a⁻¹ • (a • v) = (a⁻¹ * a) • v = 1 • v = v</code>, by <code>mulSmul</code>
+then <code>oneSmul</code>. Over a mere ring there is no <code>a⁻¹</code> to apply: working over ℤ
+you can double a vector but not halve it.</p>
+<p>The sharpest symptom of that gap is <em>torsion</em>. In a module, <code>a • v = 0</code> can
+happen with <code>a ≠ 0</code> and <code>v ≠ 0</code> – take ℤ/6 as a module over ℤ, where
+<code>2 • 3 = 6 = 0</code> though neither factor is zero. In a vector space this is
+impossible: scale by <code>a⁻¹</code> and <code>v = a⁻¹ • 0 = 0</code>, using <code>vector_scalar_zero</code>
+proven later in this file. Torsion is in turn why a module need not have a
+basis or a well-defined dimension, while every vector space has both; ℤ/6 has
+no ℤ-basis at all.</p>
+<p>Modules over ℤ are precisely the abelian groups, so this is a genuinely wider
+notion rather than a technicality. Mathlib reflects all of this: it provides
+<code>Module R M</code> for a semiring <code>R</code>, and a vector space is just <code>Module K V</code> with
+<code>K</code> a field – there is no separate <code>VectorSpace</code> class.</p>
+<p>We do not state the field requirement here, because none of the theorems
+below need it. So <code>VectorSpaceTheory F V</code> says “<code>V</code> is a module over <code>F</code>”,
+and it is a vector space exactly when <code>F</code> is a field, as ℚ is in all three
+implementations.</p>
+<pre><code class="language-lean">class VectorSpaceTheory (F V : Type) [Mul F] [One F] where
+  [groupF : Group F]
+  [groupV : Group V]
+  smul    : F → V → V
+  -- Scaling by 1 does nothing.
+  oneSmul : ∀ v : V, smul 1 v = v
+  -- Scaling by a product is scaling twice.
+  mulSmul : ∀ a b : F, ∀ v : V, smul (a * b) v = smul a (smul b v)
+  -- Scalar multiplication distributes over vector addition.
+  smulAdd : ∀ a : F, ∀ v w : V,
+    smul a (groupV.op v w) = groupV.op (smul a v) (smul a w)
+  -- ...and over scalar addition.
+  addSmul : ∀ a b : F, ∀ v : V,
+    smul (groupF.op a b) v = groupV.op (smul a v) (smul b v)
+
+instance [Mul F] [One F] [VectorSpaceTheory F V] : SMul F V where
+  smul := VectorSpaceTheory.smul
+</code></pre>
+<h3 id="two-cancellation-facts"><a class="header" href="#two-cancellation-facts">Two Cancellation Facts</a></h3>
+<p>Proved once for any group, so that two of the four affine laws become single
+terms at every dimension below. Each is a <code>calc</code> chain naming the axiom it
+uses at each step: associativity, then an inverse law, then an identity law.</p>
+<pre><code class="language-lean">theorem op_inv_op_cancel {α : Type} [Group α] (a b : α) :
+    Group.op (Group.op a (Group.inv b)) b = a :=
+  calc Group.op (Group.op a (Group.inv b)) b
+      = Group.op a (Group.op (Group.inv b) b) := Group.assoc a (Group.inv b) b
+    _ = Group.op a Group.id                   := congrArg (Group.op a) (Group.invLeft b)
+    _ = a                                     := Group.idRight a
+
+theorem op_op_inv_cancel {α : Type} [Group α] (a b : α) :
+    Group.op (Group.op a b) (Group.inv b) = a :=
+  calc Group.op (Group.op a b) (Group.inv b)
+      = Group.op a (Group.op b (Group.inv b)) := Group.assoc a b (Group.inv b)
+    _ = Group.op a Group.id                   := congrArg (Group.op a) (Group.invRight b)
+    _ = a                                     := Group.idRight a
+</code></pre>
+<h2 id="implementation-layer-three-concrete-instances"><a class="header" href="#implementation-layer-three-concrete-instances">Implementation Layer: Three Concrete Instances</a></h2>
+<p>Each implementation provides both an AffineSpaceTheory and VectorSpaceTheory instance.</p>
+<h3 id="points-and-vectors-get-their-own-types"><a class="header" href="#points-and-vectors-get-their-own-types">Points and Vectors Get Their Own Types</a></h3>
+<p>One decision shapes every instance below. The theory layer takes <em>two</em> type
+parameters, <code>AffineSpaceTheory V P</code>, and we honour that separation in the
+implementations: at each dimension there is a <code>PointN</code> type and a <code>VectorN</code>
+type, and they are different types even though each is implemented as the
+same tuple of rationals.</p>
+<p>Instantiating both parameters with one type – <code>AffineSpaceTheory (ℚ × ℚ) (ℚ × ℚ)</code> – satisfies the axioms, but it lets you add two points, an
+operation with no geometric meaning. Declaring a <code>structure</code> with a single
+field costs a few lines and makes that a type error instead. The torsors and
+affine space lessons introduced the same device; here it recurs at three
+dimensions, which is why the names carry the dimension.</p>
+<p>The scalars stay bare <code>Rat</code>. They are not a geometric carrier, and ℚ needs to
+remain ℚ for <code>VectorSpaceTheory</code>’s <code>Mul</code> and <code>One</code> constraints to be the
+familiar ones.</p>
+<h3 id="implementation-1-ℚ-1-dimensional"><a class="header" href="#implementation-1-ℚ-1-dimensional">Implementation 1: ℚ (1-Dimensional)</a></h3>
+<p>The rational line. First the group of scalars, which is both the scalar
+structure <code>groupF</code> for every vector space below and the representation that
+the 1-dimensional point and vector types wrap.</p>
+<pre><code class="language-lean">instance : Group Rat where
+  op      : Rat → Rat → Rat := (· + ·)
+  id      : Rat := 0
+  assoc   : ∀ a b c : Rat, (a + b) + c = a + (b + c) := Rat.add_assoc
+  idLeft  : ∀ a : Rat, 0 + a = a := Rat.zero_add
+  idRight : ∀ a : Rat, a + 0 = a := Rat.add_zero
+  inv     : Rat → Rat := fun q =&gt; -q
+  invLeft : ∀ a : Rat, (-a) + a = 0 := Rat.neg_add_cancel
+  invRight: ∀ a : Rat, a + (-a) = 0 := Rat.add_neg_cancel
+
+structure Vector1 where
+  ofScalar ::
+  toScalar : Rat
+deriving DecidableEq
+
+structure Point1 where
+  ofScalar ::
+  toScalar : Rat
+deriving DecidableEq
+
+instance : Repr Vector1 where reprPrec v _ := "Vector1 " ++ repr v.toScalar
+instance : Repr Point1  where reprPrec p _ := "Point1 "  ++ repr p.toScalar
+</code></pre>
+<p><code>Vector1</code> becomes a group by <em>transporting</em> the instance above across the
+wrapper: unwrap, defer to ℚ, wrap the result. Each law follows from the
+corresponding law on ℚ by <code>congrArg</code>, which lifts an equation on scalars to an
+equation on <code>Vector1</code>. No arithmetic is redone.</p>
+<pre><code class="language-lean">instance : Group Vector1 where
+  op v w      := ⟨Group.op v.toScalar w.toScalar⟩
+  id          := ⟨Group.id⟩
+  inv v       := ⟨Group.inv v.toScalar⟩
+  assoc a b c := congrArg Vector1.ofScalar (Group.assoc a.toScalar b.toScalar c.toScalar)
+  idLeft a    := congrArg Vector1.ofScalar (Group.idLeft a.toScalar)
+  idRight a   := congrArg Vector1.ofScalar (Group.idRight a.toScalar)
+  invLeft a   := congrArg Vector1.ofScalar (Group.invLeft a.toScalar)
+  invRight a  := congrArg Vector1.ofScalar (Group.invRight a.toScalar)
+</code></pre>
+<p>The affine space. <code>vsub</code> is “compose with the inverse”: the displacement from
+<code>p</code> to <code>q</code> is <code>q</code> combined with the undoing of <code>p</code>. For ℚ that computes the
+ordinary difference, and stating it group-theoretically makes <code>vsubAdd</code> and
+<code>addVsub</code> one rewrite each.</p>
+<pre><code class="language-lean">instance : AffineSpaceTheory Vector1 Point1 where
+  groupV   := inferInstance
+  vadd v p := ⟨Group.op v.toScalar p.toScalar⟩
+  vsub q p := ⟨Group.op q.toScalar (Group.inv p.toScalar)⟩
+  vaddAssoc v w p :=
+    congrArg Point1.ofScalar (Group.assoc v.toScalar w.toScalar p.toScalar).symm
+  vaddZero p := congrArg Point1.ofScalar (Group.idLeft p.toScalar)
+  vsubAdd p q := congrArg Point1.ofScalar (op_inv_op_cancel q.toScalar p.toScalar)
+  addVsub v p := congrArg Vector1.ofScalar (op_op_inv_cancel v.toScalar p.toScalar)
+</code></pre>
+<p>And the vector space: scaling a 1-dimensional vector is multiplying its single
+coordinate. Each axiom is then one library fact about rational multiplication,
+lifted through the constructor by <code>congrArg</code> exactly as the group laws were:
+<code>one_mul</code>, <code>mul_assoc</code>, <code>mul_add</code> and <code>add_mul</code> in turn. No axiom is restated
+and no arithmetic is redone.</p>
+<pre><code class="language-lean">instance : VectorSpaceTheory Rat Vector1 where
+  groupF    := inferInstance
+  groupV    := inferInstance
+  smul a v  := ⟨a * v.toScalar⟩
+  oneSmul v     := congrArg Vector1.ofScalar (one_mul v.toScalar)
+  mulSmul a b v := congrArg Vector1.ofScalar (mul_assoc a b v.toScalar)
+  smulAdd a v w := congrArg Vector1.ofScalar (mul_add a v.toScalar w.toScalar)
+  addSmul a b v := congrArg Vector1.ofScalar (add_mul a b v.toScalar)
+</code></pre>
+<h3 id="implementation-2-ℚ--ℚ-2-dimensional"><a class="header" href="#implementation-2-ℚ--ℚ-2-dimensional">Implementation 2: ℚ × ℚ (2-Dimensional)</a></h3>
+<p>The rational plane. Same three instances, same shape of proof; the only change
+is that the representation is a pair, so the group of the representation does
+its arithmetic componentwise.</p>
+<pre><code class="language-lean">instance : Group (Rat × Rat) where
+  op      : Rat × Rat → Rat × Rat → Rat × Rat := fun (a, b) (c, d) =&gt; (a + c, b + d)
+  id      : Rat × Rat := (0, 0)
+  assoc   : ∀ a b c : Rat × Rat, ((a.1 + b.1) + c.1, (a.2 + b.2) + c.2) = (a.1 + (b.1 + c.1), a.2 + (b.2 + c.2)) :=
+    fun a b c =&gt; Prod.ext (Rat.add_assoc a.1 b.1 c.1) (Rat.add_assoc a.2 b.2 c.2)
+  idLeft  : ∀ a : Rat × Rat, (0 + a.1, 0 + a.2) = a :=
+    fun a =&gt; Prod.ext (Rat.zero_add a.1) (Rat.zero_add a.2)
+  idRight : ∀ a : Rat × Rat, (a.1 + 0, a.2 + 0) = a :=
+    fun a =&gt; Prod.ext (Rat.add_zero a.1) (Rat.add_zero a.2)
+  inv     : Rat × Rat → Rat × Rat := fun (a, b) =&gt; (-a, -b)
+  invLeft : ∀ a : Rat × Rat, (-a.1 + a.1, -a.2 + a.2) = (0, 0) :=
+    fun a =&gt; Prod.ext (Rat.neg_add_cancel a.1) (Rat.neg_add_cancel a.2)
+  invRight: ∀ a : Rat × Rat, (a.1 + (-a.1), a.2 + (-a.2)) = (0, 0) :=
+    fun a =&gt; Prod.ext (Rat.add_neg_cancel a.1) (Rat.add_neg_cancel a.2)
+
+structure Vector2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+
+structure Point2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+
+instance : Repr Vector2 where reprPrec v _ := "Vector2 " ++ repr v.toPair
+instance : Repr Point2  where reprPrec p _ := "Point2 "  ++ repr p.toPair
+
+instance : Group Vector2 where
+  op v w      := ⟨Group.op v.toPair w.toPair⟩
+  id          := ⟨Group.id⟩
+  inv v       := ⟨Group.inv v.toPair⟩
+  assoc a b c := congrArg Vector2.ofPair (Group.assoc a.toPair b.toPair c.toPair)
+  idLeft a    := congrArg Vector2.ofPair (Group.idLeft a.toPair)
+  idRight a   := congrArg Vector2.ofPair (Group.idRight a.toPair)
+  invLeft a   := congrArg Vector2.ofPair (Group.invLeft a.toPair)
+  invRight a  := congrArg Vector2.ofPair (Group.invRight a.toPair)
+
+instance : AffineSpaceTheory Vector2 Point2 where
+  groupV   := inferInstance
+  vadd v p := ⟨Group.op v.toPair p.toPair⟩
+  vsub q p := ⟨Group.op q.toPair (Group.inv p.toPair)⟩
+  vaddAssoc v w p :=
+    congrArg Point2.ofPair (Group.assoc v.toPair w.toPair p.toPair).symm
+  vaddZero p := congrArg Point2.ofPair (Group.idLeft p.toPair)
+  vsubAdd p q := congrArg Point2.ofPair (op_inv_op_cancel q.toPair p.toPair)
+  addVsub v p := congrArg Vector2.ofPair (op_op_inv_cancel v.toPair p.toPair)
+
+instance : VectorSpaceTheory Rat Vector2 where
+  groupF   := inferInstance
+  groupV   := inferInstance
+  smul a v := ⟨(a * v.toPair.1, a * v.toPair.2)⟩
+  oneSmul v := congrArg Vector2.ofPair
+    (Prod.ext (one_mul v.toPair.1) (one_mul v.toPair.2))
+  mulSmul a b v := congrArg Vector2.ofPair
+    (Prod.ext (mul_assoc a b v.toPair.1) (mul_assoc a b v.toPair.2))
+  smulAdd a v w := congrArg Vector2.ofPair
+    (Prod.ext (mul_add a v.toPair.1 w.toPair.1) (mul_add a v.toPair.2 w.toPair.2))
+  addSmul a b v := congrArg Vector2.ofPair
+    (Prod.ext (add_mul a b v.toPair.1) (add_mul a b v.toPair.2))
+</code></pre>
+<h3 id="implementation-3-ℚ--ℚ--ℚ-3-dimensional"><a class="header" href="#implementation-3-ℚ--ℚ--ℚ-3-dimensional">Implementation 3: ℚ × ℚ × ℚ (3-Dimensional)</a></h3>
+<p>Three dimensions, no new ideas – which is the point of showing it. Note that
+<code>Vector2</code> and <code>Vector3</code> are distinct types, so mixing dimensions is a type
+error and not a silently wrong computation.</p>
+<pre><code class="language-lean">instance : Group (Rat × Rat × Rat) where
+  op      : Rat × Rat × Rat → Rat × Rat × Rat → Rat × Rat × Rat := fun (a, b, c) (d, e, f) =&gt; (a + d, b + e, c + f)
+  id      : Rat × Rat × Rat := (0, 0, 0)
+  assoc   : ∀ a b c : Rat × Rat × Rat, ((a.1 + b.1) + c.1, (a.2.1 + b.2.1) + c.2.1, (a.2.2 + b.2.2) + c.2.2) = (a.1 + (b.1 + c.1), a.2.1 + (b.2.1 + c.2.1), a.2.2 + (b.2.2 + c.2.2)) :=
+    fun a b c =&gt; Prod.ext (Rat.add_assoc a.1 b.1 c.1)
+      (Prod.ext (Rat.add_assoc a.2.1 b.2.1 c.2.1) (Rat.add_assoc a.2.2 b.2.2 c.2.2))
+  idLeft  : ∀ a : Rat × Rat × Rat, (0 + a.1, 0 + a.2.1, 0 + a.2.2) = a :=
+    fun a =&gt; Prod.ext (Rat.zero_add a.1)
+      (Prod.ext (Rat.zero_add a.2.1) (Rat.zero_add a.2.2))
+  idRight : ∀ a : Rat × Rat × Rat, (a.1 + 0, a.2.1 + 0, a.2.2 + 0) = a :=
+    fun a =&gt; Prod.ext (Rat.add_zero a.1)
+      (Prod.ext (Rat.add_zero a.2.1) (Rat.add_zero a.2.2))
+  inv     : Rat × Rat × Rat → Rat × Rat × Rat := fun (a, b, c) =&gt; (-a, -b, -c)
+  invLeft : ∀ a : Rat × Rat × Rat, (-a.1 + a.1, -a.2.1 + a.2.1, -a.2.2 + a.2.2) = (0, 0, 0) :=
+    fun a =&gt; Prod.ext (Rat.neg_add_cancel a.1)
+      (Prod.ext (Rat.neg_add_cancel a.2.1) (Rat.neg_add_cancel a.2.2))
+  invRight: ∀ a : Rat × Rat × Rat, (a.1 + (-a.1), a.2.1 + (-a.2.1), a.2.2 + (-a.2.2)) = (0, 0, 0) :=
+    fun a =&gt; Prod.ext (Rat.add_neg_cancel a.1)
+      (Prod.ext (Rat.add_neg_cancel a.2.1) (Rat.add_neg_cancel a.2.2))
+
+structure Vector3 where
+  ofTriple ::
+  toTriple : Rat × Rat × Rat
+deriving DecidableEq
+
+structure Point3 where
+  ofTriple ::
+  toTriple : Rat × Rat × Rat
+deriving DecidableEq
+
+instance : Repr Vector3 where reprPrec v _ := "Vector3 " ++ repr v.toTriple
+instance : Repr Point3  where reprPrec p _ := "Point3 "  ++ repr p.toTriple
+
+instance : Group Vector3 where
+  op v w      := ⟨Group.op v.toTriple w.toTriple⟩
+  id          := ⟨Group.id⟩
+  inv v       := ⟨Group.inv v.toTriple⟩
+  assoc a b c := congrArg Vector3.ofTriple (Group.assoc a.toTriple b.toTriple c.toTriple)
+  idLeft a    := congrArg Vector3.ofTriple (Group.idLeft a.toTriple)
+  idRight a   := congrArg Vector3.ofTriple (Group.idRight a.toTriple)
+  invLeft a   := congrArg Vector3.ofTriple (Group.invLeft a.toTriple)
+  invRight a  := congrArg Vector3.ofTriple (Group.invRight a.toTriple)
+
+instance : AffineSpaceTheory Vector3 Point3 where
+  groupV   := inferInstance
+  vadd v p := ⟨Group.op v.toTriple p.toTriple⟩
+  vsub q p := ⟨Group.op q.toTriple (Group.inv p.toTriple)⟩
+  vaddAssoc v w p :=
+    congrArg Point3.ofTriple (Group.assoc v.toTriple w.toTriple p.toTriple).symm
+  vaddZero p := congrArg Point3.ofTriple (Group.idLeft p.toTriple)
+  vsubAdd p q := congrArg Point3.ofTriple (op_inv_op_cancel q.toTriple p.toTriple)
+  addVsub v p := congrArg Vector3.ofTriple (op_op_inv_cancel v.toTriple p.toTriple)
+
+instance : VectorSpaceTheory Rat Vector3 where
+  groupF   := inferInstance
+  groupV   := inferInstance
+  smul a v := ⟨(a * v.toTriple.1, a * v.toTriple.2.1, a * v.toTriple.2.2)⟩
+  oneSmul v := congrArg Vector3.ofTriple
+    (Prod.ext (one_mul v.toTriple.1)
+      (Prod.ext (one_mul v.toTriple.2.1) (one_mul v.toTriple.2.2)))
+  mulSmul a b v := congrArg Vector3.ofTriple
+    (Prod.ext (mul_assoc a b v.toTriple.1)
+      (Prod.ext (mul_assoc a b v.toTriple.2.1) (mul_assoc a b v.toTriple.2.2)))
+  smulAdd a v w := congrArg Vector3.ofTriple
+    (Prod.ext (mul_add a v.toTriple.1 w.toTriple.1)
+      (Prod.ext (mul_add a v.toTriple.2.1 w.toTriple.2.1)
+        (mul_add a v.toTriple.2.2 w.toTriple.2.2)))
+  addSmul a b v := congrArg Vector3.ofTriple
+    (Prod.ext (add_mul a b v.toTriple.1)
+      (Prod.ext (add_mul a b v.toTriple.2.1) (add_mul a b v.toTriple.2.2)))
+</code></pre>
+<h2 id="proof-bridge-layer-theorems-about-the-abstract-theory"><a class="header" href="#proof-bridge-layer-theorems-about-the-abstract-theory">Proof Bridge Layer: Theorems About the Abstract Theory</a></h2>
+<p>Now we prove facts about the abstract theory. These theorems apply to <em>all</em> implementations.
+The proofs work generically over any type satisfying the theory, then apply to all three
+concrete instances for free.</p>
+<h3 id="general-theorems-about-affine-spaces"><a class="header" href="#general-theorems-about-affine-spaces">General Theorems About Affine Spaces</a></h3>
+<p>These theorems hold for <em>any</em> affine space satisfying <code>AffineSpaceTheory</code>.</p>
+<pre><code class="language-lean">theorem affine_translation_inversion {V P : Type} [aff : AffineSpaceTheory V P] (p q : P) :
+    aff.vadd (aff.vsub q p) p = q :=
+  aff.vsubAdd p q
+
+theorem affine_vector_recovery {V P : Type} [aff : AffineSpaceTheory V P] (v : V) (p : P) :
+    aff.vsub (aff.vadd v p) p = v :=
+  aff.addVsub v p
+</code></pre>
+<p>This one is the real content: the displacement from <code>p</code> to <code>r</code> is the
+composition of the displacements <code>p → q</code> and <code>q → r</code>. It follows from the
+axioms alone, with no appeal to commutativity and no reference to ℚ – which
+is the whole claim of the theory layer.</p>
+<pre><code class="language-lean">theorem affine_transitivity {V P : Type} [aff : AffineSpaceTheory V P] (p q r : P) :
+    aff.groupV.op (aff.vsub r q) (aff.vsub q p) = aff.vsub r p :=
+  calc aff.groupV.op (aff.vsub r q) (aff.vsub q p)
+      -- `addVsub` says a displacement is recovered by applying it and
+      -- differencing back, so rewrite the left side into that shape.
+      = aff.vsub (aff.vadd (aff.groupV.op (aff.vsub r q) (aff.vsub q p)) p) p :=
+        (aff.addVsub _ _).symm
+      -- Split the composed translation into two translations.
+    _ = aff.vsub (aff.vadd (aff.vsub r q) (aff.vadd (aff.vsub q p) p)) p :=
+        congrArg (fun x =&gt; aff.vsub x p) (aff.vaddAssoc _ _ _).symm
+      -- The inner one carries p to q ...
+    _ = aff.vsub (aff.vadd (aff.vsub r q) q) p :=
+        congrArg (fun x =&gt; aff.vsub (aff.vadd (aff.vsub r q) x) p) (aff.vsubAdd p q)
+      -- ... and the outer one carries q to r.
+    _ = aff.vsub r p :=
+        congrArg (fun x =&gt; aff.vsub x p) (aff.vsubAdd q r)
+</code></pre>
+<h3 id="general-theorems-about-vector-spaces"><a class="header" href="#general-theorems-about-vector-spaces">General Theorems About Vector Spaces</a></h3>
+<p>These theorems hold for <em>any</em> vector space satisfying <code>VectorSpaceTheory</code> (with appropriate type constraints).
+The pattern demonstrates reusable proofs: write once over the abstract theory, apply to all implementations.
+First, two small facts about any group. Both vector space theorems below need
+them, so we prove them once rather than twice.</p>
+<pre><code class="language-lean">theorem Group.eq_id_of_idem {α : Type} (g : Group α) {a : α}
+    (h : g.op a a = a) : a = g.id :=
+  -- An idempotent element of a group is the identity: cancel one copy of `a`.
+  calc a = g.op g.id a             := (g.idLeft a).symm
+    _ = g.op (g.op (g.inv a) a) a  := congrArg (fun x =&gt; g.op x a) (g.invLeft a).symm
+    _ = g.op (g.inv a) (g.op a a)  := g.assoc (g.inv a) a a
+    _ = g.op (g.inv a) a           := congrArg (g.op (g.inv a)) h
+    _ = g.id                       := g.invLeft a
+
+theorem Group.inv_eq_of_op_eq_id {α : Type} (g : Group α) {a b : α}
+    (h : g.op a b = g.id) : b = g.inv a :=
+  -- Inverses in a group are unique.
+  calc b = g.op g.id b             := (g.idLeft b).symm
+    _ = g.op (g.op (g.inv a) a) b  := congrArg (fun x =&gt; g.op x b) (g.invLeft a).symm
+    _ = g.op (g.inv a) (g.op a b)  := g.assoc (g.inv a) a b
+    _ = g.op (g.inv a) g.id        := congrArg (g.op (g.inv a)) h
+    _ = g.inv a                    := g.idRight (g.inv a)
+</code></pre>
+<p>Now the vector space theorems. Note that <code>0 • v = 0</code> and <code>a • 0 = 0</code> are
+<em>not</em> axioms – they are consequences, and the derivation is the same trick
+in both cases: show the thing is idempotent, then invoke the group fact above.</p>
+<p>For <code>0 • v</code>: distributing <code>(0 + 0) • v</code> gives <code>0 • v + 0 • v</code>, but <code>0 + 0 = 0</code>,
+so <code>0 • v</code> equals its own double and must therefore be the zero vector.</p>
+<pre><code class="language-lean">theorem vector_zero_scalar {F V : Type} [Mul F] [One F] [vs : VectorSpaceTheory F V]
+    (v : V) : vs.smul vs.groupF.id v = vs.groupV.id :=
+  Group.eq_id_of_idem vs.groupV
+    (calc vs.groupV.op (vs.smul vs.groupF.id v) (vs.smul vs.groupF.id v)
+        = vs.smul (vs.groupF.op vs.groupF.id vs.groupF.id) v :=
+            (vs.addSmul vs.groupF.id vs.groupF.id v).symm
+      _ = vs.smul vs.groupF.id v :=
+            congrArg (fun x =&gt; vs.smul x v) (vs.groupF.idLeft vs.groupF.id))
+
+theorem vector_scalar_zero {F V : Type} [Mul F] [One F] [vs : VectorSpaceTheory F V]
+    (a : F) : vs.smul a vs.groupV.id = vs.groupV.id :=
+  Group.eq_id_of_idem vs.groupV
+    (calc vs.groupV.op (vs.smul a vs.groupV.id) (vs.smul a vs.groupV.id)
+        = vs.smul a (vs.groupV.op vs.groupV.id vs.groupV.id) :=
+            (vs.smulAdd a vs.groupV.id vs.groupV.id).symm
+      _ = vs.smul a vs.groupV.id :=
+            congrArg (vs.smul a) (vs.groupV.idLeft vs.groupV.id))
+</code></pre>
+<p>And scaling a negated vector negates the result, because <code>a • v</code> and
+<code>a • (-v)</code> sum to <code>a • 0 = 0</code>, so the second is the inverse of the first.</p>
+<pre><code class="language-lean">theorem vector_neg_scalar {F V : Type} [Mul F] [One F] [vs : VectorSpaceTheory F V]
+    (a : F) (v : V) :
+    vs.smul a (vs.groupV.inv v) = vs.groupV.inv (vs.smul a v) :=
+  Group.inv_eq_of_op_eq_id vs.groupV
+    (calc vs.groupV.op (vs.smul a v) (vs.smul a (vs.groupV.inv v))
+        = vs.smul a (vs.groupV.op v (vs.groupV.inv v)) :=
+            (vs.smulAdd a v (vs.groupV.inv v)).symm
+      _ = vs.smul a vs.groupV.id := congrArg (vs.smul a) (vs.groupV.invRight v)
+      _ = vs.groupV.id           := vector_scalar_zero a)
+</code></pre>
+<h2 id="summary-the-theory-implementation-proof-pattern"><a class="header" href="#summary-the-theory-implementation-proof-pattern">Summary: The Theory-Implementation-Proof Pattern</a></h2>
+<p><strong>Theory Layer</strong>: Abstract axioms define what properties a structure must have.</p>
+<ul>
+<li><code>AffineSpaceTheory V P</code>: what axioms make something an affine space</li>
+<li><code>VectorSpaceTheory F V</code>: what axioms make <code>V</code> a module over the scalars <code>F</code>
+(a vector space when <code>F</code> is a field)</li>
+</ul>
+<p><strong>Implementation Layer</strong>: Concrete types satisfy the theory.</p>
+<ul>
+<li><code>Point1</code>/<code>Vector1</code>, <code>Point2</code>/<code>Vector2</code> and <code>Point3</code>/<code>Vector3</code> are the
+implementations, over ℚ, ℚ × ℚ and ℚ × ℚ × ℚ respectively</li>
+<li>Points and vectors are distinct types at each dimension, so adding two
+points is a type error rather than a meaningless value</li>
+<li>Proofs that they satisfy the abstract axioms</li>
+</ul>
+<p><strong>Proof Bridge Layer</strong>: Generic theorems about the theory apply to all implementations.</p>
+<ul>
+<li><code>affine_translation_inversion</code> and <code>affine_transitivity</code>: true for any
+affine space</li>
+<li><code>vector_zero_scalar</code>, <code>vector_scalar_zero</code> and <code>vector_neg_scalar</code>: true for
+any module, hence for any vector space. None of these is an axiom; each is
+derived from the four scalar axioms plus two facts about groups.</li>
+</ul>
+<p>This separation allows:</p>
+<ol>
+<li>Reasoning abstractly (proving once for all implementations)</li>
+<li>Checking concreteness (verifying implementations satisfy theory)</li>
+<li>Reusing results (generic theorems apply everywhere)</li>
+</ol>
+<p>The pattern scales: one abstract theory + many implementations + shared proofs.</p>
+<h2 id="concrete-demonstration-one-proof-three-implementations"><a class="header" href="#concrete-demonstration-one-proof-three-implementations">Concrete Demonstration: One Proof, Three Implementations</a></h2>
+<p><code>affine_translation_inversion</code> and <code>affine_transitivity</code> were each proven once,
+over an arbitrary <code>AffineSpaceTheory V P</code>. Below they are applied at all three
+dimensions. Note what is <em>absent</em>: there is no proof in any of these, only the
+name of the generic theorem. That is the payoff the whole lesson is about.</p>
+<pre><code class="language-lean">/- The type ascription on `vsub` is needed because the vector type `V` appears
+   only in that field's *result*, so Lean cannot infer it from `p` and `q`
+   alone. It is a hint to instance search, not an extra assumption. -/
+
+example (p q : Point1) :
+    AffineSpaceTheory.vadd (AffineSpaceTheory.vsub q p : Vector1) p = q :=
+  affine_translation_inversion p q
+
+example (p q : Point2) :
+    AffineSpaceTheory.vadd (AffineSpaceTheory.vsub q p : Vector2) p = q :=
+  affine_translation_inversion p q
+
+example (p q : Point3) :
+    AffineSpaceTheory.vadd (AffineSpaceTheory.vsub q p : Vector3) p = q :=
+  affine_translation_inversion p q
+
+/- The composition law, likewise proven once and reused at each dimension. -/
+
+example (p q r : Point1) :
+    Group.op (AffineSpaceTheory.vsub r q : Vector1) (AffineSpaceTheory.vsub q p : Vector1)
+      = (AffineSpaceTheory.vsub r p : Vector1) :=
+  affine_transitivity p q r
+
+example (p q r : Point2) :
+    Group.op (AffineSpaceTheory.vsub r q : Vector2) (AffineSpaceTheory.vsub q p : Vector2)
+      = (AffineSpaceTheory.vsub r p : Vector2) :=
+  affine_transitivity p q r
+
+example (p q r : Point3) :
+    Group.op (AffineSpaceTheory.vsub r q : Vector3)
+             (AffineSpaceTheory.vsub q p : Vector3)
+      = (AffineSpaceTheory.vsub r p : Vector3) :=
+  affine_transitivity p q r
+</code></pre>
+<p>And because the axioms are now proven rather than assumed, the instances are
+computable: the operations actually run. The printed type on each result says
+which role the value plays – a displacement or a location.</p>
+<pre><code class="language-lean">#eval (AffineSpaceTheory.vsub (Point2.ofPair (7, 9)) (Point2.ofPair (2, 3)) : Vector2)
+      -- Vector2 (5, 6): the displacement from (2,3) to (7,9)
+
+#eval (AffineSpaceTheory.vadd (Vector2.ofPair (5, 6)) (Point2.ofPair (2, 3)) : Point2)
+      -- Point2 (7, 9): applying that displacement to (2,3) returns to (7,9)
+
+#eval (AffineSpaceTheory.vsub (Point3.ofTriple (1, 2, 3)) (Point3.ofTriple (1, 1, 1))
+       : Vector3)
+      -- Vector3 (0, 1, 2)
+</code></pre>
+<p>And what the types rule out. Each of these is rejected:</p>
+<p><code>Group.op (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))</code>
+– no <code>Group Point2</code> instance: points do not add
+<code>AffineSpaceTheory.vadd (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))</code>
+– <code>vadd</code> takes a vector first, and a point is not a vector
+<code>AffineSpaceTheory.vadd (Vector2.ofPair (1, 1)) (Point3.ofTriple (2, 2, 2))</code>
+– no instance relates 2D vectors to 3D points: dimensions cannot mix</p>
+<p>Lean reports each as a failure to synthesize the instance that would be needed
+for the expression to mean anything – which is the type checker saying,
+correctly, that there is no such operation.</p>
+<h2 id="the-same-pattern-on-the-vector-space-side"><a class="header" href="#the-same-pattern-on-the-vector-space-side">The Same Pattern on the Vector Space Side</a></h2>
+<p><code>vector_zero_scalar</code>, <code>vector_scalar_zero</code> and <code>vector_neg_scalar</code> were each
+proven once over an arbitrary <code>VectorSpaceTheory F V</code>. Here they are at all
+three dimensions – again with no proof, only the theorem’s name.</p>
+<p>Recall that <code>Group.id</code> <em>is</em> the zero: the scalar <code>0</code> in ℚ, and the wrapped
+zero tuple in <code>Vector1</code>, <code>Vector2</code> and <code>Vector3</code>.</p>
+<pre><code class="language-lean">/- `0 • v = 0`, for every vector in every one of the three spaces. -/
+
+example (v : Vector1) :
+    VectorSpaceTheory.smul (Group.id : Rat) v = (Group.id : Vector1) :=
+  vector_zero_scalar v
+
+example (v : Vector2) :
+    VectorSpaceTheory.smul (Group.id : Rat) v = (Group.id : Vector2) :=
+  vector_zero_scalar v
+
+example (v : Vector3) :
+    VectorSpaceTheory.smul (Group.id : Rat) v = (Group.id : Vector3) :=
+  vector_zero_scalar v
+
+/- `a • 0 = 0`, for every scalar. -/
+
+example (a : Rat) :
+    VectorSpaceTheory.smul a (Group.id : Vector2) = (Group.id : Vector2) :=
+  vector_scalar_zero a
+
+/- `a • (-v) = -(a • v)`. -/
+
+example (a : Rat) (v : Vector2) :
+    VectorSpaceTheory.smul a (Group.inv v) = Group.inv (VectorSpaceTheory.smul a v) :=
+  vector_neg_scalar a v
+</code></pre>
+<p>And the scalar multiplications compute, too.</p>
+<pre><code class="language-lean">#eval (VectorSpaceTheory.smul (2 : Rat) (Vector2.ofPair (3, 4)) : Vector2)
+      -- Vector2 (6, 8)
+#eval (VectorSpaceTheory.smul (0 : Rat) (Vector2.ofPair (3, 4)) : Vector2)
+      -- Vector2 (0, 0), as vector_zero_scalar guarantees
+#eval (VectorSpaceTheory.smul (1 : Rat) (Vector2.ofPair (3, 4)) : Vector2)
+      -- Vector2 (3, 4), as the oneSmul axiom requires
+#eval (VectorSpaceTheory.smul (1/2 : Rat) (Vector3.ofTriple (1, 2, 3)) : Vector3)
+      -- Vector3 ((1 : Rat)/2, 1, (3 : Rat)/2)
+
+end TheoryImplProof
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E14_VectorSpace.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E16_GraphFold.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E14_VectorSpace.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E16_GraphFold.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

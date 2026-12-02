@@ -1,0 +1,711 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Functions and Specifications - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">-- FPCourse/T01_ExpressionsFunctionsRecursion/W02_FunctionsSpecifications.lean
+import Mathlib.Data.Nat.Basic
+import Mathlib.Logic.Basic
+</code></pre>
+<h1 id="functions-and-specifications"><a class="header" href="#functions-and-specifications">Functions and Specifications</a></h1>
+<h2 id="the-dual-reading-of-"><a class="header" href="#the-dual-reading-of-">The dual reading of →</a></h2>
+<p>The arrow <code>→</code> has two readings that are always simultaneously true.</p>
+<p><strong>Computational reading</strong>: <code>α → β</code> is the type of functions from <code>α</code> to <code>β</code>.
+A term of this type takes an input of type <code>α</code> and returns an output of
+type <code>β</code>.</p>
+<p><strong>Logical reading</strong>: <code>P → Q</code> (where <code>P Q : Prop</code>) is the type of proofs
+that P <em>implies</em> Q.  A term of this type is a function that converts any
+proof of P into a proof of Q.</p>
+<p>These are not two different symbols.  They are one symbol with two
+readings.  A function <em>is</em> an implication proof; an implication proof <em>is</em>
+a function.  This identity is the beginning of the Curry-Howard
+correspondence, which we will name explicitly in Week 14.</p>
+<pre><code class="language-lean">namespace W02
+</code></pre>
+<h2 id="21--defining-functions"><a class="header" href="#21--defining-functions">2.1  Defining functions</a></h2>
+<pre><code class="language-lean">-- Named function definition
+def double (n : Nat) : Nat := n * 2
+def square (n : Nat) : Nat := n * n
+
+-- Anonymous function (lambda)
+def double' : Nat → Nat := fun n =&gt; n * 2
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — defining functions.</strong> <code>double n = n * 2</code> and <code>square n = n * n</code>.
+<strong>Predict</strong> both values below from the definitions, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval double 7    -- predict first
+#eval square 6    -- predict first
+
+-- Multi-argument functions are curried by default
+def add3 (a b c : Nat) : Nat := a + b + c
+-- add3 has type Nat → Nat → Nat → Nat
+-- Applying one argument returns a function: Nat → Nat → Nat
+
+-- Evaluation (β-reduction): each application substitutes the argument.
+--   add3 1 2 3
+--   ↝ (fun a b c =&gt; a + b + c) 1 2 3
+--   ↝ 1 + 2 + 3                        (three β-reductions)
+--   ↝ 6
+#eval add3 1 2 3    -- 6
+#eval (add3 1) 2 3  -- same: (add3 1) is a Nat → Nat → Nat waiting for two more args
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — currying.</strong> <code>add3 : Nat → Nat → Nat → Nat</code>, so <code>(add3 10 20)</code> is itself
+a function still waiting for one <code>Nat</code>. <strong>Predict</strong> the value once the last argument
+arrives, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (add3 10 20) 30    -- predict first
+</code></pre>
+<h2 id="22---as-implication-logical-reading"><a class="header" href="#22---as-implication-logical-reading">2.2  → as implication: logical reading</a></h2>
+<p>When <code>P</code> and <code>Q</code> are propositions, <code>P → Q</code> is the claim that P implies Q.
+A proof of <code>P → Q</code> is a function that takes any proof of P and returns a
+proof of Q.  This is indistinguishable from an ordinary function — because
+it <em>is</em> an ordinary function.</p>
+<pre><code class="language-lean">-- A proof of P → Q is a term of type P → Q.
+-- Here: "if n + 0 = n, then n = n + 0"
+theorem add_zero_comm (n : Nat) : n + 0 = n → n = n + 0 :=
+  fun h =&gt; h.symm
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>→</code> as implication.</strong> An implication between <em>decidable</em> propositions is
+itself decidable. In <code>(2 + 0 = 2) → (2 = 2 + 0)</code> the hypothesis holds and so does the
+conclusion. <strong>Predict</strong> the Boolean — and say why the implication is true — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((2 + 0 = 2) → (2 = 2 + 0))   -- predict first
+
+-- Universal claims: ∀ n : Nat, P n
+-- This is also a function type: (n : Nat) → P n
+-- A proof supplies the function.
+theorem add_zero_all : ∀ n : Nat, n + 0 = n :=
+  Nat.add_zero
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>∀</code> as a function type.</strong> A proof of <code>∀ n, n + 0 = n</code> is a <em>function</em>
+sending each <code>n</code> to a proof. Over a <em>finite</em> list the claim is decidable. <strong>Predict</strong> the
+Boolean below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (∀ n ∈ ([0, 1, 2, 3] : List Nat), n + 0 = n)   -- predict first
+
+-- The ∀ and → are the same thing: ∀ n, P n is (n : Nat) → P n
+-- when P does not mention types not in scope.
+</code></pre>
+<h2 id="23--the-design-recipe"><a class="header" href="#23--the-design-recipe">2.3  The design recipe</a></h2>
+<p>Every function in this course is designed using the following steps.
+English descriptions are written as Lean <em>docstrings</em> (<code>/-- ... -/</code>
+placed immediately before a definition) so the tooling surfaces them
+in hover text.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>Activity</th></tr>
+</thead>
+<tbody>
+<tr><td>0. Description</td><td>Write a <code>/-- docstring -/</code> saying what the function does in plain English.</td></tr>
+<tr><td>1. Signature</td><td>Write the name, argument types, and return type.</td></tr>
+<tr><td>2. Specification</td><td>Write a <code>∀</code> proposition over the signature expressing what the output must satisfy.</td></tr>
+<tr><td>3. Examples</td><td>Write <code>#eval</code> checks with <code>-- expected</code> comments; once <code>#eval</code> is familiar, strengthen to <code>example : f x = v := rfl</code>.</td></tr>
+<tr><td>4. Template</td><td>Write the function body shape from the input types.</td></tr>
+<tr><td>5. Code</td><td>Fill in the body.</td></tr>
+<tr><td>6. Check</td><td>Verify the compiler accepts both the definition and the specification.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The description comes first so you understand <em>what</em> before <em>how</em>.
+The signature must precede the specification — the spec names the
+function, so the <code>def</code> must exist before the <code>theorem</code> can be stated.</p>
+<pre><code class="language-lean">-- Example: doubling a number.
+
+-- Step 0 — Description:
+/-- `double'' n` returns twice `n`. -/
+-- Step 1 — Signature + Steps 4/5 Template and code:
+def double'' (n : Nat) : Nat := n + n
+
+-- Step 3 — Examples (two forms):
+-- Form 1: #eval with expected value in comment (explore interactively)
+#eval double'' 0    -- 0
+#eval double'' 5    -- 10
+-- Form 2: rfl-based test (machine-verified; both sides evaluate to the same normal form)
+example : double'' 0 = 0  := rfl
+example : double'' 5 = 10 := rfl
+
+-- Step 2 — Specification (stated after the def, since it names double''):
+--   ∀ n : Nat, double'' n = n + n
+-- Step 6 — Check (provided proof):
+-- Evaluation: double'' n ↝ n + n (δ-reduction).  Both sides are identical.
+theorem double''_spec : ∀ n : Nat, double'' n = n + n :=
+  fun _ =&gt; rfl
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>double''</code> and its spec.</strong> <code>double''_spec</code> states <code>double'' n = n + n</code>.
+<strong>Predict</strong> the value below <em>from the spec</em> (not by re-deriving the body), then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval double'' 7   -- predict from double''_spec
+</code></pre>
+<h2 id="24--function-composition"><a class="header" href="#24--function-composition">2.4  Function composition</a></h2>
+<pre><code class="language-lean">-- ∘ is function composition: (f ∘ g) x = f (g x)
+def double_then_square : Nat → Nat := square ∘ double
+
+#eval double_then_square 3    -- square (double 3) = square 6 = 36
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — function composition.</strong> <code>(square ∘ double) x = square (double x)</code> — inner
+function first. <strong>Predict</strong> the value below (double <code>5</code>, then square), then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval double_then_square 5   -- predict:  square (double 5)
+
+-- Composition and identity satisfy algebraic laws.
+-- These are propositions about functions — logical types.
+theorem comp_id (f : α → β) : f ∘ id = f := rfl
+theorem id_comp (f : α → β) : id ∘ f = f := rfl
+theorem comp_assoc (f : γ → δ) (g : β → γ) (h : α → β) :
+    (f ∘ g) ∘ h = f ∘ (g ∘ h) := rfl
+</code></pre>
+<h2 id="25--connectives-as-types"><a class="header" href="#25--connectives-as-types">2.5  Connectives as types</a></h2>
+<p>Logical connectives are type constructors.  A proposition built with a
+connective has the same structure as a product or sum type in computation.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Connective</th><th>Type constructor</th><th>Introduction</th></tr>
+</thead>
+<tbody>
+<tr><td><code>P ∧ Q</code></td><td>like <code>P × Q</code></td><td><code>And.intro : P → Q → P ∧ Q</code></td></tr>
+<tr><td><code>P ∨ Q</code></td><td>like <code>P ⊕ Q</code></td><td><code>Or.inl : P → P ∨ Q</code></td></tr>
+<tr><td><code>¬P</code></td><td><code>P → False</code></td><td>a function from P to absurdity</td></tr>
+<tr><td><code>P ↔ Q</code></td><td><code>(P → Q) × (Q → P)</code></td><td><code>Iff.intro</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-lean">-- ∧ introduction: supply proofs of both conjuncts
+example : 1 &lt; 2 ∧ 2 &lt; 3 :=
+  And.intro (by decide) (by decide)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>∧</code> (conjunction).</strong> <code>1 &lt; 2 ∧ 2 &lt; 3</code> is true only when <em>both</em> conjuncts
+are. <strong>Predict</strong> the Boolean, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (1 &lt; 2 ∧ 2 &lt; 3)   -- predict first
+
+-- ∨ introduction: supply a proof of one disjunct
+example : 1 = 1 ∨ 1 = 2 :=
+  Or.inl rfl
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>∨</code> (disjunction).</strong> <code>1 = 1 ∨ 1 = 2</code> is true when <em>at least one</em> disjunct
+is — here the left. <strong>Predict</strong> the Boolean, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (1 = 1 ∨ 1 = 2)   -- predict first
+
+-- ¬P is P → False
+example : ¬ (1 = 2) :=
+  by decide
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>¬</code> (negation).</strong> <code>¬ (1 = 2)</code> unfolds to <code>(1 = 2) → False</code>; it holds
+exactly when <code>1 = 2</code> is false. <strong>Predict</strong> the Boolean, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (¬ (1 = 2))   -- predict first
+
+-- ↔ introduction: supply both directions
+example : (1 + 1 = 2) ↔ (2 = 1 + 1) :=
+  Iff.intro (fun h =&gt; h.symm) (fun h =&gt; h.symm)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>↔</code> (biconditional).</strong> <code>(1 + 1 = 2) ↔ (2 = 1 + 1)</code> needs <em>both</em>
+directions to hold. <strong>Predict</strong> the Boolean, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((1 + 1 = 2) ↔ (2 = 1 + 1))   -- predict first
+</code></pre>
+<h2 id="26--deriving-terms-from-types"><a class="header" href="#26--deriving-terms-from-types">2.6  Deriving terms from types</a></h2>
+<p>A term the compiler accepts is worth little if you found it by trial and error.
+<code>#check</code> and the red squiggle are an <em>oracle</em> — they answer <em>accepted</em> or <em>rejected</em> —
+but an oracle is not a <em>method</em>: it never tells you how to <em>arrive at</em> a term.
+Type-directed derivation is the method.  The structure of the goal <em>type</em> dictates the
+structure of the <em>term</em>, built top-down, each step forced or chosen for a stated
+reason.  You should be able to <strong>predict acceptance before you build</strong>.</p>
+<h3 id="introduction-and-elimination"><a class="header" href="#introduction-and-elimination">Introduction and elimination</a></h3>
+<p>Each type constructor comes with a way to <em>build</em> a value (introduction) and a way to
+<em>use</em> one (elimination) — the natural-deduction discipline we name in Week 14.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Goal / hypothesis</th><th>Move</th><th>In Lean you write</th></tr>
+</thead>
+<tbody>
+<tr><td>goal <code>A → B</code></td><td>→I: introduce the argument</td><td><code>fun (a : A) =&gt; ?</code> — new goal <code>B</code>, with <code>a : A</code></td></tr>
+<tr><td>have <code>f : A → B</code>, <code>a : A</code></td><td>→E: apply</td><td><code>f a : B</code></td></tr>
+<tr><td>goal <code>A × B</code></td><td>×I: build a pair</td><td><code>(?, ?)</code> — goals <code>A</code> and <code>B</code></td></tr>
+<tr><td>have <code>p : A × B</code></td><td>×E: project / match</td><td><code>p.1</code>, <code>p.2</code>, or <code>match p with | (a, b) =&gt; ?</code></td></tr>
+<tr><td>goal <code>A ⊕ B</code></td><td>⊕I: choose a side</td><td><code>.inl ?</code> (goal <code>A</code>) or <code>.inr ?</code> (goal <code>B</code>)</td></tr>
+<tr><td>have <code>s : A ⊕ B</code></td><td>⊕E: case-split</td><td><code>match s with | .inl a =&gt; ? | .inr b =&gt; ?</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Read the goal, pick the move its <em>outermost</em> constructor licenses, write that much of
+the term, and read off the smaller goal(s) that remain.  Recall from §2.5 that <code>∧</code>
+behaves like <code>×</code> and <code>∨</code> like <code>⊕</code>, so the <em>same</em> moves derive proofs of logical claims.</p>
+<h3 id="how-lean-shows-you-the-goal"><a class="header" href="#how-lean-shows-you-the-goal">How Lean shows you the goal</a></h3>
+<p>A hole <code>_</code> in a term is Lean <em>printing the goal</em>: it reports the expected type and the
+local context — the “remaining goal” of your derivation.  Try it: <code>def e : Empty := _</code>
+reports <code>⊢ Empty</code>.  In VS Code, type the hole and watch the <strong>InfoView</strong> shrink as you
+fill each step.  Use the compiler as a <em>confirmer</em> of a step you predicted, not as a
+blind search engine.</p>
+<h3 id="the-derivation-trace"><a class="header" href="#the-derivation-trace">The derivation trace</a></h3>
+<p>Record a derivation as a short trace.  The trace — not the final term — is the artifact
+you are graded on; the final term is its by-product.  <code>RULE</code> at each step is one of
+<code>→I</code>, <code>→E</code>, <code>×I</code>, <code>×E</code>, <code>⊕I</code>, <code>⊕E</code>, or “use <code>h</code>”.
+<strong>Worked derivation 1 — <code>Nat → Nat</code>.</strong></p>
+<pre><code class="language-text">DERIVATION of  addSelf : Nat → Nat
+  goal: Nat → Nat
+  step 1 [→I]    fun (a : Nat) =&gt; ?   ⟶ goal: Nat, with a : Nat
+  step 2 [use a] a + a                ⟶ closed (a is the only Nat in scope)
+  ∎
+</code></pre>
+<pre><code class="language-lean">def addSelf : Nat → Nat := fun a =&gt; a + a
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>addSelf</code> (derived).</strong> The derivation closed with <code>a + a</code>. <strong>Predict</strong>
+<code>addSelf 21</code> — the by-product of the trace — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval addSelf 21   -- predict first
+</code></pre>
+<p><strong>Worked derivation 2 — <code>(P → Q) → (Q → R) → (P → R)</code>.</strong>  Composition; under the logical
+reading, transitivity of implication — one derivation certifies both.</p>
+<pre><code class="language-text">  step 1 [→I]  fun (f : P → Q) =&gt; ?   ⟶ goal: (Q → R) → (P → R)
+  step 2 [→I]  fun (g : Q → R) =&gt; ?   ⟶ goal: P → R
+  step 3 [→I]  fun (p : P) =&gt; ?       ⟶ goal: R, with f, g, p
+  step 4 [→E]  f p : Q
+  step 5 [→E]  g (f p) : R            ⟶ closed
+</code></pre>
+<pre><code class="language-lean">def compose {P Q R : Type} : (P → Q) → (Q → R) → (P → R) :=
+  fun f g p =&gt; g (f p)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>compose</code> (derived).</strong> <code>compose f g p = g (f p)</code>. With <code>f = (· + 1)</code> and
+<code>g = (· * 2)</code>, <strong>predict</strong> <code>compose f g 3</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval compose (fun n =&gt; n + 1) (fun n =&gt; n * 2) 3   -- predict:  g (f 3)
+</code></pre>
+<p><strong>Worked derivation 3 — <code>A × B → B × A</code>.</strong></p>
+<pre><code class="language-text">  step 1 [→I]  fun (p : A × B) =&gt; ?   ⟶ goal: B × A, with p : A × B
+  step 2 [×E]  p.1 : A,  p.2 : B
+  step 3 [×I]  (p.2, p.1) : B × A     ⟶ closed
+</code></pre>
+<pre><code class="language-lean">def swapProd {A B : Type} : A × B → B × A :=
+  fun p =&gt; (p.2, p.1)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>swapProd</code> (derived).</strong> <code>swapProd (a, b) = (b, a)</code>. <strong>Predict</strong>
+<code>swapProd (1, 2)</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval swapProd (1, 2)   -- predict:  (2, 1)
+</code></pre>
+<p><strong>Worked derivation 4 — <code>A ⊕ B → B ⊕ A</code>.</strong>  The goal <code>B ⊕ A</code> would call for ⊕I, but
+which side is right depends on the input — so eliminate the hypothesis first.</p>
+<pre><code class="language-text">  step 1 [→I]  fun (s : A ⊕ B) =&gt; ?
+  step 2 [⊕E]  match s with .inl a =&gt; ? | .inr b =&gt; ?   ⟶ two goals B ⊕ A
+  step 3 [⊕I]  .inr a   (case inl)    ⟶ closed
+  step 4 [⊕I]  .inl b   (case inr)    ⟶ closed
+</code></pre>
+<pre><code class="language-lean">def swapSum {A B : Type} : A ⊕ B → B ⊕ A :=
+  fun s =&gt; match s with
+    | .inl a =&gt; .inr a
+    | .inr b =&gt; .inl b
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>swapSum</code> (derived).</strong> <code>swapSum (.inl a) = .inr a</code> — swapping an <code>inl</code>
+lands in <code>inr</code>. <strong>Predict</strong> the Boolean below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (swapSum (Sum.inl 1 : Nat ⊕ Nat) = Sum.inr 1)   -- predict first
+</code></pre>
+<h3 id="grading-the-trace"><a class="header" href="#grading-the-trace">Grading the trace</a></h3>
+<p>A derivation exercise is graded on the <strong>trace</strong>, not merely on whether the term
+compiles.  Full credit: (1) name the correct rule at each step; (2) state the remaining
+goal after each step; (3) close every goal by a hypothesis in scope.  A term that
+compiles but whose trace mis-names a rule or skips a goal is <em>not</em> full credit — it may
+be correct by luck.</p>
+<h3 id="the-inverse-direction"><a class="header" href="#the-inverse-direction">The inverse direction</a></h3>
+<p>Derivation <em>builds</em> a term from a type.  Its inverse <em>reads</em> a type to learn what
+<strong>every</strong> inhabitant must do — <em>free theorems</em>, developed in Week 7 (§7.2).  Where a
+type is fully polymorphic the derivation is <em>forced</em> and the free theorem is <em>total</em>:
+<code>∀ α, α → α</code> has one inhabitant; <code>∀ α, α → α → α</code> has exactly two.  Building a term from
+a type and reading what every term of a type must do are one skill in two directions.</p>
+<h2 id="27--reading-function-specifications"><a class="header" href="#27--reading-function-specifications">2.7  Reading function specifications</a></h2>
+<p>When a function’s type contains propositions, the type IS the specification.
+The examples below show how to read proof-carrying function types.</p>
+<pre><code class="language-lean">-- The type tells you: given a proof that the list is nonempty,
+-- return the first element.  No runtime null check needed.
+#check List.head   -- (l : List α) → l ≠ [] → α
+-- (Actual Lean name may vary; the pattern is the point.)
+
+-- The type tells you: given proofs about the index being in bounds,
+-- return the element at that index.
+#check List.get    -- (l : List α) → Fin l.length → α
+-- Fin n is the type of natural numbers &lt; n.  It IS the bounds proof.
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — a proof-carrying type.</strong> <code>List.head</code> demands a proof the list is
+nonempty; <code>by decide</code> discharges it for a concrete list. <strong>Predict</strong> which element is
+returned below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval ([10, 20, 30] : List Nat).head (by decide)   -- predict first
+</code></pre>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<p>Each exercise carries a banner — <code>[id] · competency · tier · level · target</code> — and, where
+it asks you to build something, an <strong>acceptance check</strong>: paste it beneath your definition
+in your own file and it must succeed.  <code>#guard</code> is silent on success and errors on
+failure, so the compiler is your grader.  See <code>EXERCISE_CONVENTIONS.md</code> for the schema.
+Do every <strong>core</strong> exercise; <strong>stretch</strong> exercises go deeper and are optional.</p>
+<hr>
+<p><strong>[E2.1]</strong> · <em>specification writing</em> · tier 1 · <strong>core</strong> · target <code>pred'</code></p>
+<p>Write <code>pred' : Nat → Nat</code> returning the predecessor, treating <code>0</code> as <code>0</code> (<code>match</code> on <code>0</code>
+vs. <code>n + 1</code>).  State its specification as a <code>∀</code> proposition — <em>“<code>pred'</code> undoes successor:
+<code>∀ n, pred' (n + 1) = n</code>, with <code>pred' 0 = 0</code>”</em> — then confirm on instances:</p>
+<pre><code class="language-lean">#guard pred' 0 = 0
+#guard pred' 1 = 0
+#guard pred' 5 = 4
+#guard decide (∀ n ∈ ([0, 1, 2, 3, 10] : List Nat), pred' (n + 1) = n) = true
+</code></pre>
+<hr>
+<p><strong>[E2.2]</strong> · <em>counterexample finding</em> · tier 1 · <strong>core</strong></p>
+<p>A student claims <em>“<code>double n = n + 2</code> for every <code>n</code>”</em> (<code>double</code> from §2.1).  It is
+<strong>wrong</strong> — the two lines cross at a single point and disagree everywhere else.  Find
+inputs where they differ and encode each witness so the check <strong>succeeds</strong> (it confirms
+the two sides are unequal):</p>
+<pre><code class="language-lean">#guard double 5 ≠ 5 + 2
+#guard double 0 ≠ 0 + 2
+</code></pre>
+<p>At which single <code>n</code> does <code>double n = n + 2</code> accidentally hold?  State the <em>correct</em> spec
+of <code>double</code> in one line.</p>
+<hr>
+<p><strong>[E2.3]</strong> · <em>specification reading</em> · tier 2 (+ tier-3 reading) · <strong>core</strong></p>
+<p>Use <code>#check @And.intro</code> to read its type.  In one sentence each, say what a term of that
+type is <strong>computationally</strong> (the constructor that builds a pair of proofs) and
+<strong>logically</strong> (a proof of <code>P ∧ Q</code> from a proof of <code>P</code> and a proof of <code>Q</code>).  Then <em>read</em>
+the provided proof <code>add_zero_comm := fun h =&gt; h.symm</code> (§2.2) and explain why <code>.symm</code>
+closes the goal — do <strong>not</strong> author a proof of your own.  One confirmation that
+<code>∧</code>-introduction lands in a true proposition:</p>
+<pre><code class="language-lean">#guard decide ((1 &lt; 2) ∧ (2 &lt; 3)) = true
+</code></pre>
+<hr>
+<p><strong>[E2.4]</strong> · <em>decidability identification</em> · tier 1 · <strong>core</strong></p>
+<p>For each proposition, say <strong>whether <code>decide</code> can close it and why</strong> (finite domain?
+decidable predicate?) <em>before</em> checking — the judgment is the point, not the tool-use:</p>
+<p>(a) <code>(2 &lt; 3) ↔ ¬(3 ≤ 2)</code>  (b) <code>(True ∧ True) ↔ True</code>  (c) <code>(True ∧ False) ↔ False</code>
+(d) <code>¬ (True ∧ False)</code>  (e) <code>∀ n : Nat, n + 0 = n</code></p>
+<pre><code class="language-lean">#guard decide ((2 &lt; 3) ↔ ¬(3 ≤ 2)) = true
+#guard decide ((True ∧ True) ↔ True) = true
+#guard decide ((True ∧ False) ↔ False) = true
+#guard decide (¬ (True ∧ False)) = true
+-- (e) has no check on purpose: say why decide cannot close an unbounded ∀ over Nat,
+--     and what unfolding of ¬ makes (d) the type (True ∧ False) → False.
+</code></pre>
+<hr>
+<p><strong>[E2.5]</strong> · <em>specification writing</em> · tier 1 · <strong>stretch</strong> · target <code>max'</code></p>
+<p>Write <code>max' : Nat → Nat → Nat</code> returning the larger of two numbers, then state its
+specification as a <code>Prop</code>: the result is <code>≥</code> <strong>both</strong> inputs <em>and</em> equals <strong>one</strong> of them.
+Confirm on instances, including the tie <code>a = b</code>:</p>
+<pre><code class="language-lean">#guard max' 3 7 = 7
+#guard max' 9 4 = 9
+#guard max' 5 5 = 5
+#guard decide (∀ a ∈ ([0, 3, 7] : List Nat), ∀ b ∈ ([0, 3, 7] : List Nat),
+  max' a b ≥ a ∧ max' a b ≥ b ∧ (max' a b = a ∨ max' a b = b)) = true
+</code></pre>
+<p><em>First step:</em> the spec is a conjunction of three clauses — write the <code>∀ a b</code>
+proposition first, then read each clause off the English.  Effort: ~4 lines.</p>
+<hr>
+<p>Deriving terms (§2.6).  For E2.6–E2.9 the <strong>derivation trace</strong> is the graded artifact;
+the term is its by-product.  <code>RULE</code> at each step is one of <code>→I</code>, <code>→E</code>, <code>×I</code>, <code>×E</code>, <code>⊕I</code>,
+<code>⊕E</code>, or “use <code>h</code>”.  Recall from §2.5 that <code>∧</code> behaves like <code>×</code> and <code>∨</code> like <code>⊕</code>.</p>
+<p><strong>[E2.6]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>core</strong> · target <code>andComm</code></p>
+<p>Derive <code>andComm : P ∧ Q → Q ∧ P</code> (with <code>P Q : Prop</code>).  Give the <strong>derivation trace</strong> in
+the §2.6 format, then the term; state which rule closes each goal.  Effort: 2 trace steps
+after the opening <code>→I</code>.  (No <code>#guard</code> here: the value is a <em>proof</em>, not data, so the trace
+alone is graded.)</p>
+<p><em>First-step hint:</em> the outermost goal is an arrow <code>P ∧ Q → Q ∧ P</code>, so the first move is
+forced (<code>→I</code>); then eliminate the hypothesis (<code>×E</code>) before building the swapped pair
+(<code>×I</code>).</p>
+<hr>
+<p><strong>[E2.7]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>stretch</strong> · target <code>curry</code></p>
+<p>Derive <code>curry : (A × B → C) → (A → B → C)</code> (with <code>A B C : Type</code>).  Give the <strong>derivation
+trace</strong> then the term.  How many <code>→I</code> steps appear before the first elimination, and why?
+Effort: ~4 trace steps.</p>
+<pre><code class="language-lean">#guard curry (fun (p : Nat × Nat) =&gt; p.1 + p.2) 3 4 = 7
+#guard curry (fun (p : Nat × Nat) =&gt; p.1 * p.2) 6 7 = 42
+</code></pre>
+<p><em>First-step hint:</em> the goal is an arrow into an arrow into an arrow — introduce all three
+arguments (<code>f</code>, <code>a</code>, <code>b</code>) before you can build the <code>A × B</code> pair to feed <code>f</code>.</p>
+<hr>
+<p><strong>[E2.8]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>core</strong> · target <code>orElim</code></p>
+<p>Derive <code>orElim : (A → C) → (B → C) → (A ⊕ B → C)</code> (with <code>A B C : Type</code>).  Give the
+<strong>derivation trace</strong> then the term.  Name the step that must come <strong>before</strong> you can use
+either function, and why.  Effort: ~4 trace steps.</p>
+<pre><code class="language-lean">#guard orElim (fun n =&gt; n + 1) (fun n =&gt; n * 10) (Sum.inl 5 : Nat ⊕ Nat) = 6
+#guard orElim (fun n =&gt; n + 1) (fun n =&gt; n * 10) (Sum.inr 5 : Nat ⊕ Nat) = 50
+</code></pre>
+<p><em>First-step hint:</em> after <code>→I</code> on the two functions and the sum, the sum’s side is
+unknown — <code>⊕E</code> (<code>match</code>) must come before you can apply <code>f</code> or <code>g</code>.</p>
+<hr>
+<p><strong>[E2.9]</strong> · <em>type-directed derivation · type reading (free theorems)</em> · tier 2 · <strong>stretch</strong></p>
+<p>Two directions on the same type <code>(A → B → C) → B → A → C</code> (with <code>A B C : Type</code>), no term
+to submit:</p>
+<p>(a) <strong>Method:</strong> which introduction- or elimination-step must come <strong>first</strong>, and which
+hypothesis closes the final goal?</p>
+<p>(b) <strong>Free theorem (previewing Week 7 §7.2):</strong> reading only the type, how many inhabitants
+does it have when <code>A B C</code> are fully polymorphic, and why can the code not <em>invent</em> a <code>C</code>?
+This is the inverse of (a): where the derivation is forced, the reading is total.</p>
+<pre><code class="language-lean">end W02
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W01_ExpressionsTypesValues.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W03_RecursionTermination.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W01_ExpressionsTypesValues.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W03_RecursionTermination.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

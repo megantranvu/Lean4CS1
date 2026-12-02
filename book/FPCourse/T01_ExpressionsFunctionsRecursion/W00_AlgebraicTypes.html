@@ -1,0 +1,1024 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Algebraic Types — Computation and Logic - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">-- FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.lean
+import Mathlib.Logic.Basic
+import Mathlib.Data.Bool.Basic
+</code></pre>
+<h1 id="computation-and-reasoning"><a class="header" href="#computation-and-reasoning">Computation and Reasoning</a></h1>
+<p>When we write, we write about something. The something
+could be almost anything, real or imaginary: characters
+in a story or game, numbers in an arithmetic puzzle, the
+salinity of a parcel of ocean measured on a 10km x 10km x
+1k grid. We can call these distinct domains of discourse,
+or just domains, for short.</p>
+<p>The writing itself, on the other hand, is strictly made
+up of symbolic expressions. If the writing is a novel, a
+poem, a market report, these expressions are written in
+some <em>natural language</em>, the kind of language people learn
+to speak.
+What’s magical is that our mind interprets
+the symbols as <em>meaning</em></p>
+<p>A <em>type</em> defines and classifies a collection of values. For
+our purposes, any value has exactly one type, and types thus
+strictly partition values into such classes.</p>
+<p><code>Nat</code> classifies the natural numbers.
+<code>Bool</code> classifies <code>true</code> and <code>false</code>.  When you encounter a type, ask:
+<em>what values of this type can exist?</em></p>
+<p>This course is organized around six kinds of types.  These types are
+sufficient to support a broad range of programming needs.  Moreover, we will
+see that the logical analogs of these types provide a basis for expressing
+mathematical propositions in the language we can call higher-order predicate
+logic.</p>
+<p>This is not an analogy.  It is the same language, read two ways.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Constructor</th><th>Computational reading</th><th>Logical reading</th></tr>
+</thead>
+<tbody>
+<tr><td>Basic type</td><td>Atomic data</td><td>Atomic proposition</td></tr>
+<tr><td><code>α → β</code></td><td>Function from α to β</td><td>α IMPLIES β (α → β)</td></tr>
+<tr><td><code>α × β</code></td><td>Pair: α bundled with β</td><td>α AND β (α ∧ β)</td></tr>
+<tr><td><code>α ⊕ β</code></td><td>Choice: α OR β (as data)</td><td>α OR β (α ∨ β)</td></tr>
+<tr><td><code>Empty</code></td><td>Uninhabited</td><td>Logically False — no proof exists</td></tr>
+<tr><td><code>α → Empty</code></td><td>α itself is uninhabited</td><td>Negation: (¬α)</td></tr>
+</tbody>
+</table>
+</div>
+<p>By the end of this week you will have seen all six in both readings.
+You will have one vocabulary — <em>types and their inhabitants</em> — that
+covers both.  You do not need two languages.  You are learning one.</p>
+<pre><code class="language-lean">namespace W00
+</code></pre>
+<h2 id="01--basic-types-the-atoms-of-computation-and-logic"><a class="header" href="#01--basic-types-the-atoms-of-computation-and-logic">0.1  Basic Types: the atoms of computation and logic</a></h2>
+<p><strong>Why basic types?</strong>  Before you can build anything, you need raw
+material — types that are not constructed from anything else.  Basic
+types are your atoms: given to you, not derived.</p>
+<p>You encounter them by name: <code>Nat</code>, <code>Bool</code>, <code>String</code>.  Their values
+are listed explicitly and cannot be broken down further.</p>
+<pre><code class="language-lean">-- Nat: the type of natural numbers.  Values: 0, 1, 2, 3, ...
+#check (0 : Nat)
+#check (42 : Nat)
+#eval 2 + 3        -- 5
+#eval 10 - 3       -- 7 (natural number subtraction, floors at 0)
+
+-- Bool: two values.
+#check (true : Bool)
+#check (false : Bool)
+#eval true &amp;&amp; false  -- false
+#eval true || false  -- true
+
+-- String: sequences of characters.
+#check ("hello" : String)
+#eval "hello" ++ ", world"   -- "hello, world"
+#eval "hello".length          -- 5
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>Nat</code> subtraction floors at 0.</strong> Subtraction on <code>Nat</code> is <em>truncated</em>: it
+never produces a negative number.  <strong>Predict</strong> the value of <code>3 - 10</code> — it is not <code>-7</code> —
+before reading it.</p>
+</blockquote>
+<pre><code class="language-lean">#eval 3 - 10   -- predict first (truncated subtraction)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>Bool</code> connectives.</strong> <code>&amp;&amp;</code>, <code>||</code>, and <code>!</code> are ordinary computations on
+<code>Bool</code> values.  <strong>Predict</strong> the result of <code>(false || true) &amp;&amp; !false</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (false || true) &amp;&amp; !false   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>String</code> length after concatenation.</strong> <code>++</code> joins two strings and
+<code>.length</code> counts characters.  <strong>Predict</strong> the length of <code>"hello" ++ ", world"</code> — remember
+to count the comma and the space — before reading it.</p>
+</blockquote>
+<pre><code class="language-lean">#eval ("hello" ++ ", world").length   -- predict firstw
+</code></pre>
+<p><strong>The Lean notional machine.</strong>  Think of Lean as a machine with one job:
+given an expression, apply reduction rules one step at a time until no
+further reduction is possible.  The irreducible result is the <em>normal form</em>.</p>
+<pre><code>  expression  ──→  Lean kernel  ──→  normal form
+   (source)        (evaluates)       (irreducible value)
+</code></pre>
+<p>Every <code>#eval</code> you write invokes this machine.</p>
+<p>Each <code>#eval</code> above is a chain of named reductions:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Expression</th><th>Reduction steps</th><th>Normal form</th></tr>
+</thead>
+<tbody>
+<tr><td><code>2 + 3</code></td><td>one arithmetic step</td><td><code>5</code></td></tr>
+<tr><td><code>10 - 3</code></td><td>one arithmetic step</td><td><code>7</code></td></tr>
+<tr><td><code>true &amp;&amp; false</code></td><td><code>true &amp;&amp; b ↝ b</code> (definition of <code>&amp;&amp;</code>)</td><td><code>false</code></td></tr>
+<tr><td><code>"hello" ++ ", world"</code></td><td>string concat definition</td><td><code>"hello, world"</code></td></tr>
+<tr><td><code>"hello".length</code></td><td>list length definition</td><td><code>5</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The symbol <code>↝</code> means <em>reduces to in one step</em>.  You will see it used
+throughout this course whenever a specific reduction rule is being named.</p>
+<p><code>#check e</code> inspects the <em>type</em> of <code>e</code> without evaluating it.  Types are
+checked statically at elaboration time; values are produced dynamically
+at evaluation time.  Both happen before you see any output.</p>
+<p>An <em>expression</em> is any piece of Lean text that has a type and can be
+evaluated to a normal form.</p>
+<h3 id="the-same-question-two-registers"><a class="header" href="#the-same-question-two-registers">The same question, two registers</a></h3>
+<p>We can ask of any type: <em>what are its inhabitants?</em></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Type</th><th>Sample inhabitants</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Nat</code></td><td><code>0</code>, <code>1</code>, <code>2</code>, <code>42</code></td></tr>
+<tr><td><code>Bool</code></td><td><code>true</code>, <code>false</code></td></tr>
+<tr><td><code>String</code></td><td><code>""</code>, <code>"hi"</code>, <code>"hello, world"</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>We can ask the identical question of <em>propositions</em>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Proposition (type)</th><th>Inhabitants</th></tr>
+</thead>
+<tbody>
+<tr><td><code>1 + 1 = 2</code></td><td>exactly one: the proof <code>rfl</code></td></tr>
+<tr><td><code>1 + 1 = 5</code></td><td>none — it is false</td></tr>
+<tr><td><code>True</code></td><td>exactly one: <code>True.intro</code></td></tr>
+<tr><td><code>False</code></td><td>none — it is false</td></tr>
+</tbody>
+</table>
+</div>
+<p>A proposition with at least one inhabitant is <em>true</em>.  A proposition
+with no inhabitant is <em>false</em>.  In Lean, propositions are encoded as types.</p>
+<pre><code class="language-lean">-- Proofs are terms.  `rfl` inhabits `1 + 1 = 2` the way `42` inhabits `Nat`.
+example : 1 + 1 = 2 := rfl   -- Evaluation: 1+1 ↝ 2, same as the right side
+example : True      := True.intro
+
+-- `decide` evaluates a decision procedure to produce a proof automatically.
+example : 7 * 6 = 42       := by decide  -- Evaluation: 7*6 ↝ 42 ✓
+example : 2 + 2 ≠ 5        := by decide  -- Evaluation: 2+2 ↝ 4 ≠ 5 ✓
+example : 100 &lt; 200         := by decide  -- Evaluation: comparison ↝ true ✓
+
+-- `#check` works on proofs too.
+#check (rfl : 1 + 1 = 2)    -- the type IS the proposition
+#check (True.intro : True)
+</code></pre>
+<p><strong>Evaluation.</strong>  <code>rfl</code> proves <code>a = b</code> when <code>a</code> and <code>b</code> <em>evaluate to the
+same normal form</em>.  <code>1 + 1 = 2</code> holds by <code>rfl</code> because both sides reduce
+to <code>2</code> — the equality is <em>definitional</em>, certified by computation.</p>
+<p><strong>Evaluation.</strong>  <code>decide</code> works by evaluating a <em>decision procedure</em>
+for the proposition, an operation that determines if the proposition is
+true or false and that returns the corresponding Boolean answer.
+For <code>7 * 6 = 42</code>, Lean evaluates <code>7 * 6</code> to <code>42</code>,
+confirms both sides are the same, and constructs the proof automatically.
+If evaluation had produced <code>false</code>, the file would not compile — the
+proof term would be absent, and the type would be uninhabited.</p>
+<p><code>decide</code> can only handle propositions for which evaluation terminates —
+<em>decidable</em> propositions.  Concrete arithmetic is decidable; universal
+claims over all natural numbers are not.  We return to this in Week 7.</p>
+<blockquote>
+<p><strong>Checkpoint — <code>decide</code> evaluates a decision procedure.</strong> For a decidable proposition,
+<code>decide</code> runs its decision procedure and returns a <code>Bool</code>.  <strong>Predict</strong> <code>decide (7 * 6 = 42)</code>
+— does <code>7 * 6</code> reach the same normal form as <code>42</code>? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (7 * 6 = 42)   -- predict first
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — a false proposition has no proof.</strong> <code>2 + 2 = 5</code> is uninhabited, so its
+decision procedure returns <code>false</code> (and the file would not compile if you tried to prove
+it).  <strong>Predict</strong> <code>decide (2 + 2 = 5)</code> before reading it.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (2 + 2 = 5)   -- predict first (an uninhabited proposition)
+</code></pre>
+<h2 id="02--function-types-α--β"><a class="header" href="#02--function-types-α--β">0.2  Function Types: <code>α → β</code></a></h2>
+<p><strong>Why function types?</strong>  Every transformation in programming — mapping,
+filtering, converting, composing — is a function.  Functions are also
+how you prove implications: a proof of <code>P → Q</code> is literally a function
+from proofs of <code>P</code> to proofs of <code>Q</code>.  Mastering <code>→</code> unlocks both.</p>
+<pre><code>  α → β
+
+  ┌───┐           ┌───┐
+  │ α │  ──f──→   │ β │
+  └───┘  (apply)  └───┘
+
+  Build:  fun a =&gt; ...   (introduce a function)
+  Use:    f a            (apply it to an argument; β-reduction fires)
+</code></pre>
+<p>The arrow type <code>α → β</code> is the type of <strong>functions</strong> from <code>α</code> to <code>β</code>.
+A value of type <code>α → β</code> takes any input of type <code>α</code> and produces an
+output of type <code>β</code>.</p>
+<p>Functions are the most fundamental type constructor.  Many other
+constructs — recursion, type classes, proofs — ultimately reduce to
+functions.</p>
+<pre><code class="language-lean">-- Defining functions with `def`:
+def double  : Nat → Nat    := fun n =&gt; n * 2
+def isZero  : Nat → Bool   := fun n =&gt; n == 0
+def negate  : Bool → Bool  := fun b =&gt; !b
+def greet   : String → String := fun name =&gt; "Hello, " ++ name
+
+-- Evaluation: applying a function substitutes the argument for the parameter.
+-- This substitution step is called β-reduction.
+-- double 7 ↝ 7 * 2 ↝ 14        (β-reduction, then arithmetic)
+-- isZero 0 ↝ 0 == 0 ↝ true      (β-reduction, then BEq)
+-- greet "Alice" ↝ "Hello, " ++ "Alice" ↝ "Hello, Alice"
+#eval double 7         -- 14
+#eval isZero 0         -- true
+#eval isZero 5         -- false
+#eval greet "Alice"    -- "Hello, Alice"
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — β-reduction (<code>double</code>).</strong> <code>double n ↝ n * 2</code>: applying the function
+substitutes the argument for the parameter, then arithmetic fires.  <strong>Predict</strong> <code>double 21</code>
+from that rule, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval double 21   -- predict first
+
+-- Multi-argument functions are *curried*:
+-- `Nat → Nat → Nat` means `Nat → (Nat → Nat)`.
+-- Applying one argument returns a function waiting for the second.
+def add : Nat → Nat → Nat := fun a b =&gt; a + b
+
+#eval add 3 4          -- 7   (apply both arguments)
+#eval (add 3) 4        -- 7   (same: add 3 is itself a Nat → Nat)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — currying and partial application (<code>add</code>).</strong> <code>add : Nat → Nat → Nat</code> is
+<code>Nat → (Nat → Nat)</code>, so <code>add 40</code> is itself a function awaiting one more argument.
+<strong>Predict</strong> <code>(add 40) 2</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (add 40) 2   -- predict first
+
+-- Named argument style (equivalent, more readable for multi-arg):
+def max' (a b : Nat) : Nat := if a ≥ b then a else b
+
+#eval max' 5 3         -- 5
+#eval max' 2 8         -- 8
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>max'</code> at the tie boundary.</strong> <code>max'</code> is <code>if a ≥ b then a else b</code>, and <code>≥</code>
+includes equality.  <strong>Predict</strong> <code>max' 7 7</code> — which branch fires when the arguments are
+equal? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval max' 7 7   -- predict first (the a = b boundary)
+</code></pre>
+<h3 id="the-logical-reading-implication"><a class="header" href="#the-logical-reading-implication">The logical reading: implication</a></h3>
+<p>When <code>P</code> and <code>Q</code> are propositions, <code>P → Q</code> is the type of proofs that
+<strong>P implies Q</strong>.  A proof of <code>P → Q</code> is a <em>function</em>: given any proof
+of <code>P</code>, it returns a proof of <code>Q</code>.</p>
+<p>This is not a metaphor.  The same keyword (<code>fun</code>), the same syntax
+(<code>fun h =&gt; ...</code>), the same application rule — a proof of <code>P → Q</code>
+literally IS a function.</p>
+<p><strong>The identity function is simultaneously</strong>:</p>
+<ul>
+<li><em>Computational</em>: given any value, return it.</li>
+<li><em>Logical</em>: if P holds then P holds (reflexivity of implication).</li>
+</ul>
+<pre><code class="language-lean">-- Computational: identity function for data.
+def myId (a : α) : α := a
+#eval myId 42       -- 42
+#eval myId "hello"  -- "hello"
+
+-- Logical: if P holds, then P holds.
+theorem p_implies_p (P : Prop) (h : P) : P := h
+-- This IS the identity function, applied to a proof.
+
+-- Implication is transitive: if P → Q and Q → R, then P → R.
+-- Computation: function composition.
+-- Logic: hypothetical syllogism.
+theorem implies_trans (P Q R : Prop)
+    (hpq : P → Q) (hqr : Q → R) : P → R :=
+  fun hp =&gt; hqr (hpq hp)
+
+-- The proof IS function composition: hqr ∘ hpq.
+-- Compare with the computational version:
+def compose (f : β → γ) (g : α → β) : α → γ := fun a =&gt; f (g a)
+
+-- Their structures are identical.  The only difference is that
+-- P, Q, R range over Prop instead of Type.
+</code></pre>
+<h2 id="03--product-types-α--β"><a class="header" href="#03--product-types-α--β">0.3  Product Types: <code>α × β</code></a></h2>
+<p><strong>Why product types?</strong>  Real programs combine data: a point has an x
+coordinate AND a y coordinate; a database record has a name AND an age
+AND an address.  Whenever you need to carry multiple pieces of data
+simultaneously, you reach for a product.</p>
+<pre><code>  α × β
+
+  ┌──────────────┐
+  │  .1  :  α    │   ← first component
+  │  .2  :  β    │   ← second component
+  └──────────────┘
+
+  Build:  (a, b)   or   ⟨a, b⟩
+  Use:    p.1, p.2       (projections; ι-reduction fires)
+</code></pre>
+<p>A <strong>product type</strong> <code>α × β</code> bundles a value of type <code>α</code> with a value of
+type <code>β</code>.  To <em>build</em> a product you must supply BOTH components.  To
+<em>use</em> a product you project out whichever component you need.</p>
+<p>Products are how data is <em>aggregated</em>: a 2D point is an x AND a y;
+a person record is a name AND an age AND a city.</p>
+<pre><code class="language-lean">-- Building and projecting products:
+def myPair : Nat × Bool := (7, true)
+#eval myPair.1    -- 7       (first component)
+#eval myPair.2    -- true    (second component)
+
+-- Anonymous constructor ⟨_, _⟩ is equivalent to (_, _) for products:
+def myPoint : Float × Float := ⟨3.0, 4.0⟩
+
+-- Nested products (right-associative by default):
+def myTriple : Nat × String × Bool := (42, "hello", false)
+#eval myTriple.1        -- 42
+#eval myTriple.2.1      -- "hello"
+#eval myTriple.2.2      -- false
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — projecting a nested product.</strong> In <code>(1, "two", true) : Nat × String × Bool</code>
+the middle field is reached with <code>.2.1</code> (products are right-associative).  <strong>Predict</strong>
+<code>(1, "two", true).2.1</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (1, "two", true).2.1   -- predict first
+
+-- A function that takes a product and swaps its components:
+def swap (p : α × β) : β × α := (p.2, p.1)
+#eval swap (1, "one")    -- ("one", 1)
+#eval swap (true, 42)    -- (42, true)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>swap</code> exchanges the components.</strong> <code>swap (p : α × β) : β × α</code> returns
+<code>(p.2, p.1)</code> — the component <em>types</em> swap along with the values.  <strong>Predict</strong> <code>swap (99, "z")</code>,
+then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval swap (99, "z")   -- predict first
+
+-- Products in function signatures (named arguments are sugar for products):
+def hypotenuse (legs : Float × Float) : Float :=
+  Float.sqrt (legs.1 ^ 2 + legs.2 ^ 2)
+#eval hypotenuse (3.0, 4.0)   -- 5.0
+</code></pre>
+<h3 id="the-logical-reading-conjunction-and"><a class="header" href="#the-logical-reading-conjunction-and">The logical reading: conjunction (AND)</a></h3>
+<p>In logic, <code>P ∧ Q</code> holds when <strong>both</strong> P holds <strong>and</strong> Q holds.  A proof
+of <code>P ∧ Q</code> is a pair: a proof of P together with a proof of Q.</p>
+<p><code>And</code> in Lean is literally a structure with two fields.  It IS a product
+type, specialized to the case where the components are proofs.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Product</th><th>And (conjunction)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>α × β</code></td><td><code>P ∧ Q</code></td></tr>
+<tr><td><code>(a, b) : α × β</code></td><td><code>⟨h₁, h₂⟩ : P ∧ Q</code></td></tr>
+<tr><td><code>p.1 : α</code></td><td><code>h.left : P</code></td></tr>
+<tr><td><code>p.2 : β</code></td><td><code>h.right : Q</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-lean">-- Proving a conjunction: supply both halves.
+example : 2 &lt; 3 ∧ 3 &lt; 4 := ⟨by decide, by decide⟩
+
+-- Or: explicit constructor.
+example : 1 + 1 = 2 ∧ 2 + 2 = 4 := And.intro rfl rfl
+
+-- Extracting from a conjunction:
+theorem use_left  (h : P ∧ Q) : P := h.left
+theorem use_right (h : P ∧ Q) : Q := h.right
+
+-- Commutativity: if P ∧ Q then Q ∧ P.
+-- Computation: swap the pair.
+-- Logic: swap the conjunction.
+-- Evaluation: ⟨h.right, h.left⟩ ↝ ⟨proof-of-Q, proof-of-P⟩  (projections reduce)
+theorem and_comm' (h : P ∧ Q) : Q ∧ P :=
+  ⟨h.right, h.left⟩   -- this IS the swap function applied to proofs
+
+-- Three-way conjunction:
+example : 1 &lt; 2 ∧ 2 &lt; 3 ∧ 3 &lt; 4 := by decide
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — conjunction is a product, and it is decidable.</strong> A proof of <code>P ∧ Q</code> is a
+pair of proofs; when <code>P</code> and <code>Q</code> are each decidable, so is <code>P ∧ Q</code>.  <strong>Predict</strong>
+<code>decide (2 &lt; 3 ∧ 3 &lt; 4)</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (2 &lt; 3 ∧ 3 &lt; 4)   -- predict first
+</code></pre>
+<h2 id="04--sum-types-sum-α-β-written-α--β"><a class="header" href="#04--sum-types-sum-α-β-written-α--β">0.4  Sum Types: <code>Sum α β</code> (written <code>α ⊕ β</code>)</a></h2>
+<p><strong>Why sum types?</strong>  Real programs handle alternatives: a network request
+either succeeds OR fails; a command is either add OR remove OR update;
+a shape is a circle OR a rectangle OR a triangle.  Sums capture this
+structure in the type — and pattern-matching forces you to handle every
+case.</p>
+<pre><code>  α ⊕ β
+
+  ┌──────────────────────────┐
+  │  Sum.inl (a : α)         │   ← "I have an α"
+  │    OR                    │
+  │  Sum.inr (b : β)         │   ← "I have a β"
+  └──────────────────────────┘
+
+  Build:  Sum.inl a   or   Sum.inr b
+  Use:    match s with | Sum.inl a =&gt; ... | Sum.inr b =&gt; ...
+</code></pre>
+<p>A <strong>sum type</strong> <code>α ⊕ β</code> carries either a value of type <code>α</code> <strong>or</strong> a
+value of type <code>β</code>.  It represents a <em>choice</em> or <em>variant</em>: you get one
+kind of thing or the other, and the tag <code>inl</code>/<code>inr</code> tells you which.</p>
+<p>Sums are how programs handle <strong>alternatives</strong>: a result is either a
+successful value or an error; a shape is a circle or a rectangle or a
+triangle.</p>
+<pre><code class="language-lean">-- Sum has two constructors: inl (left) and inr (right).
+def aNum  : Nat ⊕ String := Sum.inl 42
+def aStr  : Nat ⊕ String := Sum.inr "error"
+
+-- To USE a sum, you must handle BOTH cases:
+def describeNatOrStr (s : Nat ⊕ String) : String :=
+  match s with
+  | Sum.inl n =&gt; "a number: " ++ toString n
+  | Sum.inr e =&gt; "a string: " ++ e
+
+#eval describeNatOrStr aNum    -- "a number: 42"
+#eval describeNatOrStr aStr    -- "a string: error"
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — eliminating a sum (<code>describeNatOrStr</code>).</strong> <code>match</code> must handle both <code>inl</code>
+and <code>inr</code>; the tag chooses the branch.  <strong>Predict</strong> <code>describeNatOrStr (Sum.inr "oops")</code>,
+then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval describeNatOrStr (Sum.inr "oops")   -- predict first
+
+-- The canonical programming sum: Option.
+-- Option α represents either a value (some a) or absence (none).
+-- It is a sum: Unit ⊕ α, roughly.
+def safeDivide (a b : Nat) : Option Nat :=
+  if b = 0 then none else some (a / b)
+
+#eval safeDivide 10 2   -- some 5
+#eval safeDivide 10 0   -- none
+
+-- Using an Option:
+def showResult (r : Option Nat) : String :=
+  match r with
+  | none   =&gt; "no result"
+  | some n =&gt; "result: " ++ toString n
+
+#eval showResult (safeDivide 10 2)    -- "result: 5"
+#eval showResult (safeDivide 10 0)    -- "no result"
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>Option</code> guards a partial operation (<code>safeDivide</code>).</strong> <code>safeDivide</code> returns
+<code>none</code> exactly when the divisor is <code>0</code>, and <code>some</code> otherwise — the two arms of a sum.
+<strong>Predict</strong> both values below (which one is <code>none</code>?), then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval safeDivide 20 4   -- predict first
+#eval safeDivide 7 0    -- predict first
+</code></pre>
+<h3 id="the-logical-reading-disjunction-or"><a class="header" href="#the-logical-reading-disjunction-or">The logical reading: disjunction (OR)</a></h3>
+<p>In logic, <code>P ∨ Q</code> holds when <strong>at least one</strong> of P or Q holds.  A proof
+of <code>P ∨ Q</code> is either a proof of P (tagged <code>Or.inl</code>) or a proof of Q
+(tagged <code>Or.inr</code>).</p>
+<p><code>Or</code> IS a sum type, specialized to propositions.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Sum</th><th>Or (disjunction)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>α ⊕ β</code></td><td><code>P ∨ Q</code></td></tr>
+<tr><td><code>Sum.inl (a : α)</code></td><td><code>Or.inl (h : P)</code></td></tr>
+<tr><td><code>Sum.inr (b : β)</code></td><td><code>Or.inr (h : Q)</code></td></tr>
+<tr><td><code>match s with | inl a =&gt; ... | inr b =&gt; ...</code></td><td><code>match h with | inl h =&gt; ... | inr h =&gt; ...</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>To <em>prove</em> a disjunction, pick one side and prove it.
+To <em>use</em> a disjunction, case-split on which side holds (just like <code>match</code>).</p>
+<pre><code class="language-lean">-- Proving a disjunction: choose a side.
+example : 1 = 1 ∨ 1 = 2 := Or.inl rfl      -- left side
+example : 1 = 2 ∨ 1 = 1 := Or.inr rfl      -- right side
+example : 3 &lt; 4 ∨ 4 &lt; 3 := by decide       -- decide picks the right side
+
+-- Using a disjunction: case analysis.
+theorem or_comm' (h : P ∨ Q) : Q ∨ P :=
+  match h with
+  | Or.inl hp =&gt; Or.inr hp   -- had P; now tag it as inr
+  | Or.inr hq =&gt; Or.inl hq   -- had Q; now tag it as inl
+-- This IS `swap` applied to proofs of disjuncts.
+
+-- Disjunction from an implication:
+theorem or_weaken (h : P) : P ∨ Q := Or.inl h
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — disjunction is a sum, and it is decidable.</strong> A proof of <code>P ∨ Q</code> tags one
+side; <code>decide</code> finds a true side when one exists.  <strong>Predict</strong> <code>decide (3 &lt; 4 ∨ 4 &lt; 3)</code> —
+which disjunct holds? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (3 &lt; 4 ∨ 4 &lt; 3)   -- predict first
+</code></pre>
+<h2 id="05--the-empty-type-empty-and-false"><a class="header" href="#05--the-empty-type-empty-and-false">0.5  The Empty Type: <code>Empty</code> and <code>False</code></a></h2>
+<p><strong>Why an empty type?</strong>  Sometimes a situation is genuinely impossible:
+a division by zero that your types have already ruled out; a branch of
+a proof that leads to contradiction.  When you can prove a situation is
+impossible, the empty type lets you discharge it cleanly — the type
+system certifies the branch is unreachable.</p>
+<p>The <strong>empty type</strong> has no constructors and no values.  It is impossible
+to produce a term of this type.</p>
+<p>In computation: <code>Empty</code> represents a branch that can never be reached.
+A function returning <code>Empty</code> can never actually return.  Pattern-matching
+on a value of type <code>Empty</code> needs <strong>zero</strong> branches — vacuously complete.</p>
+<p>In logic: <code>False</code> is the proposition with no proof.  A proposition that
+cannot be proved is <em>false</em>.</p>
+<p><code>Empty : Type</code> and <code>False : Prop</code> are the same idea in two universes.</p>
+<pre><code class="language-lean">-- `Empty` has no constructors — you cannot produce a value of it.
+-- But you CAN write a function FROM Empty (with no cases to handle):
+def fromEmpty (e : Empty) : α := nomatch e
+
+-- In logic: `False → P` (ex falso quodlibet — from absurdity, anything).
+theorem ex_falso {P : Prop} (h : False) : P := False.elim h
+
+-- Why is this useful?  Because it discharges impossible cases.
+-- If a case leads to `False`, the rest of the goal becomes irrelevant.
+example (h : 2 + 2 = 5) : "pigs fly" = "pigs fly" :=
+  absurd h (by decide)   -- decide proves ¬(2+2=5); absurd closes the goal
+
+-- `absurd : P → ¬P → Q`
+-- Given a proof of P and a proof of ¬P, produce anything.
+-- This is the logical short-circuit: contradiction → done.
+</code></pre>
+<p>The power of the empty type: every impossible case reduces to one.</p>
+<p>When your program reaches a state that “cannot happen,” the right tool
+is to prove it is <code>False</code> and use <code>False.elim</code> (or <code>absurd</code>) to discharge
+the goal.  The program does not crash; it never reaches that branch at all,
+because the type system certified the branch is unreachable.</p>
+<p><code>nomatch e</code> is Lean’s syntax for pattern-matching on a value of a type
+with no constructors: the match is exhaustive with zero branches.</p>
+<blockquote>
+<p><strong>Checkpoint — <code>False</code> has no proof.</strong> <code>False</code> (like <code>Empty</code>) is uninhabited, so its
+decision procedure returns <code>false</code>.  <strong>Predict</strong> <code>decide False</code>, and say why no <code>#eval</code>
+could ever print a <em>proof</em> of it.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide False   -- predict first
+</code></pre>
+<h2 id="06--functions-to-empty-α--empty-and-p"><a class="header" href="#06--functions-to-empty-α--empty-and-p">0.6  Functions to Empty: <code>α → Empty</code> and <code>¬P</code></a></h2>
+<p><strong>Why functions to empty?</strong>  Ruling out a case is as important as
+handling one.  When you write a precondition <code>h : n ≠ 0</code>, you are
+carrying a function <code>(n = 0) → False</code> — proof that passing in a
+zero is impossible.  Negation is not a primitive added to the language;
+it falls out of the function arrow and the empty type that you already
+have.</p>
+<p>The most surprising type constructor: <strong>a function whose codomain is
+the empty type</strong>.</p>
+<p>A value of type <code>α → Empty</code> is a function that, if given an <code>α</code>, would
+produce an <code>Empty</code>.  But <code>Empty</code> has no values — so such a function can
+never complete its job.  This means: if such a function <em>exists</em>, then
+<code>α</code> itself must have had no values to pass in.  The function <em>proves</em>
+that <code>α</code> is uninhabited.</p>
+<p>In computation: <code>α → Empty</code> certifies that <code>α</code> has no values.</p>
+<p>In logic: <code>¬P</code> is <strong>defined</strong> as <code>P → False</code>.  A proof of <code>¬P</code> is a
+function: given any proof of <code>P</code>, produce a proof of <code>False</code>.  Since
+<code>False</code> has no proofs, the function can never fire — which means P has
+no proofs, i.e., P is false.</p>
+<p>Negation is not a primitive.  It IS the function arrow, aimed at <code>False</code>.</p>
+<pre><code class="language-lean">-- ¬P unfolds to P → False:
+#print Not   -- def Not (a : Prop) : Prop := a → False
+
+-- Every proof of ¬P is a function P → False.
+-- `decide` constructs this function automatically for decidable cases.
+example : ¬ (1 = 2)  := by decide
+example : ¬ (3 &gt; 5)  := by decide
+example : ¬ (0 = 1)  := by decide
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>¬P</code> is <code>P → False</code>.</strong> <code>decide</code> builds the function <code>¬(1 = 2)</code> automatically
+because the equality is decidably false.  <strong>Predict</strong> <code>decide (¬ (1 = 2))</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (¬ (1 = 2))   -- predict first
+
+-- Negation from definitions:
+-- ¬(1 = 2) means (1 = 2) → False.
+-- 1 and 2 have different normal forms, so the Eq constructor cannot apply;
+-- Lean sees there are zero cases to match, so `nomatch` closes the goal.
+theorem one_ne_two : ¬ (1 = 2) := fun h =&gt; nomatch h
+
+-- Contradiction: if P and ¬P both hold, everything follows.
+theorem contradiction {P Q : Prop} (h : P) (hne : ¬P) : Q :=
+  False.elim (hne h)   -- hne h : False, then ex falso
+
+-- Double negation introduction (the direction that holds constructively):
+-- "If P holds, then P is not contradictory."
+theorem not_not_intro (h : P) : ¬¬P :=
+  fun hnp =&gt; hnp h    -- hnp : ¬P = P → False; apply it to h : P
+
+-- Example: ¬(P ∧ ¬P) — no proposition and its negation can both hold.
+theorem not_and_not (h : P ∧ ¬P) : False :=
+  h.right h.left      -- apply ¬P (= h.right) to P (= h.left)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — no <code>P</code> and <code>¬P</code> together.</strong> <code>not_and_not</code> says <code>P ∧ ¬P</code> is contradictory;
+on a concrete decidable <code>P</code> the whole negation is checkable.  <strong>Predict</strong>
+<code>decide (¬ ((3 &lt; 4) ∧ ¬(3 &lt; 4)))</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (¬ ((3 &lt; 4) ∧ ¬(3 &lt; 4)))   -- predict first
+</code></pre>
+<h2 id="07--the-six-constructors-together"><a class="header" href="#07--the-six-constructors-together">0.7  The Six Constructors Together</a></h2>
+<p>Here is the complete picture.  Every type you will write in this course
+is built from some combination of these six.  Every proposition you will
+reason about is expressed by some combination of these six.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Constructor</th><th>Computational</th><th>Logical</th></tr>
+</thead>
+<tbody>
+<tr><td>Basic type</td><td><code>Nat</code>, <code>Bool</code>, <code>String</code>, …</td><td>Atomic proposition <code>P : Prop</code></td></tr>
+<tr><td><code>α → β</code></td><td>Function: transform α into β</td><td>Implication: α proves β</td></tr>
+<tr><td><code>α × β</code></td><td>Product: carry BOTH α and β</td><td>Conjunction: BOTH α and β</td></tr>
+<tr><td><code>α ⊕ β</code></td><td>Sum: carry ONE OF α or β</td><td>Disjunction: ONE OF α or β</td></tr>
+<tr><td><code>Empty</code> / <code>False</code></td><td>No value exists</td><td>No proof exists</td></tr>
+<tr><td><code>α → Empty</code> / <code>¬α</code></td><td>α is uninhabited</td><td>α is contradictory</td></tr>
+</tbody>
+</table>
+</div>
+<p>The question “what inhabits this type?” has two flavors:</p>
+<ul>
+<li>Computational types (<code>Type</code>): inhabitants are <em>data</em>.</li>
+<li>Logical types (<code>Prop</code>): inhabitants are <em>proofs</em>.</li>
+</ul>
+<p>But the <strong>constructors are shared</strong>.  Products bundle data AND proofs
+the same way.  Sums tag data AND proofs the same way.  Functions
+transform data AND convert proofs the same way.  The empty type
+represents impossible data AND impossible proofs.</p>
+<pre><code class="language-lean">-- All six constructors demonstrated side by side:
+
+-- Product / And        (data is built with `def`; a proof of a Prop uses `theorem`)
+def dataPair      : Nat × Bool := ⟨5, true⟩
+theorem proofPair : 2 &lt; 3 ∧ 3 &lt; 4 := ⟨by decide, by decide⟩
+
+-- Sum / Or
+def dataSum       : Nat ⊕ Bool  := Sum.inl 7
+theorem proofDisj : 2 &lt; 3 ∨ 3 &lt; 2 := Or.inl (by decide)
+
+-- Function / Implication
+def dataFun       : Nat → Nat   := fun n =&gt; n + 1
+theorem proofImpl : 2 &lt; 3 → 2 ≤ 3 := fun h =&gt; Nat.le_of_lt h
+
+-- Negation / Uninhabited
+theorem proofNeg  : ¬ (1 = 2) := by decide
+
+-- Empty type: a function from Empty returns anything
+def fromImpossible (e : Empty) : Nat × Bool × String := nomatch e
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — the six constructors, combined and decidable.</strong> This proposition wires
+together <code>∧</code>, <code>∨</code>, and <code>¬</code> over decidable atoms.  <strong>Predict</strong>
+<code>decide ((2 &lt; 3 ∧ 3 &lt; 4) ∨ ¬(1 = 1))</code> — is the left disjunct already enough? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((2 &lt; 3 ∧ 3 &lt; 4) ∨ ¬(1 = 1))   -- predict first
+</code></pre>
+<h2 id="08--challenges-in-programming-with-algebraic-types"><a class="header" href="#08--challenges-in-programming-with-algebraic-types">0.8  Challenges in programming with algebraic types</a></h2>
+<p>Understanding the six constructors is not yet fluency.  The challenge is
+knowing <strong>which constructor fits each situation</strong>.</p>
+<p>Here are the fundamental design questions:</p>
+<p><strong>Use a product when</strong> you need to carry multiple pieces of data at once.
+A point is x AND y.  A function’s return type is a product when it returns
+two things.  A precondition bundled with a return value is a product of
+data and proof.</p>
+<p><strong>Use a sum when</strong> data has multiple, mutually exclusive forms.  An API
+result is success OR error.  A command is add OR remove OR update.
+Pattern-matching IS elimination of a sum — you must handle every case.</p>
+<p><strong>Use a function when</strong> you want to defer or parameterize computation.
+A callback, a comparator, a predicate — these are function-type arguments.</p>
+<p><strong>Use negation (function to False) when</strong> you need to <em>rule out</em> a case.
+A precondition <code>h : x ≠ 0</code> is <code>(x = 0) → False</code>.  It certifies the
+impossible before the program runs.</p>
+<p><strong>Use Empty/False when</strong> a branch cannot exist.  The type system then
+verifies you never reach it; <code>nomatch</code> or <code>False.elim</code> closes the goal.</p>
+<p>The payoff: once you have the right type, the program often writes itself.
+The type tells you what constructors to use; the exhaustiveness checker
+tells you which cases remain.  Types are not just documentation —
+they are your co-programmer.</p>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<p>Each exercise carries a banner — <code>[id] · competency · tier · level · target</code> — and,
+where it asks you to build something, an <strong>acceptance check</strong>: paste it beneath your
+definition in your own file and it must succeed.  <code>#guard</code> is silent on success and
+errors on failure, so the compiler is your grader.  See <code>EXERCISE_CONVENTIONS.md</code> for
+the schema.  Do every <strong>core</strong> exercise; <strong>stretch</strong> exercises go deeper and are
+optional.</p>
+<hr>
+<p><strong>[E0.1]</strong> · <em>decidability identification</em> · tier 1 · <strong>core</strong></p>
+<p>For each claim, say <strong>whether <code>decide</code> can close it and why</strong> (finite domain? decidable
+predicate?) and <strong>which of the six constructors</strong> (§0.7) the proposition uses — <em>then</em>
+check it.  The judgment is the point, not the tool-use:</p>
+<p>(a) <code>2 &lt; 3 ∧ 3 &lt; 4</code>   (b) <code>2 &lt; 3 ∨ 3 &lt; 2</code>   (c) <code>¬ (2 = 3)</code>   (d) <code>¬ (2 &lt; 3 ∧ 3 &lt; 2)</code></p>
+<pre><code class="language-lean">#guard decide (2 &lt; 3 ∧ 3 &lt; 4) = true
+#guard decide (2 &lt; 3 ∨ 3 &lt; 2) = true
+#guard decide (¬ (2 = 3)) = true
+#guard decide (¬ (2 &lt; 3 ∧ 3 &lt; 2)) = true
+</code></pre>
+<p>Every atom here is a decidable comparison over concrete <code>Nat</code>s, so each connective stays
+decidable.</p>
+<hr>
+<p><strong>[E0.2]</strong> · <em>type-directed derivation</em> · tier 2 · <strong>core</strong> · target <code>twice</code></p>
+<p>Derive <code>twice : (α → α) → α → α</code> that applies its function twice (<code>twice f x = f (f x)</code>).
+Produce a <strong>derivation trace</strong> in the Week 2 §2.6 format — the trace is the graded
+artifact — then the <code>def</code>.  <em>First-step hint:</em> the type is two nested arrows, so <code>→I</code>
+twice introduces <code>f : α → α</code> and <code>x : α</code>; the only way to reach the goal <code>α</code> is to apply
+<code>f</code>, and applying it once leaves another <code>α</code> to feed back in.  Effort: ~3 trace steps,
+2 lines of code.</p>
+<pre><code class="language-lean">#guard twice (· * 2) 3 = 12
+#guard twice (fun b =&gt; !b) false = false
+#guard twice (· + 1) 0 = 2
+</code></pre>
+<p>When <code>α</code> is a <code>Prop</code>, read <code>(P → P) → P → P</code> aloud: what does <code>twice</code> say logically?</p>
+<hr>
+<p><strong>[E0.3]</strong> · <em>specification writing (+ type reading)</em> · tier 1 · <strong>core</strong> · target <code>mapOption</code></p>
+<p>Build <code>mapOption : (α → β) → Option α → Option β</code> with a <code>match</code>: apply <code>f</code> under <code>some</code>,
+pass <code>none</code> through.  State its spec in one line — <em>“<code>some a ↦ some (f a)</code>, and <code>none ↦ none</code>”</em> —
+then confirm on instances.  Which <strong>two</strong> of the six constructors does the <em>type</em> of
+<code>mapOption</code> use?  Effort: one <code>match</code>, ~3 lines.</p>
+<pre><code class="language-lean">#guard mapOption (· * 2) (some 5) = some 10
+#guard mapOption (· * 2) (none : Option Nat) = none
+#guard mapOption (fun b =&gt; !b) (some true) = some false
+</code></pre>
+<hr>
+<p><strong>[E0.4]</strong> · <em>counterexample finding</em> · tier 1 · <strong>core</strong></p>
+<p>A student claims <em>“<code>Nat</code> subtraction is invertible: <code>(a - b) + b = a</code> for all <code>a b : Nat</code>.”</em>
+It is <strong>wrong</strong> — subtraction on <code>Nat</code> is truncated (§0.1).  Find concrete inputs
+witnessing the failure and encode the witness so the check <strong>succeeds</strong> (it confirms the
+two sides differ):</p>
+<pre><code class="language-lean">#guard (3 - 10) + 10 ≠ 3
+</code></pre>
+<p>Then state, in one line, the <em>side condition</em> on <code>a</code> and <code>b</code> under which <code>(a - b) + b = a</code>
+does hold.</p>
+<hr>
+<p><strong>[E0.5]</strong> · <em>specification reading</em> · tier 3 (+ tier-1 check) · <strong>stretch</strong></p>
+<p>Read the <strong>provided</strong> proof of <code>not_and_not</code> (§0.6): <code>fun h =&gt; h.right h.left</code>.  It shows
+that <code>P ∧ ¬P</code> is contradictory.  In one or two sentences, name the <em>type</em> of <code>h.left</code>, the
+<em>type</em> of <code>h.right</code>, and explain why applying <code>h.right</code> to <code>h.left</code> produces <code>False</code> — do
+<strong>not</strong> author a new proof.  As a decidable by-product on a concrete <code>P</code>, confirm:</p>
+<pre><code class="language-lean">#guard decide (¬ ((3 &lt; 4) ∧ ¬(3 &lt; 4))) = true
+</code></pre>
+<p>In one line: which tier does the <em>general</em> statement <code>not_and_not</code> live in, and which does
+the concrete check?</p>
+<hr>
+<p><strong>[E0.6]</strong> · <em>type reading (free theorems)</em> · tier 2 · <strong>stretch</strong></p>
+<p>Look <strong>only</strong> at the type <code>Empty → α</code>, polymorphic in <code>α</code>.  Without running anything, state
+what every inhabitant does with its input and why it needs <strong>zero</strong> match cases; then say
+one thing no <em>total</em> function <code>α → Empty</code> can do when <code>α</code> is inhabited (§0.5–0.6).  Finally,
+read the provided term <code>fromImpossible : Empty → Nat × Bool × String := nomatch e</code> (§0.7) in
+both registers — the computational one (an unreachable branch) and the logical one (<em>ex
+falso quodlibet</em>).  No code to submit.</p>
+<pre><code class="language-lean">end W00
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../SoftwareLogic/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W01_ExpressionsTypesValues.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../SoftwareLogic/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/T01_ExpressionsFunctionsRecursion/W01_ExpressionsTypesValues.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

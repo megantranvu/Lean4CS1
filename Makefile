@@ -12,12 +12,25 @@ SRC_FILES := $(shell find $(SRC_DIRS) -type f -name '*.lean')
 # Derive corresponding output files with .md extension under src/
 BUILD_FILES := $(patsubst %.lean,src/%.md,$(SRC_FILES))
 
-# Default target: convert all .lean files to .md, then build the book.
-# Does NOT prune orphaned .md files -- that is a separate, manual step
-# (`make prune`), since it deletes tracked files. The Pages deploy workflow
-# (.github/workflows/*.yml) already re-derives and drops orphans on its own
-# for the live site, so a stale file left here does not get published.
-all: $(BUILD_FILES)
+# Hand-authored chapters -- like the Sets library-proof and tactic-mode
+# supplements -- have no .lean source at all; the .md itself IS the page,
+# not a draft sitting next to a .lean (a case that does occur, e.g. an old
+# E13_AffineSpace.md alongside the current E13_AffineSpace.lean -- that .md
+# is not a page source and must NOT be copied over the converter's output).
+HANDWRITTEN_MD := $(shell find $(SRC_DIRS) -type f -name '*.md' | while read -r f; do [ -f "$${f%.md}.lean" ] || echo "$$f"; done)
+MD_BUILD_FILES := $(patsubst %.md,src/%.md,$(HANDWRITTEN_MD))
+
+# Default target: convert all .lean files to .md, copy hand-authored .md
+# chapters alongside them, then build the book. Does NOT prune orphaned .md
+# files under src/ -- that is a separate, manual step (`make prune`), since
+# it deletes tracked files.
+#
+# book/ itself IS the live site now: the Pages deploy workflow
+# (.github/workflows/*.yml) no longer builds anything, it just publishes
+# whatever book/ was last committed. So after running `all`, `git add book/`
+# and commit -- there is no CI step left to catch a forgotten rebuild.
+all: $(BUILD_FILES) $(MD_BUILD_FILES)
+	mdbook clean
 	mdbook build
 	@$(MAKE) --no-print-directory canvas
 
@@ -29,24 +42,38 @@ $(BUILD_FILES): src/%.md: %.lean scripts/convert.py
 	echo "Converting $< into $@"
 	python3 scripts/convert.py $< $@
 
-# Convert only (no mdbook build, no prune)
-convert: $(BUILD_FILES)
+# Rule: hand-authored %.md → src/%.md, verbatim.
+$(MD_BUILD_FILES): src/%.md: %.md
+	@mkdir -p $(dir $@)
+	echo "Copying $< into $@"
+	cp $< $@
 
-# Delete generated .md files whose .lean source is gone. Manual only -- run
-# this yourself when you want orphans gone; `all`/`convert` leave them in
-# place. Renaming a source leaves its old output behind, and since the
-# generated files are tracked, the orphan keeps getting built locally:
-# E00_familiarity.lean became E00_Types.lean, but src/.../E00_familiarity.md
-# survived as a title-only page and SUMMARY.md went on linking it, so the
-# Familiarization entry rendered blank in a local build.
+# Convert only (no mdbook build, no prune)
+convert: $(BUILD_FILES) $(MD_BUILD_FILES)
+
+# Delete generated .md files whose .lean or hand-authored .md source is gone.
+# Manual only -- run this yourself when you want orphans gone; `all`/`convert`
+# leave them in place. Renaming a source leaves its old output behind, and
+# since the generated files are tracked, the orphan keeps getting built
+# locally: E00_familiarity.lean became E00_Types.lean, but
+# src/.../E00_familiarity.md survived as a title-only page and SUMMARY.md
+# went on linking it, so the Familiarization entry rendered blank in a local
+# build. A source counts whether it is a .lean or a hand-authored .md at the
+# same path (e.g. the Sets library-proof and tactic-mode supplements).
 prune:
 	@find $(GENERATED_MD) -type f -name '*.md' 2>/dev/null | while read -r md; do \
-	  lean="$${md#src/}"; lean="$${lean%.md}.lean"; \
-	  if [ ! -f "$$lean" ]; then echo "Pruning orphaned $$md"; rm -f "$$md"; fi; \
+	  src="$${md#src/}"; lean="$${src%.md}.lean"; \
+	  if [ ! -f "$$lean" ] && [ ! -f "$$src" ]; then echo "Pruning orphaned $$md"; rm -f "$$md"; fi; \
 	done
 
-# Build the book (assumes convert has been run)
+# Build the book (assumes convert has been run). Cleans book/ first: mdBook
+# does not delete output files for chapters that no longer exist, and since
+# book/ is now committed and reused across builds (not a fresh checkout every
+# time, the way CI used to work), a removed or renamed chapter would
+# otherwise leave its old, unlinked HTML page committed and published
+# forever.
 build:
+	mdbook clean
 	mdbook build
 
 # Regenerate the Slack copy-paste page from the Slack text

@@ -1,0 +1,744 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Sets - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">import Mathlib.Order.BooleanAlgebra.Set
+</code></pre>
+<h1 id="sets"><a class="header" href="#sets">Sets</a></h1>
+<h2 id="sets-as-membership-predicates"><a class="header" href="#sets-as-membership-predicates">Sets as membership predicates</a></h2>
+<p>A set is usually treated as a primitive notion, with its own membership
+relation governed by its own axioms. Lean and Mathlib make a different
+choice: a <em>set</em> over type <code>α</code> is <strong>represented as</strong> a predicate on <code>α</code> —
+call it the set’s <strong>membership predicate</strong>, the term this chapter will use
+throughout for a predicate that represents a set.</p>
+<pre><code class="language-lean">def Set (α : Type u) : Type u := α → Prop
+</code></pre>
+<p>A set <code>s : Set α</code> <em>is</em> its membership predicate: a function that takes an
+element <code>x : α</code> and returns a proposition <code>s x : Prop</code> — the claim that <code>x</code>
+belongs to <code>s</code>. Membership <code>x ∈ s</code> is <em>defined to be</em> <code>s x</code>; there is no
+independent membership relation to reason about.</p>
+<p>This representation choice is the single most important idea in this
+chapter: <strong>because a set is a membership predicate, every claim about sets
+is already a claim about propositions, and every proof about sets reduces
+to a proof in predicate logic.</strong> To show <code>x ∈ s</code>, unfold <code>s</code> at <code>x</code> and you are holding an
+ordinary proposition built from <code>∧</code>, <code>∨</code>, <code>¬</code>, <code>→</code>, <code>∀</code>, <code>∃</code> — the same
+connectives and quantifiers from earlier chapters. Nothing new has to be
+invented for sets: <code>∩</code>, <code>∪</code>, <code>ᶜ</code>, <code>⊆</code>, and the rest each unfold to a familiar
+connective, and every theorem about them is just the matching fact of
+predicate logic, imported rather than reproved.</p>
+<pre><code class="language-lean">namespace E17
+</code></pre>
+<h3 id="reminder-what-a-predicate-is"><a class="header" href="#reminder-what-a-predicate-is">Reminder: what a predicate is</a></h3>
+<p>A <em>predicate</em> on a type <code>α</code> is just a function <code>p : α → Prop</code>: hand it a
+subject <code>x : α</code>, and <code>p x</code> is the proposition it asserts about <code>x</code>. Nothing
+set-specific yet — this is the same notion of predicate from earlier
+chapters, applied to one concrete subject at a time.</p>
+<p>Take <code>p := fun x =&gt; x = 1 ∨ x = 2</code>. Applying <code>p</code> to <code>2</code> gives the proposition
+<code>2 = 1 ∨ 2 = 2</code>: true, via its right disjunct and <code>rfl</code>. Applying <code>p</code> to <code>0</code>
+gives <code>0 = 1 ∨ 0 = 2</code>: false, since <code>0</code> is neither — and that, too, has a
+term-mode proof, of the negation.</p>
+<pre><code class="language-lean">def P : Nat → Prop := fun x =&gt; x = 1 ∨ x = 2
+
+example : P 2 := Or.inr rfl
+
+example : ¬ P 0 := fun h =&gt; nomatch h
+</code></pre>
+<h3 id="the-reduction-worked-by-hand"><a class="header" href="#the-reduction-worked-by-hand">The reduction, worked by hand</a></h3>
+<p>Here is that reduction in miniature. Define a set directly as its
+membership predicate — no <code>{...}</code> literal, no Mathlib lemma:</p>
+<pre><code class="language-lean">def Small : Set Nat := fun x =&gt; x = 3 ∨ x = 5
+</code></pre>
+<p>By that <code>def</code>, <code>x ∈ Small</code> <em>is</em> <code>Small x</code> <em>is</em> <code>x = 3 ∨ x = 5</code> — definitionally,
+with no unfolding lemma needed. So the set-membership claim <code>3 ∈ Small</code> has exactly
+the proof of the proposition <code>3 = 3 ∨ 3 = 5</code>: pick the left disjunct, and
+<code>rfl</code> settles the equation.</p>
+<pre><code class="language-lean">example : (3 : Nat) ∈ Small := Or.inl rfl
+</code></pre>
+<p><code>Or.inl</code> and <code>rfl</code> are moves of predicate logic, not of set theory — nothing
+about <code>Small</code> being a <em>set</em> was used beyond unfolding it to its membership
+predicate. That is the reduction the rest of this chapter relies on.</p>
+<h2 id="set-membership-and-basic-notation"><a class="header" href="#set-membership-and-basic-notation">Set membership and basic notation</a></h2>
+<pre><code class="language-lean">-- Set α is defined in Mathlib as α → Prop
+#check @Set        -- (α : Type u) → Type u
+#print Set         -- def Set (α : Type u) := α → Prop
+</code></pre>
+<p>The brace notation <code>{1, 2, 3}</code> is built from two more primitive set operations,
+<code>insert</code> and the singleton <code>{·}</code> — <code>{1, 2, 3} = insert 1 (insert 2 {3})</code>. Both are
+still just membership predicates:</p>
+<dl>
+<dt id="recall-iffintro--a--b--b--a--a--b-builds-an--from-two-implications-one-each-way-and-mpmpr-take-one-back-apart-iffrfl"><a class="header" href="#recall-iffintro--a--b--b--a--a--b-builds-an--from-two-implications-one-each-way-and-mpmpr-take-one-back-apart-iffrfl">Recall <code>Iff.intro : (a → b) → (b → a) → (a ↔ b)</code> builds an <code>↔</code> from two
+implications, one each way, and <code>.mp</code>/<code>.mpr</code> take one back apart. `Iff.rfl</a></dt>
+<dd>a ↔ a<code>is the reflexive case — both directions are just the identity function,</code>Iff.intro (fun h =&gt; h) (fun h =&gt; h)<code>— so it proves *any* proposition equivalent to itself, the</code>↔<code>counterpart of plain</code>rfl<code>for</code>=`.</dd>
+</dl>
+<p>The first proof below is <code>Iff.rfl</code>, usable here only because <code>x ∈ insert a s</code>
+and <code>x = a ∨ x ∈ s</code> are the same proposition already — <code>insert a s</code>’s
+membership predicate is <em>defined</em> to be <code>fun x =&gt; x = a ∨ s x</code>, so there’s
+nothing to prove, just unfold.</p>
+<pre><code class="language-lean">-- insert a s : Set α  (= fun x =&gt; x = a ∨ s x) -- adds a to s
+theorem mem_insert_iff (x a : α) (s : Set α) :
+    x ∈ insert a s ↔ x = a ∨ x ∈ s :=
+  Iff.rfl   -- from scratch: true by the very definition of insert
+
+-- Lean's library has the same fact ready-made:
+theorem mem_insert_iff' (x a : α) (s : Set α) :
+    x ∈ insert a s ↔ x = a ∨ x ∈ s :=
+  Set.mem_insert_iff
+
+-- {a} : Set α  (= fun x =&gt; x = a) -- the set containing exactly a
+theorem mem_singleton_iff (x a : α) :
+    x ∈ ({a} : Set α) ↔ x = a :=
+  Iff.rfl   -- from scratch: true by the very definition of {a}
+
+-- Lean's library has the same fact ready-made:
+theorem mem_singleton_iff' (x a : α) :
+    x ∈ ({a} : Set α) ↔ x = a :=
+  Set.mem_singleton_iff
+</code></pre>
+<p>Chaining those two unfolds <code>{1, 2, 3}</code> to exactly the membership predicate you’d expect:
+<code>x ∈ {1, 2, 3} ↔ x = 1 ∨ x = 2 ∨ x = 3</code>. So the literal is still “a function to
+<code>Prop</code>”; it is just built up one element at a time rather than written as a <code>fun</code>.</p>
+<h3 id="reminder-tactic-mode"><a class="header" href="#reminder-tactic-mode">Reminder: tactic mode</a></h3>
+<p>Every proof so far in this chapter has been a single term, written directly
+after <code>:=</code>. Lean’s other proof style, <em>tactic mode</em> — introduced back in
+<code>E05_Exists</code> — writes the proof as a script of tactics instead: subroutines,
+entered with <code>by</code>, that each transform the remaining goal and build the
+term for you.</p>
+<p>The tactic below is <code>simp only [lemmas...]</code>: it rewrites the goal using
+<em>only</em> the listed <code>↔</code>/<code>=</code> lemmas, left to right, as many times as any of
+them applies. Here it rewrites <code>x ∈ {1, 2, 3}</code> by <code>mem_insert_iff</code> and then
+<code>mem_singleton_iff</code> until the goal reads <code>x = 1 ∨ x = 2 ∨ x = 3</code> — exactly
+the statement being proved, so the tactic script ends there.</p>
+<pre><code class="language-lean">example (x : Nat) : x ∈ ({1, 2, 3} : Set Nat) ↔ x = 1 ∨ x = 2 ∨ x = 3 := by
+  simp only [mem_insert_iff, mem_singleton_iff]
+</code></pre>
+<p>The next tactic is <code>decide</code>: it evaluates a <em>decidable</em> proposition to
+<code>true</code> or <code>false</code> by direct computation, and closes the goal when the
+result is <code>true</code>. Membership in a finite literal set like <code>{1, 2, 3}</code> is
+decidable, so <code>decide</code> settles both claims below by just computing.</p>
+<pre><code class="language-lean">-- Membership: x ∈ s is notation for s x
+example : (3 : Nat) ∈ ({1, 2, 3} : Set Nat) := by decide
+example : (5 : Nat) ∉ ({1, 2, 3} : Set Nat) := by decide
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — set membership.</strong> <code>x ∈ s</code> is just <code>s x</code>, the proposition that <code>x</code>
+satisfies the membership predicate. <strong>Predict</strong> the Boolean below — is <code>3</code> one of the listed
+elements? — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((3 : Nat) ∈ ({1, 2, 3} : Set Nat))   -- predict first
+
+-- The universal set (all elements)
+#check @Set.univ   -- Set α  (= fun _ =&gt; True)
+
+-- The empty set
+#check (∅ : Set _)  -- Set α  (= fun _ =&gt; False)
+
+-- Membership in univ and empty:
+theorem mem_univ (x : α) : x ∈ (Set.univ : Set α) :=
+  trivial
+
+theorem not_mem_empty (x : α) : x ∉ (∅ : Set α) :=
+  False.elim
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>Set.univ</code> and <code>∅</code>.</strong> <code>univ = fun _ =&gt; True</code> and <code>∅ = fun _ =&gt; False</code>
+are the two constant sets. <strong>Predict</strong> both Booleans — everything is in <code>univ</code>, nothing
+is in <code>∅</code> — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((7 : Nat) ∈ (Set.univ : Set Nat))   -- predict first
+#eval decide ((7 : Nat) ∈ (∅ : Set Nat))          -- predict first
+</code></pre>
+<h2 id="set-operations-as-proposition-operations"><a class="header" href="#set-operations-as-proposition-operations">Set operations as proposition operations</a></h2>
+<p>Because sets are membership predicates, every set operation corresponds to a
+propositional connective — some <em>construct</em> a set from scratch (the first
+four rows, already met above), the rest <em>combine</em> sets that already exist.</p>
+<p>Two columns below trace that correspondence to different depths. <em>Logical
+meaning</em> unfolds only the operator named on the left, exactly one level, by
+its own immediate definition — which may still mention <code>∈</code> (membership
+itself is not yet unfolded) or another named set operator. <em>Fully unfolded</em>
+keeps substituting, including what <code>∈</code> itself means for a <code>Set</code> — namely
+<code>x ∈ s</code> <strong>is</strong> <code>s x</code>, applying the membership predicate — until no set
+notation is left at all: only <code>∧</code>, <code>∨</code>, <code>¬</code>, <code>→</code>, <code>↔</code>, <code>∀</code>, and bare
+predicate applications like <code>s x</code> remain.</p>
+<p>Because of that, the two columns agree only for <code>∅</code>, <code>Set.univ</code>, and <code>{a}</code>
+— the three rows whose own definition never mentions <code>∈</code> or another
+operator in the first place. Every other row needs at least one more step:
+<code>s ∩ t</code>’s own definition already reaches <code>x ∈ s ∧ x ∈ t</code>, but reaching
+<code>s x ∧ t x</code> means additionally unfolding what <code>∈</code> means.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Set operation</th><th>Logical meaning</th><th>Fully unfolded</th></tr>
+</thead>
+<tbody>
+<tr><td><code>∅</code> (empty set)</td><td><code>False</code></td><td><code>False</code></td></tr>
+<tr><td><code>Set.univ</code> (universal set)</td><td><code>True</code></td><td><code>True</code></td></tr>
+<tr><td><code>insert a s</code> (insert)</td><td><code>x = a ∨ x ∈ s</code></td><td><code>x = a ∨ s x</code></td></tr>
+<tr><td><code>{a}</code> (singleton)</td><td><code>x = a</code></td><td><code>x = a</code></td></tr>
+<tr><td><code>s ∩ t</code> (intersection)</td><td><code>x ∈ s ∧ x ∈ t</code></td><td><code>s x ∧ t x</code></td></tr>
+<tr><td><code>s ∪ t</code> (union)</td><td><code>x ∈ s ∨ x ∈ t</code></td><td><code>s x ∨ t x</code></td></tr>
+<tr><td><code>sᶜ</code> (complement)</td><td><code>¬ (x ∈ s)</code></td><td><code>¬ s x</code></td></tr>
+<tr><td><code>s \ t</code> (difference)</td><td><code>x ∈ s ∧ ¬ (x ∈ t)</code></td><td><code>s x ∧ ¬ t x</code></td></tr>
+<tr><td><code>s ⊆ t</code> (subset)</td><td><code>∀ x, x ∈ s → x ∈ t</code></td><td><code>∀ x, s x → t x</code></td></tr>
+<tr><td><code>s ⊇ t</code> (superset)</td><td><code>t ⊆ s</code></td><td><code>∀ x, t x → s x</code></td></tr>
+<tr><td><code>s ⊂ t</code> (strict subset)</td><td><code>s ⊆ t ∧ ¬ (t ⊆ s)</code></td><td><code>(∀ x, s x → t x) ∧ ¬ (∀ x, t x → s x)</code></td></tr>
+<tr><td><code>s ⊃ t</code> (strict superset)</td><td><code>t ⊂ s</code></td><td><code>(∀ x, t x → s x) ∧ ¬ (∀ x, s x → t x)</code></td></tr>
+<tr><td><code>s = t</code> (equality)</td><td><code>∀ x, x ∈ s ↔ x ∈ t</code></td><td><code>∀ x, s x ↔ t x</code></td></tr>
+<tr><td><code>s ×ˢ t</code> (product)</td><td><code>fun (a, b) =&gt; a ∈ s ∧ b ∈ t</code></td><td><code>fun (a, b) =&gt; s a ∧ t b</code></td></tr>
+<tr><td><code>𝒫 s</code> (powerset)</td><td><code>fun x =&gt; x ⊆ s</code></td><td><code>fun x =&gt; ∀ a, x a → s a</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Two rows don’t fit that otherwise-mechanical pattern. <code>s ⊇ t</code> and <code>s ⊃ t</code>
+name <em>another operator</em> (<code>⊆</code>, or <code>⊂</code> itself) rather than <code>∈</code> at their own
+one-level step, so getting to the fully unfolded form takes an extra
+substitution beyond just unfolding <code>∈</code> — <code>⊆</code> itself has to be unfolded too.
+And <code>s = t</code>’s row is the one entry where neither column is a definitional
+unfolding at all: <code>=</code> does not unfold into <code>∧</code>/<code>∨</code>/<code>¬</code> the way the others
+do (it is not even a propositional connective). <code>∀ x, x ∈ s ↔ x ∈ t</code> is
+<code>Set.ext_iff</code>, and what the detailed walkthrough below proves <code>=</code> is
+<em>equivalent to</em>, using two new principles — not a substitution any <code>rfl</code>
+can see through.</p>
+<p>Read <code>s ⊆ t</code> aloud: “for every <code>x</code>, if <code>x</code> belongs to <code>s</code> then <code>x</code> belongs to <code>t</code>.”
+<code>s ∩ t = s ∪ t</code> would mean that for every <code>x</code>, <code>x ∈ s ∧ x ∈ t</code> iff
+<code>x ∈ s ∨ x ∈ t</code>. An element that belongs to exactly one of the two sets
+refutes that equality.</p>
+<p>The last two rows change what kind of thing the elements are. <code>s ×ˢ t : Set (α × β)</code>
+is a membership predicate on <em>pairs</em>: <code>(a, b)</code> belongs iff <code>a</code> belongs to <code>s</code> and <code>b</code>
+belongs to <code>t</code>. <code>𝒫 s : Set (Set α)</code> is a membership predicate on <em>sets</em>: <code>x</code> (itself a
+<code>Set α</code>) belongs to <code>𝒫 s</code> iff <code>x ⊆ s</code>. Both are still just functions to <code>Prop</code> — only
+the input type changed, from <code>α</code> to <code>α × β</code> or to <code>Set α</code>.</p>
+<p>Notice the pattern: <strong>every set statement reduces to a statement about propositions,
+quantified over elements.</strong> When you prove something about sets, you are doing
+propositional logic with <code>∀</code> threading through.
+Every library citation from here through <em>Properties of sets</em> is collected,
+each with the proposition it proves and a from-scratch term-mode proof
+alongside a tactic-mode proof, in
+<a href="E17_Sets_LibraryProofs.html"><code>E17_Sets_LibraryProofs.md</code></a>.</p>
+<pre><code class="language-lean">-- Intersection is ∧:
+theorem mem_inter_iff (x : α) (s t : Set α) :
+    x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
+  Iff.rfl   -- from scratch: true by the very definition of ∩
+
+-- Lean's library has the same fact ready-made:
+theorem mem_inter_iff' (x : α) (s t : Set α) :
+    x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
+  Set.mem_inter_iff x s t
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — intersection <code>∩</code>.</strong> By <code>mem_inter_iff</code>, <code>x ∈ s ∩ t</code> means <code>x ∈ s ∧ x ∈ t</code>.
+<strong>Predict</strong> whether <code>3</code> is in <em>both</em> sets below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((3 : Nat) ∈ (({1, 2, 3} ∩ {3, 4, 5}) : Set Nat))   -- predict first
+
+-- Union is ∨:
+theorem mem_union_iff (x : α) (s t : Set α) :
+    x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
+  Iff.rfl   -- from scratch: true by the very definition of ∪
+
+-- Lean's library has the same fact ready-made:
+theorem mem_union_iff' (x : α) (s t : Set α) :
+    x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
+  Set.mem_union x s t
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — union <code>∪</code>.</strong> By <code>mem_union_iff</code>, <code>x ∈ s ∪ t</code> means <code>x ∈ s ∨ x ∈ t</code>.
+<strong>Predict</strong> whether <code>1</code> is in <em>either</em> set below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((1 : Nat) ∈ (({1, 2, 3} ∪ {3, 4, 5}) : Set Nat))   -- predict first
+
+-- Subset is ∀/→:
+theorem subset_def (s t : Set α) :
+    s ⊆ t ↔ ∀ x, x ∈ s → x ∈ t :=
+  Iff.intro (fun h _x hx =&gt; h hx) (fun h x hx =&gt; h x hx)
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — subset <code>⊆</code>.</strong> By <code>subset_def</code>, <code>s ⊆ t</code> is <code>∀ x, x ∈ s → x ∈ t</code> — one
+implication <em>per element</em>. Here Lean can decide an individual implication at a concrete
+<code>Nat</code>. <strong>Predict</strong> that implication at <code>x = 2</code> (is <code>2 ∈ {1,2} → 2 ∈ {1,2,3}</code> true?), then
+check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((2 : Nat) ∈ ({1, 2} : Set Nat) → (2 : Nat) ∈ ({1, 2, 3} : Set Nat))   -- predict first
+
+-- Complement is ¬:
+theorem mem_compl_iff (x : α) (s : Set α) :
+    x ∈ sᶜ ↔ ¬ x ∈ s :=
+  Iff.rfl   -- from scratch: true by the very definition of ᶜ
+
+-- Lean's library has the same fact ready-made:
+theorem mem_compl_iff' (x : α) (s : Set α) :
+    x ∈ sᶜ ↔ ¬ x ∈ s :=
+  Set.mem_compl_iff s x
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — complement <code>ᶜ</code>.</strong> By <code>mem_compl_iff</code>, <code>x ∈ sᶜ</code> means <code>¬ (x ∈ s)</code>.
+<strong>Predict</strong> whether <code>5</code>, which is not listed, belongs to the complement below, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((5 : Nat) ∈ (({1, 2, 3} : Set Nat)ᶜ))   -- predict first
+
+-- Difference is ∧ ¬:
+theorem mem_diff_iff (x : α) (s t : Set α) :
+    x ∈ s \ t ↔ x ∈ s ∧ ¬ x ∈ t :=
+  Iff.rfl   -- from scratch: true by the very definition of \
+
+-- Lean's library has the same fact ready-made:
+theorem mem_diff_iff' (x : α) (s t : Set α) :
+    x ∈ s \ t ↔ x ∈ s ∧ ¬ x ∈ t :=
+  Set.mem_sdiff x
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — difference <code>\</code>.</strong> By <code>mem_diff_iff</code>, <code>x ∈ s \ t</code> means <code>x ∈ s ∧ ¬ (x ∈ t)</code>.
+<strong>Predict</strong> whether <code>1</code> survives removing <code>{3, 4}</code> from <code>{1, 2, 3}</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((1 : Nat) ∈ (({1, 2, 3} \ {3, 4}) : Set Nat))   -- predict first
+</code></pre>
+<h3 id="beyond-the-core-five"><a class="header" href="#beyond-the-core-five">Beyond the core five</a></h3>
+<p><code>⊇</code>, <code>⊂</code>, <code>⊃</code> are <code>⊆</code> flipped or sharpened with <code>≠</code>; <code>=</code> is the finest-grained way
+to compare two sets — each of these four is a <code>Prop</code>-valued predicate on a <em>pair</em> of
+sets, not itself a new set. <code>×ˢ</code> and <code>𝒫</code>, by contrast, each build a new membership
+predicate whose elements are pairs or sets, rather than elements of <code>α</code>.</p>
+<pre><code class="language-lean">example (s t : Set α) : s ⊇ t ↔ t ⊆ s := Iff.rfl
+</code></pre>
+<p><code>⊂</code> is not definitional the way the five above are — <code>⊆</code> alone gives no <code>≠</code>
+— so proving it needs two new primitives. <code>funext : (∀ x, f x = g x) → f = g</code>
+is <em>function extensionality</em>: two functions (sets, recall, are functions)
+are equal exactly when they agree on every input — the only way to prove an
+equality between two sets without already having one. <code>propext : (P ↔ Q) → P = Q</code> is <em>propositional extensionality</em>: two propositions are equal exactly
+when they’re equivalent. <code>funext</code> is a theorem — Lean proves it from the more
+primitive <code>Quot.sound</code>, via a quotient-type encoding of functions — but
+<code>propext</code> cannot be derived from anything more basic at all; it is itself
+one of the handful of core axioms Lean adds beyond its type theory (<code>#print axioms propext</code> shows it depends on no others, because it <em>is</em> one). And
+<code>h ▸ e</code>, for <code>h : a = b</code>, rewrites <code>a</code> to <code>b</code> in the type of <code>e</code> — the
+term-mode counterpart of the <code>rw</code> tactic.</p>
+<pre><code class="language-lean">-- ⊂, unlike the five above, is not definitional: ⊆ gives no `≠`, so this
+-- needs real reasoning — both directions turn on antisymmetry of ⊆, proved
+-- inline by funext/propext: s ⊆ t and t ⊆ s together say s and t agree on
+-- every element, so they're the same membership predicate.
+example (s t : Set α) : s ⊂ t ↔ s ⊆ t ∧ s ≠ t :=
+  Iff.intro
+    (fun h =&gt; ⟨h.1, fun heq =&gt; h.2 (heq ▸ (fun _ hx =&gt; hx : s ⊆ s))⟩)
+    (fun ⟨hsub, hne⟩ =&gt; ⟨hsub, fun hts =&gt; hne (funext fun _ =&gt;
+      propext (Iff.intro (fun hx =&gt; hsub hx) (fun hx =&gt; hts hx)))⟩)
+
+-- Lean's library has the same fact ready-made:
+example (s t : Set α) : s ⊂ t ↔ s ⊆ t ∧ s ≠ t :=
+  Set.ssubset_iff_subset_ne
+
+example (s t : Set α) : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t :=
+  Iff.intro (fun h _x =&gt; h ▸ Iff.rfl) (fun h =&gt; funext fun x =&gt; propext (h x))
+
+-- Lean's library has the same fact ready-made:
+example (s t : Set α) : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t :=
+  Set.ext_iff
+
+-- Product: pairs whose first component is in s and second is in t
+example (s : Set α) (t : Set β) (p : α × β) :
+    p ∈ s ×ˢ t ↔ p.1 ∈ s ∧ p.2 ∈ t :=
+  Iff.rfl   -- from scratch: true by the very definition of ×ˢ
+
+-- Lean's library has the same fact ready-made:
+example (s : Set α) (t : Set β) (p : α × β) :
+    p ∈ s ×ˢ t ↔ p.1 ∈ s ∧ p.2 ∈ t :=
+  Set.mem_prod
+
+-- Powerset: the set of all subsets of s — its elements are themselves sets
+example (s x : Set α) : x ∈ 𝒫 s ↔ x ⊆ s :=
+  Iff.rfl   -- from scratch: true by the very definition of 𝒫
+
+-- Lean's library has the same fact ready-made:
+example (s x : Set α) : x ∈ 𝒫 s ↔ x ⊆ s :=
+  Set.mem_powerset_iff x s
+</code></pre>
+<h2 id="set-algebraic-laws-as-propositions"><a class="header" href="#set-algebraic-laws-as-propositions">Set algebraic laws as propositions</a></h2>
+<p>These laws are propositions that hold for all sets.  The proofs are
+provided as term-mode proofs.</p>
+<pre><code class="language-lean">-- Commutativity: two sets are equal (funext) when their membership
+-- propositions are equal (propext) at every x — here, by swapping an ∧/∨.
+theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s :=
+  funext fun _ =&gt; propext ⟨fun h =&gt; ⟨h.2, h.1⟩, fun h =&gt; ⟨h.2, h.1⟩⟩
+
+-- Lean's library has the same fact ready-made:
+theorem inter_comm' (s t : Set α) : s ∩ t = t ∩ s :=
+  Set.inter_comm s t
+
+theorem union_comm (s t : Set α) : s ∪ t = t ∪ s :=
+  funext fun _ =&gt; propext (Iff.intro
+    (fun h =&gt; match h with | Or.inl a =&gt; Or.inr a | Or.inr b =&gt; Or.inl b)
+    (fun h =&gt; match h with | Or.inl a =&gt; Or.inr a | Or.inr b =&gt; Or.inl b))
+
+-- Lean's library has the same fact ready-made:
+theorem union_comm' (s t : Set α) : s ∪ t = t ∪ s :=
+  Set.union_comm s t
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>∩</code> commutativity.</strong> <code>inter_comm</code> says <code>s ∩ t = t ∩ s</code>, so membership
+must agree on either side. <strong>Predict</strong> the Boolean (an <code>↔</code> of memberships at <code>x = 2</code>),
+then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((2 : Nat) ∈ (({1, 2, 3} ∩ {2, 3, 4}) : Set Nat) ↔ (2 : Nat) ∈ (({2, 3, 4} ∩ {1, 2, 3}) : Set Nat))   -- predict first
+
+-- Distributivity: the ∧-over-∨ distributive law, pointwise.
+theorem inter_union_distrib (r s t : Set α) :
+    r ∩ (s ∪ t) = (r ∩ s) ∪ (r ∩ t) :=
+  funext fun _ =&gt; propext
+    (Iff.intro
+      (fun ⟨hr, hst⟩ =&gt; match hst with
+        | Or.inl hs =&gt; Or.inl ⟨hr, hs⟩
+        | Or.inr ht =&gt; Or.inr ⟨hr, ht⟩)
+      (fun h =&gt; match h with
+        | Or.inl ⟨hr, hs⟩ =&gt; ⟨hr, Or.inl hs⟩
+        | Or.inr ⟨hr, ht⟩ =&gt; ⟨hr, Or.inr ht⟩))
+
+-- Lean's library has the same fact ready-made:
+theorem inter_union_distrib' (r s t : Set α) :
+    r ∩ (s ∪ t) = (r ∩ s) ∪ (r ∩ t) :=
+  Set.inter_union_distrib_left r s t
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — <code>∩</code>/<code>∪</code> distributivity.</strong> <code>r ∩ (s ∪ t) = (r ∩ s) ∪ (r ∩ t)</code>. <strong>Predict</strong>
+the membership <code>↔</code> below at <code>x = 2</code>, then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((2 : Nat) ∈ (({1, 2} ∩ ({2, 3} ∪ {4, 5})) : Set Nat) ↔ (2 : Nat) ∈ ((({1, 2} ∩ {2, 3}) ∪ ({1, 2} ∩ {4, 5})) : Set Nat))   -- predict first
+
+-- De Morgan: ¬(P ∨ Q) ↔ ¬P ∧ ¬Q, pointwise.
+theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
+  funext fun _ =&gt; propext
+    (Iff.intro
+      (fun h =&gt; ⟨fun hs =&gt; h (Or.inl hs), fun ht =&gt; h (Or.inr ht)⟩)
+      (fun h hst =&gt; match hst with
+        | Or.inl hs =&gt; h.1 hs
+        | Or.inr ht =&gt; h.2 ht))
+
+-- Lean's library has the same fact ready-made:
+theorem compl_union' (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
+  Set.compl_union s t
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — De Morgan.</strong> <code>(s ∪ t)ᶜ = sᶜ ∩ tᶜ</code>: being outside the union means
+being outside both sets.
+<strong>Predict</strong> the membership <code>↔</code> at <code>x = 5</code> (in neither <code>{1,2}</code> nor <code>{3,4}</code>), then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide ((5 : Nat) ∈ ((({1, 2} ∪ {3, 4}) : Set Nat)ᶜ) ↔ (5 : Nat) ∈ ((({1, 2} : Set Nat)ᶜ ∩ ({3, 4} : Set Nat)ᶜ)))   -- predict first
+
+-- Subset is transitive: unfold ⊆ to ∀x, x∈_→x∈_ and compose the two implications.
+theorem subset_trans {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u :=
+  fun _x hx =&gt; h2 (h1 hx)
+
+-- Lean's library has the same fact ready-made:
+theorem subset_trans' {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u :=
+  Set.Subset.trans h1 h2
+</code></pre>
+<h2 id="properties-of-sets"><a class="header" href="#properties-of-sets">Properties of sets</a></h2>
+<p>A <em>property</em> is represented the same way everything else in this chapter
+is: as a predicate. The only new wrinkle is the subject. Earlier predicates
+took an element <code>x : α</code> as subject; a property of sets takes a <em>set</em> as
+subject — and since a set already <em>is</em> its membership predicate, a property
+of sets is a predicate whose subject is a membership predicate:</p>
+<pre><code class="language-lean">Set α → Prop   -- unfolds to (α → Prop) → Prop
+</code></pre>
+<p>You met one already: <code>𝒫 s : Set (Set α)</code> unfolds, via
+<code>Set (Set α) := Set α → Prop</code>, to exactly this shape — the property
+<code>fun x =&gt; x ⊆ s</code>, tested one membership predicate <code>x</code> at a time.</p>
+<p>Here is a property built the same way the chapter’s very first examples
+were: applied to a set that has it, and to one that doesn’t.</p>
+<pre><code class="language-lean">def SetNonempty (s : Set α) : Prop := ∃ x, s x
+</code></pre>
+<p><code>SetNonempty</code> is a predicate whose subject is a membership predicate <code>s</code>.
+<code>Small</code> (from the opening example) has an element, <code>3</code>, so it has the
+property — witnessed directly. <code>∅</code>’s membership predicate is <code>fun _ =&gt; False</code>,
+so nothing can witness it: the negation is proved just as directly, by
+taking apart the assumed witness and handing back the <code>False</code> already
+inside it.</p>
+<pre><code class="language-lean">example : SetNonempty Small := ⟨3, Or.inl rfl⟩
+
+example : ¬ SetNonempty (∅ : Set Nat) := fun ⟨_, hx⟩ =&gt; hx
+</code></pre>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<p>Each exercise carries a banner — <code>[id] · competency · tier · level · target</code> — and,
+where it asks you to build something, an <strong>acceptance check</strong>: paste it beneath your
+definition in your own file and it must succeed.  <code>#guard</code> is silent on success and
+errors on failure, so the compiler is your grader.  See <code>EXERCISE_CONVENTIONS.md</code> for
+the schema.  Do every <strong>core</strong> exercise; <strong>stretch</strong> exercises go deeper and are
+optional.</p>
+<hr>
+<p><strong>[E17.1]</strong> · <em>specification writing</em> · tier 1 (+ tier-3 reading) · <strong>core</strong> · target <code>DeMorganInterSpec</code></p>
+<p>State, as a <code>Prop</code>, De Morgan’s law for intersection: <em>“for all sets <code>s t</code> and every <code>x</code>,
+<code>x ∈ (s ∩ t)ᶜ ↔ x ∈ sᶜ ∪ tᶜ</code>.”</em>  Do <strong>not</strong> prove the general statement — that proof is
+<code>Set.compl_inter</code>. For the tier-3 reading, see <code>Set.compl_union</code> in the set algebra section above.
+Confirm the spec on concrete sets, covering an element in <strong>both</strong>, in <strong>neither</strong>, and in
+<strong>exactly one</strong>:</p>
+<pre><code class="language-lean">-- def DeMorganInterSpec : Prop :=
+--   ∀ (s t : Set Nat) (x : Nat), x ∈ (s ∩ t)ᶜ ↔ x ∈ sᶜ ∪ tᶜ
+#guard decide ((2 : Nat) ∈ ((({1,2} ∩ {2,3}) : Set Nat)ᶜ) ↔ (2 : Nat) ∈ ((({1,2} : Set Nat)ᶜ) ∪ (({2,3} : Set Nat)ᶜ)))   -- 2 in both
+#guard decide ((5 : Nat) ∈ ((({1,2} ∩ {2,3}) : Set Nat)ᶜ) ↔ (5 : Nat) ∈ ((({1,2} : Set Nat)ᶜ) ∪ (({2,3} : Set Nat)ᶜ)))   -- 5 in neither
+#guard decide ((1 : Nat) ∈ ((({1,2} ∩ {2,3}) : Set Nat)ᶜ) ↔ (1 : Nat) ∈ ((({1,2} : Set Nat)ᶜ) ∪ (({2,3} : Set Nat)ᶜ)))   -- 1 in exactly one
+</code></pre>
+<p>In one line: which tier does the <em>general</em> statement live in, and which the three checks?</p>
+<hr>
+<p><strong>[E17.2]</strong> · <em>decidability identification</em> · tier 1 · <strong>core</strong></p>
+<p>For each proposition, say <strong>whether <code>decide</code> can close it and why</strong> — a <em>finite literal
+set</em> is decidable, but <code>⊆</code> and an unbounded <code>∀</code> both range over <em>all</em> of <code>Nat</code> — the
+judgment is the point, not the tool-use.  <em>Then</em> check only the decidable ones:</p>
+<p>(a) <code>(3 : Nat) ∈ ({1, 2, 3} : Set Nat)</code>
+(b) <code>({1, 2} : Set Nat) ⊆ {1, 2, 3}</code>
+(c) <code>∀ a : Nat, a ≤ a</code>
+(d) <code>(1 : Nat) ∈ (({1, 2} ∪ {3}) : Set Nat)</code></p>
+<pre><code class="language-lean">#guard decide ((3 : Nat) ∈ ({1, 2, 3} : Set Nat)) = true
+#guard decide ((1 : Nat) ∈ (({1, 2} ∪ {3}) : Set Nat)) = true
+-- (b) and (c) have no check on purpose: say why decide cannot close each
+--     (both quantify over every Nat, not over a finite literal set).
+</code></pre>
+<pre><code class="language-lean">end E17
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E16_GraphFold.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E17_Sets_LibraryProofs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E16_GraphFold.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E17_Sets_LibraryProofs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

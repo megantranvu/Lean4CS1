@@ -1,0 +1,648 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Affine Spaces: Geometry Without an Origin - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Data.Real.Basic
+</code></pre>
+<h1 id="affine-spaces-groups-acting-on-structure-free-geometry"><a class="header" href="#affine-spaces-groups-acting-on-structure-free-geometry">Affine Spaces: Groups Acting on Structure-Free Geometry</a></h1>
+<h2 id="what-affine-spaces-are-geometry-without-an-origin"><a class="header" href="#what-affine-spaces-are-geometry-without-an-origin">What Affine Spaces Are: Geometry Without an Origin</a></h2>
+<p>Last class we saw that a <em>torsor</em> is a set <code>T</code> where a group <code>G</code> acts
+in two special ways: <em>freely</em> (no non-identity element fixes any point)
+and <em>transitively</em> (any two points are related by some group element).</p>
+<p>An <em>affine space</em> is a torsor with a specific structure: we have a group <code>V</code>
+(the “displacement vectors”) acting on a set <code>P</code> (the “points”) in a torsor fashion.
+The group structure on <code>V</code> lets us describe how displacements compose:
+to move from point <code>p</code> by displacement <code>v</code>, we compute <code>v +ᵥ p</code>.
+The freeness and transitivity of the action mean every pair of points has a unique
+displacement vector relating them, and conversely, every vector can translate
+any point to some other point.</p>
+<p>Note the operand order: the <em>vector</em> goes on the left, the <em>point</em> on the right.
+That is not arbitrary. It is what makes the composition law below read in the
+same direction as function composition, and it is the convention mathlib uses
+for <code>AddTorsor</code>. Writing <code>p + v</code> instead would force the composition law to
+reverse the group operation, which is invisible for ℚ (where addition commutes)
+but wrong for any non-commutative group of displacements.</p>
+<p>Why does this matter? Because it captures <em>pure geometry</em> – the essence
+of space without imposing a choice of origin or coordinate system. In a vector space,
+there’s a distinguished point: the zero vector, which is both an algebraic and
+geometric identity. In an affine space, there’s no such point. All points
+are equivalent, related only through the group action.</p>
+<p>Examples: points in a Euclidean plane, events in spacetime (with vectors
+representing intervals), locations on a calendar (with integer vectors
+representing day offsets), positions in a color space.</p>
+<p>An affine space has two core operations:</p>
+<ul>
+<li><em>Point translation</em>: given vector <code>v</code> and point <code>p</code>, compute <code>v +ᵥ p</code> (new point)</li>
+<li><em>Vector subtraction</em>: given points <code>p</code> and <code>q</code>, compute <code>q -ᵥ p</code> (displacement vector)</li>
+</ul>
+<p>These must satisfy:</p>
+<ul>
+<li><code>v +ᵥ (w +ᵥ p) = (v + w) +ᵥ p</code>  (translating twice = translating by the sum)</li>
+<li><code>0 +ᵥ p = p</code>                     (the zero vector doesn’t move anything)</li>
+<li><code>(q -ᵥ p) +ᵥ p = q</code>              (the displacement from p to q, applied to p, reaches q)</li>
+<li><code>(v +ᵥ p) -ᵥ p = v</code>              (translating p by v, then differencing against p, recovers v)</li>
+</ul>
+<pre><code class="language-lean">namespace AffineSpace
+</code></pre>
+<h2 id="recap-group-from-the-groups-lesson"><a class="header" href="#recap-group-from-the-groups-lesson">Recap: <code>Group</code> (from the groups lesson)</a></h2>
+<p>We’ll need the group structure we developed earlier: an associative
+operation with identity and inverses.</p>
+<pre><code class="language-lean">class Group (α : Type) where
+  op      : α → α → α
+  id      : α
+  assoc   : ∀ a b c, op (op a b) c = op a (op b c)
+  idLeft  : ∀ a, op id a = a
+  idRight : ∀ a, op a id = a
+  inv     : α → α
+  invLeft : ∀ a, op (inv a) a = id
+  invRight: ∀ a, op a (inv a) = id
+
+instance {α : Type} [Group α] : Add α where add := Group.op
+instance {α : Type} [Group α] : Neg α where neg := Group.inv
+instance {α : Type} [Group α] : Zero α where zero := Group.id
+</code></pre>
+<h2 id="affinespace-a-torsor-structure"><a class="header" href="#affinespace-a-torsor-structure"><code>AffineSpace</code>: A Torsor Structure</a></h2>
+<p>An affine space is exactly a torsor: it pairs a set of points <code>P</code> with a group <code>V</code>
+(the “vectors” or “displacements”) where <code>P</code> is a torsor for the group action of <code>V</code>.
+The group acts on points via a translation operation in a way that is both
+<em>free</em> (no non-identity group element fixes any point) and <em>transitive</em>
+(any two points are related by some group element). This means:</p>
+<ul>
+<li>Every pair of points has a unique displacement vector between them</li>
+<li>Every vector can translate any point to some other point</li>
+</ul>
+<p>Here, we bundle the translation operation (<code>vadd</code>) and its inverse (<code>vsub</code>)
+with proofs that they satisfy the affine axioms. The <code>VAdd</code> and <code>VSub</code>
+typeclasses provide standard notation: <code>v +ᵥ p</code> for translation
+and <code>q -ᵥ p</code> for vector subtraction.</p>
+<pre><code class="language-lean">class AffineSpace (V : Type) (P : Type) where
+  [groupV : Group V]
+  vadd    : V → P → P
+  vsub    : P → P → V
+  vaddAssoc : ∀ v w : V, ∀ p : P, vadd v (vadd w p) = vadd (groupV.op v w) p
+  vaddZero  : ∀ p : P, vadd groupV.id p = p
+  vsubAdd   : ∀ p q : P, vadd (vsub q p) p = q
+  addVsub   : ∀ v : V, ∀ p : P, vsub (vadd v p) p = v
+
+/- Standard notation typeclasses for affine operations -/
+class VAdd (V : Type) (P : Type) where vadd : V → P → P
+class VSub (P : Type) (V : Type) where vsub : P → P → V
+
+instance {V P : Type} [AffineSpace V P] : VAdd V P where vadd := AffineSpace.vadd
+instance {V P : Type} [AffineSpace V P] : VSub P V where vsub := AffineSpace.vsub
+
+-- Both at precedence 65, matching mathlib. `-ᵥ` must bind tighter than `=`
+-- (precedence 50), or a goal like `q -ᵥ p = v` fails to parse.
+infixl:65 " +ᵥ " =&gt; VAdd.vadd
+infixl:65 " -ᵥ " =&gt; VSub.vsub
+</code></pre>
+<h2 id="connection-to-the-torsor-class"><a class="header" href="#connection-to-the-torsor-class">Connection to the <code>Torsor</code> Class</a></h2>
+<p>An affine space is the same mathematical idea as a torsor – a group acting
+freely and transitively – but packaged differently, and the difference is
+worth being precise about rather than calling it mere notation.</p>
+<p><code>Torsor</code> states transitivity as an <em>existence claim</em>:</p>
+<p><code>actTransitive : ∀ t₁ t₂ : T, ∃ g : G, act g t₁ = t₂</code></p>
+<p><code>AffineSpace</code> instead provides an <em>operation</em> that produces the group element:</p>
+<p><code>vsub : P → P → V</code></p>
+<p>That is the real change: a proof that something exists becomes a function
+that computes it. The existential tells you two points <em>are</em> related by some
+displacement; <code>vsub</code> hands you the displacement. Only the second lets you
+write <code>q -ᵥ p</code> and get a value out, which is why the geometry in this file
+computes while the torsor version could only be reasoned about.</p>
+<p>Freeness also changes character. In <code>Torsor</code> it is a separate axiom; here it
+is a consequence of <code>addVsub</code>, which says <code>vsub</code> inverts <code>vadd</code> and so forces
+the displacement between two points to be <em>unique</em>, not merely existent.</p>
+<p>What is <em>not</em> a difference is the separation of points from vectors. <code>Torsor</code>’s
+<code>act : G → T → T</code> already takes two distinct type parameters, and the last
+instance of the previous lesson used them – <code>Torsor Vector2 Point2</code>. The
+signature <code>vadd : V → P → P</code> is the same shape. Keeping points and vectors
+apart is good practice in either class, and this file goes on doing it; it is
+just not what <code>AffineSpace</code> adds. What <code>AffineSpace</code> adds is <code>vsub</code>.</p>
+<h2 id="instance-1-points-and-vectors-in-the-rational-plane"><a class="header" href="#instance-1-points-and-vectors-in-the-rational-plane">Instance 1: Points and Vectors in the Rational Plane</a></h2>
+<p>The rational plane. Points are locations, vectors are displacements, and the
+two get <em>distinct types</em> – <code>Point2</code> and <code>Vector2</code> – even though both are
+implemented as a pair of rationals. A <code>structure</code> with a single field is how
+Lean says “same representation, different type”, and it is what stops
+<code>p + q</code> for two points from typechecking.</p>
+<p>These are the same two types introduced at the end of the torsors lesson. We
+redeclare them here because each lesson in this sequence stands alone.</p>
+<pre><code class="language-lean">structure Vector2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+
+structure Point2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+
+/- Print the underlying pair, tagged with the type it came from, so that the
+   `#eval`s below say which role each value is playing. -/
+instance : Repr Vector2 where reprPrec v _ := "Vector2 " ++ repr v.toPair
+instance : Repr Point2  where reprPrec p _ := "Point2 "  ++ repr p.toPair
+</code></pre>
+<p>First the group of pairs, which is where the componentwise arithmetic lives:</p>
+<pre><code class="language-lean">instance : Group (Rat × Rat) where
+  op      : Rat × Rat → Rat × Rat → Rat × Rat := fun (a, b) (c, d) =&gt; (a + c, b + d)
+  id      : Rat × Rat := (0, 0)
+  assoc   : ∀ a b c : Rat × Rat, ((a.1 + b.1) + c.1, (a.2 + b.2) + c.2) = (a.1 + (b.1 + c.1), a.2 + (b.2 + c.2)) :=
+    fun a b c =&gt; Prod.ext (Rat.add_assoc a.1 b.1 c.1) (Rat.add_assoc a.2 b.2 c.2)
+  idLeft  : ∀ a : Rat × Rat, (0 + a.1, 0 + a.2) = a :=
+    fun a =&gt; Prod.ext (Rat.zero_add a.1) (Rat.zero_add a.2)
+  idRight : ∀ a : Rat × Rat, (a.1 + 0, a.2 + 0) = a :=
+    fun a =&gt; Prod.ext (Rat.add_zero a.1) (Rat.add_zero a.2)
+  inv     : Rat × Rat → Rat × Rat := fun (a, b) =&gt; (-a, -b)
+  invLeft : ∀ a : Rat × Rat, (-a.1 + a.1, -a.2 + a.2) = (0, 0) :=
+    fun a =&gt; Prod.ext (Rat.neg_add_cancel a.1) (Rat.neg_add_cancel a.2)
+  invRight: ∀ a : Rat × Rat, (a.1 + (-a.1), a.2 + (-a.2)) = (0, 0) :=
+    fun a =&gt; Prod.ext (Rat.add_neg_cancel a.1) (Rat.add_neg_cancel a.2)
+</code></pre>
+<p>Now <code>Vector2</code> becomes a group by <em>transporting</em> that instance across the
+wrapper: each operation unwraps its arguments, defers to the pair instance,
+and wraps the result. Each law then follows from the corresponding law on
+pairs by <code>congrArg</code> – “equal arguments give equal results” – which lifts an
+equation on pairs to an equation on <code>Vector2</code>. No arithmetic is redone.</p>
+<pre><code class="language-lean">instance : Group Vector2 where
+  op v w :    Vector2      := ⟨Group.op v.toPair w.toPair⟩
+  id :        Vector2         := ⟨Group.id⟩
+  inv v :     Vector2       := ⟨Group.inv v.toPair⟩
+  assoc a b c := congrArg Vector2.ofPair (Group.assoc a.toPair b.toPair c.toPair)
+  idLeft a    := congrArg Vector2.ofPair (Group.idLeft a.toPair)
+  idRight a   := congrArg Vector2.ofPair (Group.idRight a.toPair)
+  invLeft a   := congrArg Vector2.ofPair (Group.invLeft a.toPair)
+  invRight a  := congrArg Vector2.ofPair (Group.invRight a.toPair)
+
+
+#check congrArg
+</code></pre>
+<p>congrArg.{u, v}
+{α : Sort u}
+{β : Sort v}
+{a₁ a₂ : α}
+(f : α → β)
+(h : a₁ = a₂) :
+f a₁ = f a₂
+And the affine space itself. Read the two operation types carefully, because
+they are the whole design:</p>
+<p><code>vadd : Vector2 → Point2 → Point2</code>   a displacement moves a point
+<code>vsub : Point2 → Point2 → Vector2</code>   two points determine a displacement</p>
+<p><code>vsub</code> is defined as “compose with the inverse”: the displacement from <code>p</code> to
+<code>q</code> is <code>q</code> combined with the undoing of <code>p</code>. For ℚ² that computes exactly the
+componentwise difference, but writing it group-theoretically makes all four
+proofs one-liners, since each is just associativity and the inverse laws.
+Two cancellation facts about any group, proved once so that the last two
+affine laws become single terms. Each is a <code>calc</code> chain whose every step
+names the axiom it uses – associativity, then an inverse law, then the
+identity law.</p>
+<pre><code class="language-lean">theorem op_inv_op_cancel {α : Type} [Group α] (a b : α) :
+    Group.op (Group.op a (Group.inv b)) b = a :=
+  calc Group.op (Group.op a (Group.inv b)) b
+      = Group.op a (Group.op (Group.inv b) b) := Group.assoc a (Group.inv b) b
+    _ = Group.op a Group.id                   := congrArg (Group.op a) (Group.invLeft b)
+    _ = a                                     := Group.idRight a
+
+theorem op_op_inv_cancel {α : Type} [Group α] (a b : α) :
+    Group.op (Group.op a b) (Group.inv b) = a :=
+  calc Group.op (Group.op a b) (Group.inv b)
+      = Group.op a (Group.op b (Group.inv b)) := Group.assoc a b (Group.inv b)
+    _ = Group.op a Group.id                   := congrArg (Group.op a) (Group.invRight b)
+    _ = a                                     := Group.idRight a
+
+instance : AffineSpace Vector2 Point2 where
+  groupV    := inferInstance
+  vadd v p  := ⟨Group.op v.toPair p.toPair⟩
+  vsub q p  := ⟨Group.op q.toPair (Group.inv p.toPair)⟩
+  -- v +ᵥ (w +ᵥ p) = (v + w) +ᵥ p is associativity on pairs, read right to left
+  vaddAssoc v w p :=
+    congrArg Point2.ofPair (Group.assoc v.toPair w.toPair p.toPair).symm
+  -- 0 +ᵥ p = p is the left identity law
+  vaddZero p := congrArg Point2.ofPair (Group.idLeft p.toPair)
+  -- (q -ᵥ p) +ᵥ p = q: the `inv p` cancels against the `p`
+  vsubAdd p q := congrArg Point2.ofPair (op_inv_op_cancel q.toPair p.toPair)
+  -- (v +ᵥ p) -ᵥ p = v: the same cancellation, one step further along
+  addVsub v p := congrArg Vector2.ofPair (op_op_inv_cancel v.toPair p.toPair)
+</code></pre>
+<p>This instance encodes a fundamental truth: the rational plane has no
+distinguished origin. We can pick any point as a reference, and describe
+all others relative to it via vectors. The structure guarantees that the
+two directions of translation (<code>+ᵥ</code> and <code>-ᵥ</code>) are inverses.</p>
+<p>It also buys the type safety the previous lesson was reaching for. All of
+these are errors rather than meaningless values:</p>
+<p><code>Group.op (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))</code>
+– no <code>Group Point2</code> instance: points do not add
+<code>AffineSpace.vadd (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))</code>
+– <code>vadd</code> takes a vector first, and a point is not a vector
+<code>AffineSpace.vsub (Vector2.ofPair (1, 1)) (Vector2.ofPair (2, 2))</code>
+– <code>vsub</code> differences two <em>points</em></p>
+<p>Lean reports each as a failure to synthesize the instance that would be
+needed for the expression to mean anything – the type checker saying,
+correctly, that there is no such operation.</p>
+<h2 id="a-second-instance-where-the-missing-structure-shows-up"><a class="header" href="#a-second-instance-where-the-missing-structure-shows-up">A Second Instance? Where the Missing Structure Shows Up</a></h2>
+<p>It is natural to want another instance, and the obvious candidate is
+instructive precisely because it fails. Take any type <code>P</code> with decidable
+equality as the points, and let the vectors be <code>Rat</code>. Now write <code>vadd</code>: what
+does it mean to displace an arbitrary <code>p : P</code> by the rational <code>3</code>? Nothing
+about <code>P</code> answers that. Supplying an answer <em>is</em> supplying <code>P</code> with a
+ℚ-vector-space structure, which is the structure the next lesson adds. There
+is no shortcut around it.</p>
+<p>The other tempting move is to let a type act on itself – <code>AffineSpace V V</code>,
+the shape the first two torsor instances had. The axioms are satisfiable, so
+it is a genuine affine space, and the vector space lesson will build exactly
+that for ℚ. But it collapses points into vectors, which costs the type safety
+demonstrated above. Worth doing deliberately; not worth doing by accident.</p>
+<h2 id="properties-of-affine-spaces"><a class="header" href="#properties-of-affine-spaces">Properties of Affine Spaces</a></h2>
+<p>Once we have an affine space, we can derive useful facts. For instance,
+vector subtraction is a kind of “difference” operation: the vector that
+takes us from one point to another is unique, and going from p to q to r
+is the same as going directly from p to r.</p>
+<p>This is captured in the affine space axioms:</p>
+<p><strong>vsubAdd</strong>: <code>(q -ᵥ p) +ᵥ p = q</code></p>
+<pre><code>  Geometric meaning: if we take the vector from p to q, and apply it to p,
+  we get back to q.
+
+  p ──────────(q - p)─────────&gt; q
+          (add to p)
+
+  This says: the displacement from p to q, when added to p, reconstructs q.
+</code></pre>
+<p><strong>addVsub</strong>: <code>(v +ᵥ p) -ᵥ p = v</code></p>
+<pre><code>  Geometric meaning: if we translate p by vector v, the difference between
+  the new point and the original is the vector v.
+
+  p ─────v────&gt; (v + p)
+          (subtract p)
+
+  This says: translating p by v, then computing the vector back to p,
+  recovers the original vector v.
+</code></pre>
+<h2 id="concrete-examples-small-geometric-worlds"><a class="header" href="#concrete-examples-small-geometric-worlds">Concrete Examples: Small Geometric Worlds</a></h2>
+<p>Now let’s see the affine space in action with concrete geometric worlds.
+The key is that all operations are coordinate-free and don’t require choosing
+an origin.</p>
+<h3 id="example-1-a-triangle-in-the-rational-plane"><a class="header" href="#example-1-a-triangle-in-the-rational-plane">Example 1: A Triangle in the Rational Plane</a></h3>
+<p>Define three vertices of a triangle. These are <code>Point2</code>s – locations, not
+displacements:</p>
+<pre><code class="language-lean">def triangle_A : Point2 := ⟨(1, 2)⟩
+def triangle_B : Point2 := ⟨(4, 2)⟩
+def triangle_C : Point2 := ⟨(2, 5)⟩
+</code></pre>
+<p>The sides are <code>Vector2</code>s: displacements between the vertices, computed with
+the <code>-ᵥ</code> operator. Note that the types are not a matter of our labelling –
+<code>vsub</code> <em>returns</em> a <code>Vector2</code>, so these definitions could not be annotated
+<code>Point2</code> even if we tried.</p>
+<pre><code class="language-lean">def side_AB : Vector2 := triangle_B -ᵥ triangle_A  -- (3, 0)
+def side_BC : Vector2 := triangle_C -ᵥ triangle_B  -- (-2, 3)
+def side_CA : Vector2 := triangle_A -ᵥ triangle_C  -- (-1, -3)
+</code></pre>
+<p>Verify the closure property: going around the triangle brings you back home.
+The sum of all displacement vectors around a closed loop is the zero vector.</p>
+<p>Displacements compose with the <em>group</em> operation on <code>V</code> – that is the whole
+point of requiring <code>V</code> to be a group, so we use <code>Group.op</code> rather than
+re-deriving componentwise addition by hand.</p>
+<pre><code class="language-lean">def close_the_loop : Vector2 := Group.op (Group.op side_AB side_BC) side_CA
+
+#eval side_AB         -- Vector2 (3, 0)
+#eval side_BC         -- Vector2 (-2, 3)
+#eval side_CA         -- Vector2 (-1, -3)
+#eval close_the_loop  -- Vector2 (0, 0): AB + BC + CA = 0, the loop closes
+</code></pre>
+<h3 id="example-2-translation-and-reconstruction"><a class="header" href="#example-2-translation-and-reconstruction">Example 2: Translation and Reconstruction</a></h3>
+<p>Translate a point by a vector, then recover the original vector from the
+difference.</p>
+<pre><code class="language-lean">def point_P : Point2 := ⟨(0, 0)⟩
+def vector_v : Vector2 := ⟨(3, 4)⟩
+</code></pre>
+<p>Here the <code>+ᵥ</code> notation simply works, and it is worth knowing why, because
+with the wrong types it would not. Mathlib defines its own <code>+ᵥ</code>, and both
+notations are in scope in this file. When points and vectors are the <em>same</em>
+type – say both <code>ℚ × ℚ</code> – mathlib’s instance for an additive monoid acting
+on itself applies alongside ours, and <code>vector_v +ᵥ point_P</code> is genuinely
+ambiguous: Lean reports an overloaded notation and refuses to guess.</p>
+<p>With <code>Vector2</code> and <code>Point2</code> as distinct types of our own, mathlib has no
+instance for them, so exactly one of the two readings elaborates and the
+ambiguity disappears. The notation working is thus a small piece of evidence
+that the types are now carrying the distinction the lesson is about.</p>
+<pre><code class="language-lean">def translated_point : Point2 := vector_v +ᵥ point_P
+</code></pre>
+<p>Now recover the original vector by taking the difference:</p>
+<pre><code class="language-lean">def recovered_vector : Vector2 := translated_point -ᵥ point_P
+
+#eval translated_point                  -- Point2 (3, 4)
+#eval recovered_vector                  -- Vector2 (3, 4)
+#eval recovered_vector = vector_v       -- true
+</code></pre>
+<p>That last line is the <code>addVsub</code> axiom showing up as a computation rather than
+a claim: <code>(v +ᵥ p) -ᵥ p = v</code>. Since we have actually <em>proven</em> <code>addVsub</code> for
+this instance, the equality is guaranteed for every <code>v</code> and <code>p</code>, not just the
+one pair we happened to evaluate.</p>
+<p>Both operators work inside the statement below, too:</p>
+<pre><code class="language-lean">example : (vector_v +ᵥ point_P) -ᵥ point_P = vector_v :=
+  AffineSpace.addVsub vector_v point_P
+</code></pre>
+<p>One residual wrinkle, worth stating precisely rather than leaving as folklore.
+In <code>vsub : P → P → V</code> the vector type <code>V</code> appears only in the <em>result</em>, so the
+arguments alone do not determine it. Wherever there is a result type to guide
+elaboration – a <code>def</code>’s type annotation, or the right-hand side of the <code>=</code>
+above – <code>-ᵥ</code> resolves fine. Where there is none, as in a nested position
+like <code>(q -ᵥ p) +ᵥ p</code> stated for arbitrary points, the overloaded notation is
+ambiguous and needs a nudge:</p>
+<pre><code class="language-lean">example (p q : Point2) : (q -ᵥ p : Vector2) +ᵥ p = q :=
+  AffineSpace.vsubAdd p q
+</code></pre>
+<h3 id="example-3-geometric-relationships-without-an-origin"><a class="header" href="#example-3-geometric-relationships-without-an-origin">Example 3: Geometric Relationships Without an Origin</a></h3>
+<p>Consider a line defined by two points. We can describe all points on the line
+using just the affine structure — no special origin needed.</p>
+<pre><code class="language-lean">def line_point_1 : Point2 := ⟨(1, 1)⟩
+def line_point_2 : Point2 := ⟨(2, 3)⟩
+
+def direction : Vector2 := line_point_2 -ᵥ line_point_1  -- (1, 2)
+</code></pre>
+<p>A point at t=2 along this line (2 times the direction vector from point_1):</p>
+<pre><code class="language-lean">def point_on_line_t2 : Point2 :=
+  (Vector2.ofPair (2 * direction.toPair.1, 2 * direction.toPair.2)) +ᵥ line_point_1
+
+#eval direction         -- Vector2 (1, 2)
+#eval point_on_line_t2  -- Point2 (3, 5)
+</code></pre>
+<p>Note what we had to do to scale the direction vector: we unwrapped it, reached
+into the components, multiplied, and wrapped it back up. That is <em>not</em> an
+affine operation. An affine space gives us a group of displacements, and a
+group only lets us compose and invert them – it has no notion of “twice this
+vector.” Scaling needs <code>V</code> to carry scalar multiplication, i.e. to be a vector
+space, which is the structure the next lesson adds. The affine axioms alone
+cannot parametrize a line.
+The affine space structure lets us:</p>
+<ul>
+<li>Define geometric objects (lines, triangles) by their points</li>
+<li>Compute displacements between points without a global coordinate system</li>
+<li>Verify geometric properties (like closure of a triangle)</li>
+<li>Reconstruct vectors from differences</li>
+</ul>
+<p>All of this works <em>purely relationally</em> — we never need to pick a special point
+as “the origin.” The geometry emerges from the group action alone.
+The key insight: affine spaces capture <em>pure geometry</em> in the sense that
+we can describe the relationships between points without choosing an origin.
+The group action encodes all the geometric information we need.</p>
+<p>In the next lesson we add the missing structure: scalar multiplication, which
+turns the group of displacements into a <em>vector space</em>. Rather than build it
+from scratch as we did here, we will switch strategy and use mathlib’s
+<code>Module</code> typeclass – a deliberate contrast worth noticing, since it is the
+difference between defining an abstraction to understand it and reusing one
+to get work done.</p>
+<pre><code class="language-lean">end AffineSpace
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E12_Torsors.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E14_VectorSpace.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E12_Torsors.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E14_VectorSpace.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

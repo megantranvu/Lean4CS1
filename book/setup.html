@@ -1,0 +1,672 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Setting Up Your Machine - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="greetingss"><a class="header" href="#greetingss">Greetingss</a></h1>
+<p>There is good reason today to believe that every serious
+software engineer of the future will be expected to know
+how to use and produce software artifacts that, in a single
+language, intelligibly express everything from the abstract
+mathematics of the application domain to low-level hardware
+operational dynamics, inflected with machine-verified proofs
+blended seamlessly throughout, attesting to the consistency
+of every single detail of the entire construct.</p>
+<p>The magnitude of this impending <em>paradigm shift</em> in programming
+is going to be of a very different nature and magnitude than in
+the past. Binary, assembly, imperative programming, functional,
+structured, object-oriented, parallel, functional, concurrent
+languages are <em>all</em> languages for expressing computations. What
+the paradigm shift does is to move abstract formal languages
+into the very heart of everyday programming. This is what our
+students now need to begin to learn about from the first class
+in computer science.</p>
+<h2 id="the-basic-claim"><a class="header" href="#the-basic-claim">The Basic Claim</a></h2>
+<p>The main premise of this course is that future programmers
+will have to understand not only how to translate informal
+ideas but how to weave abstract mathematical specifications
+and proofs with code single theoretically clean programming
+and reasoning language.</p>
+<p>This book is intended to satisfy this need. Dependently
+types languages, such as Lean 4, are the languages today
+in which it’s possible to program in this new manner. This
+book teaches integral specification, coding, and formal but
+fully automated verification in Lean. This book is derived
+generated from literate code (see Knuth) in Lean, enabling
+|students to read a well formatted book simultaneously with
+interacting with the actual Lean code and programming toosl.</p>
+<h2 id="navigating-the-book"><a class="header" href="#navigating-the-book">Navigating the Book</a></h2>
+<p>At the top of the page, from the left, one finds a sequence of icons.
+The hamburger (three-line-stack) menu shows/hides the table of contents;
+the paintbrush icon is for changing the presentation color scheme; the
+magnifying icon is for text search over this book; the printer icon is
+for printing it (or saving it as a PDF for offline reading); and the last,
+GitHub, icon takes you to the GitHub repo where this book is stored.</p>
+<h2 id="setting-up-your-computer"><a class="header" href="#setting-up-your-computer">Setting up Your Computer</a></h2>
+<p>Everything in this course runs inside a Docker <strong>development container,</strong>
+a preconfigured Linux environment defined by files in this repository, that
+Docker builds on your laptop. You do not install Lean, Mathlib, or the book
+tooling yourself. You install Docker and VS Code, open this project, and let
+the container supply the rest.</p>
+<p>The best way to use this book is to open it in a browser within
+VSCode, right alongside the Lean 4 code that was processed to create
+it. To be able to do that, follow the directions here. In a nutshell,
+you will fork our repo, clone your fork of our repo, open your clone
+in VSCode; activate the Dev Containers VSCode plug-in; start up the
+“container”; then arrange your editor layout. Voila! Up and running.
+The benefit is that every student has an identical environment, with
+low effort.</p>
+<p>Work through the steps in order. Step 4 takes the longest; start it before
+you need it.</p>
+<h3 id="1-install-the-prerequisites"><a class="header" href="#1-install-the-prerequisites">1. Install the prerequisites</a></h3>
+<p>You need four things on your laptop. Install them in this order.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>What</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>A <a href="https://github.com/signup">GitHub account</a></td><td>Free. Use an address you check.</td></tr>
+<tr><td>2</td><td><a href="https://git-scm.com/downloads">Git</a></td><td>Already present on macOS and most Linux systems. Check with <code>git --version</code>.</td></tr>
+<tr><td>3</td><td><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a></td><td>The container engine. Choose the build matching your chip — Apple Silicon or Intel on macOS.</td></tr>
+<tr><td>4</td><td><a href="https://code.visualstudio.com/">Visual Studio Code</a></td><td>The editor.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Then install one VS Code extension by hand — the
+<a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers"><strong>Dev Containers</strong></a>
+extension (<code>ms-vscode-remote.remote-containers</code>). Open the Extensions view
+(<code>Cmd+Shift+X</code> / <code>Ctrl+Shift+X</code>), search for “Dev Containers”, and install it.
+Every <em>other</em> extension you need, including Lean 4, is installed automatically
+inside the container.</p>
+<p><strong>Give Docker enough room.</strong> This container requests 10 GB of memory, and a
+built Mathlib occupies roughly 7 GB on disk. Before continuing:</p>
+<ul>
+<li>Open Docker Desktop → <strong>Settings</strong> → <strong>Resources</strong>.</li>
+<li>Set memory to <strong>at least 10 GB</strong> (12 GB or more if your laptop has 16 GB).</li>
+<li>Confirm you have <strong>15 GB of free disk space</strong>.</li>
+</ul>
+<p>On Windows, Docker Desktop must use the <strong>WSL 2</strong> backend; its installer will
+offer to set this up.</p>
+<p>Start Docker Desktop and leave it running. The container cannot start if the
+Docker engine is not running — the single most common setup failure.</p>
+<h3 id="2-fork-this-repository"><a class="header" href="#2-fork-this-repository">2. Fork this repository</a></h3>
+<p>A <em>fork</em> is your own copy of the repository on GitHub. You will do your work
+in your fork, so your changes are yours and cannot disturb the course
+repository.</p>
+<ol>
+<li>Go to <strong><a href="https://github.com/kevinsullivan/Lean4CS1">github.com/kevinsullivan/Lean4CS1</a></strong>.</li>
+<li>Click <strong>Fork</strong> (top right).</li>
+<li>Leave the name as <code>Lean4CS1</code> and click <strong>Create fork</strong>.</li>
+</ol>
+<p>You now have <code>https://github.com/YOUR-USERNAME/Lean4CS1</code>.</p>
+<h3 id="3-clone-your-fork-and-open-it-in-vs-code"><a class="header" href="#3-clone-your-fork-and-open-it-in-vs-code">3. Clone your fork and open it in VS Code</a></h3>
+<h4 id="windows-users-configure-git-first"><a class="header" href="#windows-users-configure-git-first">Windows users: configure Git first</a></h4>
+<p>Do this <strong>before you clone</strong>. These settings affect how files are written to
+disk during the clone, so applying them afterward means re-cloning.</p>
+<p>This repository is Linux-based: every file in it ends its lines with a single
+newline (LF), and the container runs Linux. Git for Windows, by default,
+converts line endings to Windows style (CRLF) on checkout. That conversion
+breaks things inside the container — shell scripts fail with errors like
+<code>bash\r: command not found</code>, and <code>scripts/convert.py</code> and the <code>Makefile</code>
+misbehave in ways whose cause is not obvious from the symptom.</p>
+<p>Open <strong>Git Bash</strong> or <strong>PowerShell</strong> and run:</p>
+<pre><code class="language-bash">git config --global core.autocrlf false
+git config --global core.eol lf
+git config --global core.longpaths true
+</code></pre>
+<p>What each one does:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td><code>core.autocrlf false</code></td><td>Stops Git rewriting LF to CRLF on checkout. Files stay exactly as the repository stores them.</td></tr>
+<tr><td><code>core.eol lf</code></td><td>Makes LF the line ending Git writes, so files you create match the rest of the repository.</td></tr>
+<tr><td><code>core.longpaths true</code></td><td>Lifts Windows’ 260-character path limit. Mathlib’s nested paths under <code>.lake/packages/</code> exceed it, and without this the toolchain fails with confusing “file not found” errors.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Confirm they took effect:</p>
+<pre><code class="language-bash">git config --global --list | findstr core
+</code></pre>
+<p>You should see <code>core.autocrlf=false</code>, <code>core.eol=lf</code>, and
+<code>core.longpaths=true</code>.</p>
+<p><strong>Set your editor to write LF too.</strong> VS Code shows the current line ending in
+the status bar, at the right, as <code>LF</code> or <code>CRLF</code>. To make LF the default, open
+Settings (<code>Ctrl+,</code>), search for <strong>Files: Eol</strong>, and choose <code>\n</code>.</p>
+<p><strong>Already cloned with the wrong settings?</strong> Apply the three settings above,
+then delete the folder and clone again. Re-checking-out in place will not
+reliably fix line endings that are already on disk.</p>
+<p><strong>A note on where you clone.</strong> Everything below works from an ordinary Windows
+folder such as <code>C:\Users\you\Lean4CS1</code>. If builds feel slow, the cause is
+usually that Docker reaches Windows files through a translation layer. Cloning
+into the WSL 2 filesystem instead — from a WSL terminal, into your Linux home
+directory — is substantially faster. Do that only if you are comfortable with
+WSL; it is a performance improvement, not a requirement.</p>
+<h4 id="clone"><a class="header" href="#clone">Clone</a></h4>
+<p>Clone <em>your fork</em>, not the original. Substitute your GitHub username:</p>
+<pre><code class="language-bash">git clone https://github.com/YOUR-USERNAME/Lean4CS1.git
+cd Lean4CS1
+code .
+</code></pre>
+<p>If <code>code</code> is not a recognized command, open VS Code, press
+<code>Cmd+Shift+P</code> / <code>Ctrl+Shift+P</code>, run <strong>Shell Command: Install ‘code’ command in
+PATH</strong>, then try again — or simply use <strong>File → Open Folder</strong> and select the
+cloned directory.</p>
+<p>While you are here, connect your fork back to the course repository so you can
+pull in updates later:</p>
+<pre><code class="language-bash">git remote add upstream https://github.com/kevinsullivan/Lean4CS1.git
+</code></pre>
+<h3 id="4-reopen-the-project-in-the-container"><a class="header" href="#4-reopen-the-project-in-the-container">4. Reopen the project in the container</a></h3>
+<p>With the project open in VS Code, a notification should appear in the
+lower-right corner:</p>
+<blockquote>
+<p><strong>Folder contains a Dev Container configuration file. Reopen folder to
+develop in a container.</strong></p>
+</blockquote>
+<p>Click <strong>Reopen in Container</strong>.</p>
+<p>If the notification does not appear, press <code>Cmd+Shift+P</code> / <code>Ctrl+Shift+P</code> and
+run <strong>Dev Containers: Reopen in Container</strong>.</p>
+<p><strong>The first build takes a long time — plan on 15 to 45 minutes</strong>, depending on
+your laptop and network. Docker is downloading a base image and building the
+environment. Click <strong>show log</strong> in the notification if you want to watch. Do
+not close VS Code; interrupting it means starting over.</p>
+<p>Later launches reuse the built image and take well under a minute.</p>
+<p>You know it worked when the green indicator in the bottom-left corner of the
+VS Code window reads <strong>Dev Container: CS1</strong>. Open a terminal
+(<code>Ctrl+`</code>, or Terminal → New Terminal) — you are now a user named <code>dev</code>
+inside Linux, whatever your laptop actually runs.</p>
+<h3 id="5-install-the-lean-toolchain-and-mathlib"><a class="header" href="#5-install-the-lean-toolchain-and-mathlib">5. Install the Lean toolchain and Mathlib</a></h3>
+<p>Two steps remain, both run in the VS Code terminal <em>inside</em> the container.</p>
+<p><strong>Open any Lean file first</strong> — for example
+<code>FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.lean</code>. The Lean 4 extension activates,
+notices the <code>lean-toolchain</code> file, and installs the exact compiler version
+this course uses. A progress notice appears in the status bar. Wait for it to
+finish, then confirm:</p>
+<pre><code class="language-bash">lean --version
+</code></pre>
+<p>It should report the version named in <code>lean-toolchain</code>.</p>
+<p><strong>Then fetch prebuilt Mathlib.</strong> Mathlib is large; compiling it from source
+takes hours, and there is no reason to. Download the prebuilt libraries
+instead:</p>
+<pre><code class="language-bash">lake exe cache get
+</code></pre>
+<p>This retrieves several gigabytes — expect ten minutes or so on a good
+connection. Once it finishes, compile the course sources:</p>
+<pre><code class="language-bash">lake build
+</code></pre>
+<p>The first run works through the course files; later runs only rebuild what
+changed. If <code>lake build</code> completes without errors, your environment is
+correct and complete.</p>
+<blockquote>
+<p><strong>If <code>lake exe cache get</code> fails or you skip it</strong>, <code>lake build</code> will try to
+compile Mathlib from scratch. If a build seems to run forever with
+unfamiliar file names streaming past, stop it with <code>Ctrl+C</code>, run
+<code>lake exe cache get</code>, and try again.</p>
+</blockquote>
+<h3 id="6-read-the-book-beside-the-code"><a class="header" href="#6-read-the-book-beside-the-code">6. Read the book beside the code</a></h3>
+<p>The intended way to study is the rendered book on one side of the screen and
+the live, type-checked Lean source on the other.</p>
+<h4 id="three-commands-keep-the-book-current"><a class="header" href="#three-commands-keep-the-book-current">Three commands keep the book current</a></h4>
+<p>You never call mdBook directly. Three <code>make</code> targets, run from the project
+root in the container terminal, cover everything you need:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>make build</code></td><td>Renders the book once, into <code>book/</code>, then stops.</td></tr>
+<tr><td><code>make serve</code></td><td>Renders it and keeps serving it, rebuilding and refreshing the page whenever a file under <code>src/</code> changes. This is the one to use while studying.</td></tr>
+<tr><td><code>make clean</code></td><td>Deletes what those two generate — <code>book/</code>, and the Markdown produced from the Lean sources — so the next build starts from nothing.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both <code>make build</code> and <code>make serve</code> render the Markdown that is already in
+<code>src/</code>. The chapters are themselves generated from the <code>.lean</code> files, so
+after editing Lean source run plain <code>make</code>, which converts and then builds.
+Reach for <code>make clean</code> only when a build looks stale or inconsistent;
+nothing you wrote is lost, since it removes generated files only.</p>
+<h4 id="start-the-server"><a class="header" href="#start-the-server">Start the server</a></h4>
+<p>In the container terminal:</p>
+<pre><code class="language-bash">make serve
+</code></pre>
+<p>This runs <code>mdbook serve -n 0.0.0.0</code> for you. The <code>-n 0.0.0.0</code> matters: left
+to its default, mdBook binds only the IPv6 loopback address, while VS
+Code’s port forwarding reaches the container over IPv4. The browser then
+reports <code>ERR_CONNECTION_REFUSED</code> even though the server is running and
+rebuilding normally. Wait for the line <code>Serving on: http://0.0.0.0:3000</code>
+before going on.</p>
+<p><strong>Then find the address your own browser should use.</strong> Port 3000 is the port
+<em>inside</em> the container. VS Code forwards it to a port on your laptop, and
+that port is frequently <em>not</em> 3000 — it is often a high number such as
+<code>64461</code>, and it can change from one session to the next. Do not guess it,
+and do not assume <code>http://localhost:3000</code> will work.</p>
+<p>Open the <strong>PORTS</strong> panel — the tab beside TERMINAL — and read the <strong>Local
+Address</strong> column on the row labeled <strong>mdBook</strong>. Whatever it says is the
+address that works. Right-click that row and choose <strong>Open in Browser</strong>, or
+copy the address.</p>
+<p><strong>Then put the book beside the source, not on top of it.</strong> The order of
+these steps matters; dragging tabs around is the unreliable way to do it.</p>
+<ol>
+<li>Open the chapter you are working on, so that a <code>.lean</code> file is the
+active editor.</li>
+<li>From the Command Palette, run <strong>Simple Browser: Show</strong> and paste the
+forwarded address. The browser opens as a tab in the <em>same</em> column, so
+it hides the source. That is expected; the next step fixes it.</li>
+<li>With the Simple Browser tab still focused, run <strong>View: Move Editor into
+Next Group</strong> from the Command Palette. VS Code creates a second column
+on the right and moves the browser into it.</li>
+<li>Click the <code>.lean</code> tab in the left column. Both are now visible at once,
+with no tab switching.</li>
+</ol>
+<p>Dragging works too, but only if you drop the tab on the right <em>edge</em> of the
+editor area, where a vertical highlight appears down the side. Dropped
+anywhere else, the tab joins the column it came from and you are back to
+flipping between tabs.</p>
+<p>The book page for a chapter follows the source path exactly. Editing</p>
+<pre><code>FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.lean
+</code></pre>
+<p>corresponds to</p>
+<pre><code>.../FPCourse/T01_ExpressionsFunctionsRecursion/W00_AlgebraicTypes.html
+</code></pre>
+<p>in the book, so you can edit the address directly rather than clicking
+through the sidebar.</p>
+<p><strong>The Lean infoview competes for the same column.</strong> It also opens beside
+the source, so with the book already there you can end up with three narrow
+columns and no room to read. Toggle it off while reading and back on while
+working a proof: <strong>Lean 4: Toggle Infoview</strong>, or <code>Ctrl+Shift+Enter</code>
+(<code>Cmd+Shift+Enter</code> on macOS).</p>
+<p>The server rebuilds and refreshes automatically as files change. Leave it
+running while you work. If you stop it, or close the terminal it is running
+in, the forwarded address stops serving and the page goes blank instead of
+reporting an error.</p>
+<h3 id="7-track-the-course-repository"><a class="header" href="#7-track-the-course-repository">7. Track the course repository</a></h3>
+<p>Steps 1 through 6 leave you able to work. This step connects the course
+repository to your editor, so that new assignments, corrections, and answers
+to other students’ questions reach you where you are already working.</p>
+<p><strong>Nothing in this step needs installing.</strong> The container already supplies
+both extensions it uses — <strong>GitHub Pull Requests and Issues</strong> and
+<strong>GitLens</strong> — exactly as it supplies Lean 4 and the rest of the toolchain.
+They are there the moment the container finishes building.</p>
+<p>If you open the Extensions view to look for them — the Extensions icon in
+the Activity Bar, or <code>Ctrl+Shift+X</code> (<code>Cmd+Shift+X</code> on a Mac) — find them
+under the <strong>Dev Container: CS1</strong> heading rather than <strong>Local</strong>. An extension
+installed locally does not run in the container window, which is where you
+work, so installing either one by hand would leave you with a copy in the
+wrong place and no visible benefit.</p>
+<h4 id="sign-in-to-github"><a class="header" href="#sign-in-to-github">Sign in to GitHub</a></h4>
+<p>Click the <strong>GitHub</strong> icon — the Octocat silhouette — in the Activity Bar, the
+narrow strip down the left edge. If a <strong>Login</strong> view greets you, click <strong>Sign in</strong> and authorize VS Code
+in the browser that opens. The container reuses the account and Git
+credentials of the VS Code running on your laptop, so you may instead be
+asked only to approve access with a single click, or not asked at all.</p>
+<p>Signed in, the GitHub view holds three lists: <strong>Pull Requests</strong>, <strong>Issues</strong>,
+and <strong>Notifications</strong>.</p>
+<p>The extension reads the repository’s <code>origin</code> and <code>upstream</code> remotes — that
+is the default of its <code>githubPullRequests.remotes</code> setting — which is why
+adding <code>upstream</code> back in step 3 matters here.</p>
+<h4 id="watch-the-repository"><a class="header" href="#watch-the-repository">Watch the repository</a></h4>
+<p>Open the course repository —
+<strong><a href="https://github.com/kevinsullivan/Lean4CS1">github.com/kevinsullivan/Lean4CS1</a></strong> — and click <strong>Watch</strong>, at the top
+right beside <strong>Fork</strong>. Choose <strong>All Activity</strong>, or <strong>Custom</strong> and tick
+<strong>Issues</strong>. GitHub will then email you when something is opened, changed, or
+answered.</p>
+<p>Watching is the feature that notifies you. <em>Starring</em> a repository bookmarks
+it on your account and <em>pinning</em> displays it on your profile page; neither
+sends you anything, and neither changes what VS Code shows you.</p>
+<h4 id="optional-show-course-issues-in-the-editor"><a class="header" href="#optional-show-course-issues-in-the-editor">Optional: Show course issues in the editor</a></h4>
+<p>The Issues view ships with queries about <em>your</em> repository and <em>your</em> issues.
+The course issues are not in your fork: a fork begins with none of the
+original’s issues, and GitHub leaves the Issues tab switched off on forks by
+default. So add a query that names the course repository outright.</p>
+<p>Open the Command Palette and run <strong>Preferences: Open User Settings (JSON)</strong>,
+then add:</p>
+<pre><code class="language-json">"githubIssues.queries": [
+  {
+    "label": "Course Issues",
+    "query": "repo:kevinsullivan/Lean4CS1 is:open sort:updated-desc"
+  },
+  {
+    "label": "Assigned to Me",
+    "query": "repo:kevinsullivan/Lean4CS1 is:open assignee:${user}"
+  }
+]
+</code></pre>
+<p>Each entry becomes a collapsible group in the Issues view. The query text is
+ordinary <a href="https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests">GitHub search syntax</a>; <code>${user}</code> expands to whoever is
+signed in. Note that this setting <em>replaces</em> the built-in queries rather than
+adding to them, so list everything you want to see.</p>
+<p>Hovering a query row in the Issues view reveals a pencil, <strong>Edit Query</strong>,
+which brings you back to this setting. There is no <em>Configure Queries</em> item
+in the view’s <code>...</code> menu or in the Command Palette; the setting is the route.</p>
+<p>User settings are reused inside the container, so this survives a container
+rebuild. If you would rather the query travel with your fork, put the same
+block in <code>.vscode/settings.json</code> in the project instead — workspace settings
+take precedence over user ones.</p>
+<p>The <strong>Notifications</strong> view is a narrower thing than its name suggests: it
+reports on pull requests only, and is off until you set
+<code>githubPullRequests.notifications</code> to <code>pullRequests</code>. Email from watching the
+repository remains the dependable alert.</p>
+<h4 id="optional-see-new-upstream-commits"><a class="header" href="#optional-see-new-upstream-commits">Optional: See new upstream commits</a></h4>
+<p>VS Code and GitLens show you the remote as of your last <code>git fetch</code>. Nothing
+streams in on its own, and <code>git.autofetch</code> is off by default; even set to
+<code>true</code> it fetches only the repository’s default remote, which is <code>origin</code> —
+your fork, where course commits never appear. To have <code>upstream</code> polled too,
+add to the same settings file:</p>
+<pre><code class="language-json">"git.autofetch": "all",
+"git.autofetchPeriod": 180
+</code></pre>
+<p>The period is in seconds, and 180 is the default.</p>
+<p>New commits then show up without your asking. In the <strong>Source Control</strong> side
+bar, expand <strong>Remotes → upstream</strong> — that view comes from GitLens, and lives
+there rather than in the GitLens side bar, which holds the Commit Graph and
+Home. Either will show you what the instructor has pushed.</p>
+<p>Fetching only updates what you can <em>see</em>. To bring the changes into your own
+files, merge them as described under “Working from day to day” below.</p>
+<h3 id="8-verify-your-setup"><a class="header" href="#8-verify-your-setup">8. Verify your setup</a></h3>
+<p>Work down this list. If every line holds, you are ready.</p>
+<ul>
+<li>VS Code’s bottom-left indicator reads <strong>Dev Container: CS1</strong>.</li>
+<li><code>lean --version</code> matches the version in <code>lean-toolchain</code>.</li>
+<li><code>lake build</code> finishes without errors.</li>
+<li>Opening a <code>.lean</code> file shows the Lean infoview; placing the cursor on a
+<code>#eval</code> or <code>#check</code> line displays its result.</li>
+<li><code>make build</code> finishes without errors and writes a <code>book/</code> directory.</li>
+<li><code>make serve</code> prints <code>Serving on: http://0.0.0.0:3000</code>, and the <strong>Local
+Address</strong> shown in the <strong>PORTS</strong> panel opens this book in a browser.</li>
+<li><code>git remote -v</code> lists both <code>origin</code> (your fork) and <code>upstream</code>.</li>
+<li>The GitHub view’s <strong>Issues</strong> list shows the course repository’s open
+issues under <strong>Course Issues</strong>.</li>
+</ul>
+<h3 id="9-working-from-day-to-day"><a class="header" href="#9-working-from-day-to-day">9. Working from day to day</a></h3>
+<p><strong>Save your work.</strong> The container is disposable; your files live in the
+cloned folder on your laptop and are safe. Commit and push regularly so your
+work also exists on GitHub:</p>
+<pre><code class="language-bash">git add .
+git commit -m "Week 3 exercises"
+git push origin main
+</code></pre>
+<p><strong>Collect course updates.</strong> When new material is published:</p>
+<pre><code class="language-bash">git fetch upstream
+git merge upstream/main
+</code></pre>
+<p>If the update changes <code>lean-toolchain</code> or <code>lake-manifest.json</code>, run
+<code>lake exe cache get</code> again afterward.</p>
+<h3 id="10-when-something-goes-wrong"><a class="header" href="#10-when-something-goes-wrong">10. When something goes wrong</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Symptom</th><th>Likely cause and remedy</th></tr>
+</thead>
+<tbody>
+<tr><td>“Cannot connect to the Docker daemon”</td><td>Docker Desktop is not running. Start it and retry.</td></tr>
+<tr><td>Container build fails partway</td><td>Usually disk or memory. Free space, raise Docker’s memory limit, then run <strong>Dev Containers: Rebuild Container</strong>.</td></tr>
+<tr><td>No Lean infoview; no red squiggles</td><td>The Lean extension has not activated. Open a <code>.lean</code> file and wait; if nothing happens, run <strong>Developer: Reload Window</strong>.</td></tr>
+<tr><td><code>lake: command not found</code></td><td>The toolchain is not installed yet. Complete step 5, then open a fresh terminal.</td></tr>
+<tr><td>Build runs for hours</td><td>Mathlib is compiling from source. <code>Ctrl+C</code>, then <code>lake exe cache get</code>.</td></tr>
+<tr><td><code>bash\r: command not found</code>, or scripts failing oddly (Windows)</td><td>Files were checked out with CRLF line endings. Apply the Git settings in step 3, then delete the folder and clone again.</td></tr>
+<tr><td>“File name too long” or missing files under <code>.lake</code> (Windows)</td><td><code>core.longpaths</code> is not set. Run <code>git config --global core.longpaths true</code>.</td></tr>
+<tr><td><code>ERR_CONNECTION_REFUSED</code> in the browser</td><td>Most often you used <code>http://localhost:3000</code> instead of the <strong>Local Address</strong> from the <strong>PORTS</strong> panel — they are usually different ports. Failing that, mdBook was started without <code>-n 0.0.0.0</code> and is listening on IPv6 loopback only; stop it with <code>Ctrl+C</code> and rerun <code>make serve</code>.</td></tr>
+<tr><td>The page is completely blank, with no error message at all</td><td>The forward is alive but nothing is answering behind it: mdBook is not running. It was stopped, or the terminal it started in was closed. Rerun <code>make serve</code>.</td></tr>
+<tr><td>No <strong>mdBook</strong> row in the <strong>PORTS</strong> panel</td><td>The forward was never established. Click <strong>Forward a Port</strong> in that panel and enter <code>3000</code>, or run <code>"$BROWSER" http://localhost:3000/</code> in the container terminal, which asks VS Code to create the forward and open it.</td></tr>
+<tr><td>The GitHub view shows only <strong>Login</strong></td><td>You are not signed in. Click <strong>Sign in</strong> in that view and authorize VS Code in the browser.</td></tr>
+<tr><td>The <strong>Issues</strong> list is empty</td><td>The query names your fork rather than the course repository. Forks start with no issues and have the Issues tab off by default; use the literal <code>repo:kevinsullivan/Lean4CS1</code> shown in step 7.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Still stuck? Bring the exact command you ran and the exact message you saw —
+copy the text rather than describing it — and ask in office hours or by
+email.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="cover.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="SoftwareLogic/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="cover.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="SoftwareLogic/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="mermaid-3a6b472a.min.js"></script>
+        <script src="mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

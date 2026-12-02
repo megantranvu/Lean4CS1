@@ -1,0 +1,1051 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Existential Quantification - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="existential-quantification"><a class="header" href="#existential-quantification">Existential Quantification</a></h1>
+<p>The previous chapter introduced <em>predicates</em>: functions from
+values to propositions, <code>P : α → Prop</code>. A predicate is a family
+of propositions, one for each value of α, and it becomes a
+definite claim only when applied to a particular value.</p>
+<p>Predicates are what the quantifiers quantify over. <code>∀ x : α, P x</code>
+says that every value of α satisfies P. <code>∃ x : α, P x</code> says that
+at least one does. This chapter is about the second of these.</p>
+<p>Like every connective we have studied, <code>∃</code> comes with an
+<em>introduction</em> rule, telling us how to build a proof, and an
+<em>elimination</em> rule, telling us how to use one. We take them in
+that order, first on a small concrete example, then in general.</p>
+<h2 id="introduction-exhibiting-a-witness"><a class="header" href="#introduction-exhibiting-a-witness">Introduction: Exhibiting a Witness</a></h2>
+<p>An existential proof is a pair: a value, and evidence about that
+value. We build up to that rule on a concrete example, state it,
+and then exercise it in other settings.</p>
+<p>To be concrete we now use the expressiveness of higher-order
+predicate logic in Lean to model DogWorld, a world with three
+dogs (Iris, Fido, and Sargent), and the properties of these dogs
+being Friendly, and being Furry.</p>
+<p>is a type with three values and two predicates applicable
+to them. Read each constructor as a piece of evidence sufficient to
+prove friendliness. <code>Friendly</code> outright stipulates that Isis, a Dog,
+is Friendly, precisely because <code>Frienly d</code> has just two proofs: one
+where <code>d</code> is <code>Iris</code> and one where <code>d</code> is <code>Fido</code>. No constructor of
+the type as defined can possibly produce the term <code>Friendly Sargent</code>.
+The typechecker will therefore reject it as a value of the <code>dependent type, </code>Friendly d<code>. As </code>Friendly d<code>is in</code>Prop<code>, we must read it as a proposition, that *the Dog, d (to be given as an actual parameter), is friendly)*, and that fact that there is no way to construct that term, means that there *can be no proof* of </code>Friendly Sargent`. That
+in turn is how as a designer of worlds you declare that proposition
+to be false by making sure no proof of it can be constructed.</p>
+<h3 id="dogs"><a class="header" href="#dogs">Dogs</a></h3>
+<pre><code class="language-lean">-- Three Dogs
+inductive Dog : Type where
+| Iris
+| Fido
+| Sargent
+
+open Dog
+</code></pre>
+<h3 id="two-properties-of-dogs-and-their-proofs"><a class="header" href="#two-properties-of-dogs-and-their-proofs">Two Properties of Dogs and their Proofs</a></h3>
+<pre><code class="language-lean">inductive Friendly : Dog → Prop where
+| irisIs : Friendly Iris
+| fidoIs : Friendly Fido
+
+-- The second property
+inductive Furry : Dog → Prop where
+| irisIs : Furry Iris
+| sargentIs : Furry Sargent
+
+open Friendly Furry
+</code></pre>
+<h3 id="compound-properties-are-properties"><a class="header" href="#compound-properties-are-properties">Compound Properties are Properties</a></h3>
+<p>Look at the available proofs. One proves Iris is
+friendly. Another proves Iris is furry. Iris thus
+has the conjoined, or <em>compound</em>, property of being
+both friendly and furry. Let’s assert and prove it.</p>
+<pre><code class="language-lean">example : Friendly Iris ∧ Furry Iris :=
+  -- Exists.intro Friendly.irisIs Furry.irisFurry
+  ⟨ Friendly.irisIs, irisIs ⟩
+</code></pre>
+<p>We now have the tools to express this conjunction
+more abstractly as a single new <em>compound</em> property,
+we’ll call <code>Suitable</code>. We will say that a <code>Dog</code>, <code>d</code>,
+is suitable if it is both friendly and furry. A quick
+check confirms that in our world, <code>Iris</code> is <code>Suitable</code>.
+Indeed, that’s what we just proved.
+Here are two ways to write (or formalize) this idea
+in Lean. The shape of the type declaration in the first
+example, <code>Dog → Prop</code>, makes it visibly clear that we
+are defining a predicate on, a property of Dogs. The
+cost is that the formal parameter <code>d</code> has to be bound
+in the body of th function. Declaring <code>d</code> to the left
+of the colon makes it global to the function definition.
+The second version is concise and I usually prefer it.</p>
+<pre><code class="language-lean">def Suitable' : Dog → Prop :=
+  fun d =&gt; (Friendly d ∧ Furry d)
+
+
+def Suitable (d : Dog) : Prop :=
+  (Friendly d ∧ Furry d)
+</code></pre>
+<p>Now we’ll assert and prove that Iris is
+suitable. Here’s a mathematical English
+proof.</p>
+<p>Prove: Iris is Suitable
+Proof. By the definition of Suitable,
+all that remains to prove is that Iris
+is Friendlly <em>and</em> Iris is Furry. This
+is proved by <code>And.intro</code> applied to the
+proofs we already have of those claims.</p>
+<p>Here it is in Lean. We also take a first
+opportunity to introduce <em>tactic mode</em> in
+Lean. Instead of writing directly in the
+Lean functional programming language you
+write tactic scripts: sequences of calls
+to what you should think of as subroutines
+from an ever growing library that try
+to automate certain proof construction
+steps, from the extremely simple (such as
+<code>Apply And.intro p q</code>, to the complex,
+e.g., to invoke a solver to reduce a
+system of linear inequalitys or other
+complex constraints.</p>
+<p>Tactic mode is entered using <code>by</code>.</p>
+<pre><code class="language-lean">example : Suitable Iris :=
+  by
+    unfold Suitable
+    apply And.intro
+    exact Friendly.irisIs
+    exact Furry.irisIs
+</code></pre>
+<h2 id="exists-vs-forall"><a class="header" href="#exists-vs-forall">Exists vs. Forall</a></h2>
+<p>What makes <em>function terms</em> work as proofs of universal
+(<code>∀</code>) propositions is that the functions that they define
+and compute are necessarily *total. A proof of <code>∀ x, P x</code>
+show that for <em>any</em> <code>x</code> and can obtain a proof of <code>P x</code>.
+How? By <em>applying</em> the function that <em>is</em> the proof of
+<code>∀ x, P x</code>.</p>
+<p>The introduction rule for proving <code>∀ x, P x</code> is to
+assume an arbitrary <code>x</code> and show that from it one can
+derive a proof that <code>x</code> has property <code>P</code>. Heck, one can
+even write tghe type, <code>∀ x, P x</code> as <code>(x : X) → P x</code>, the
+type of function from any <code>x</code> (totality! to a proof <code>x</code>
+has property <code>P</code>.</p>
+<pre><code class="language-lean">-- Every Dog that's not Sargent is Friendly
+theorem anyDogNotSargentIsFriendly : ∀ d, d ≠ Sargent → Friendly d :=
+  fun d h =&gt;        -- assume arbitrary Dog and a proof d ≠ Sargent
+    match d with    -- show that that Dog, d, is friendly
+    | Iris =&gt; irisIs          -- Iris ≠ Sargent ✓
+    | Fido =&gt; fidoIs          -- Fido ≠ Sargent ✓
+    | Sargent =&gt; nomatch h    -- Sargent ≠ Sargent impossible case
+</code></pre>
+<p>The <em>introduction</em> rule for ∀ here says, assume you’re
+given <em>any</em> Dog, d, along with a proof that d ≠ Sargent
+(the formal parameters of =a function) and show that from
+those assumptions, from those data and proof values, one
+can then derive a proof that d is Friendly. Lean accepts
+the function term, proving the universal generalization.</p>
+<p>The elimination rule, to use such a proof now that we have
+one, says to <em>apply</em> the proof of the <em>generalization</em> to
+any <em>particular</em> to get a proof for that special case. In
+the language of predicate logic, this is also called the
+rule of <em>universal specialization</em>. The intuitive reasoning
+is that if <em>every</em> dog that’s not Sargent is friendly, then
+we can use that proof to show that any specific dog, let’s
+pick Iris, that is provably not Sargent, is friendly.</p>
+<p>To prove Iris, for example, is friendly, from the <em>universal
+generalization</em>, <code>∀ x, P x</code>, just <em>apply</em> the proof of it (a
+total function) to the particular <code>x</code> at issue, here <code>Iris,</code>
+and evaluate/reduce that application to have Lean compute and
+for you to obtain a proof that <code>Iris</code> in particular is friendly.
+This is the inference rule called <em>universal specialization</em>
+in certain circles and just ∀ elimination in others. It tells
+you exactly how you can use such a proof. Apply it!</p>
+<p>Where an understanding of these ideas is especially useful is
+in the creating work that you have to do when you have done
+all the mechanical work to load up your proof context, with
+some demanding goal remaining to be proved. Then you have to
+have to be able to see ways to put multiple elements in your
+context together, using just the applicable rules, to get a
+proof of whatever remains to be proved in that moment. “Oh,
+I can apply this proof, <code>h : ∀ (x : X), P x</code>, to this value,
+(a : X), by writing the function application <code>h a</code> to get a
+proof of <code>P a</code>, encoding the propostion, <code>a</code> has property <code>P</code>.</p>
+<p>The result will prove that Iris is not Sargent.
+That Iris is not Sargent is proved by <em>negation</em>. Assume
+Iris = Sargent, then have Lean determine that’s impossible.
+There is no equality (<code>Eq</code>) constructor that can possibly
+account for a proof of equality, (<code>h : Iris = Sargent</code>).
+Such a case is impossible and so can simply be dismissed.</p>
+<pre><code class="language-lean">-- This check shows that the result proves `Friendly Iris`
+#check anyDogNotSargentIsFriendly Iris (fun i =&gt; nomatch i)
+</code></pre>
+<p><code>#guard_msgs</code> checks the expected error, so this intentionally
+unfinished attempt does not prevent the file from compiling.</p>
+<pre><code class="language-lean">/--
+error: don't know how to synthesize placeholder
+context:
+d : Dog
+⊢ Friendly Sargent
+-/
+#guard_msgs in
+example : ∀ (d : Dog), Friendly d :=
+  fun d =&gt;
+    match d with
+    | Iris =&gt; Friendly.irisIs
+    | Fido =&gt; Friendly.fidoIs
+    | Sargent =&gt; _
+</code></pre>
+<p>In fact the universal claim is refutable. Assume it, apply it to
+Sargent, and we obtain a purported proof of <code>Friendly Sargent</code>.
+No constructor of <code>Friendly</code> could have produced such a proof, so
+<code>nomatch</code> discharges the case and we have our contradiction.</p>
+<pre><code class="language-lean">example : ¬(∀ (d : Dog), Friendly d) :=
+  fun allDogsFriendly =&gt;
+    let sf := allDogsFriendly Sargent
+    nomatch sf
+</code></pre>
+<p>The existential claim, by contrast, is easy. Is <em>some</em> dog
+friendly? Yes, and to show it we name one and supply its evidence.
+To prove that something exists, produce it, then show that it
+works.</p>
+<pre><code class="language-lean">example : ∃ (d : Dog), Friendly d :=
+  -- Exists.intro Iris irisIs
+  ⟨ Iris, irisIs ⟩
+
+def simpf : Prop :=
+  (∃ d, Suitable d) →
+  (∃ d, Friendly d)
+
+-- example : simpf :=
+--   fun pfs =&gt;
+--     _
+</code></pre>
+<h3 id="the-rule-behind-that-proof"><a class="header" href="#the-rule-behind-that-proof">The Rule Behind That Proof</a></h3>
+<p>That pair of things, a value and a proof about that value, is all
+an existential proof ever is. So where does <code>Exists.intro</code> come
+from? It is just the constructor of an inductive type, like every
+introduction rule we have used. Here is Lean’s definition of
+<code>Exists</code>, copied under a new name so that it compiles here without
+clashing with the library’s.</p>
+<pre><code class="language-lean">inductive MyExists {α : Sort u} (p : α → Prop) : Prop where
+| intro (w : α) (h : p w) : MyExists p
+
+#check Exists
+</code></pre>
+<p>One type, one constructor, so there is exactly one way to build a
+proof. Read the pieces. <code>MyExists</code> takes the <em>predicate</em> p as a
+parameter, not a value, which is what makes it a claim about some
+value of α rather than about a particular one. Its constructor
+takes two arguments: a <em>witness</em> <code>w : α</code>, and <code>h : p w</code>, evidence
+that p holds of that very w. Note that the type of the second
+argument depends on the first. That is the introduction rule, and
+it is the entire content of an existential proof.</p>
+<p>The library’s <code>Exists</code> is this same type, and its <code>intro</code> has
+exactly the signature just described.</p>
+<pre><code class="language-lean">#check @Exists
+#check @Exists.intro
+</code></pre>
+<p>Now match our dog proof against the rule. The predicate is
+<code>Friendly</code>, so α is <code>Dog</code>. We supplied <code>Iris</code> for w and
+<code>Friendly.irisIs</code> for h, and Lean checked that the latter
+really is a proof of <code>Friendly Iris</code>, the predicate applied to the
+witness we chose. Had we offered <code>Sargent</code> as the witness, the
+second argument would have had to be a proof of <code>Friendly Sargent</code>,
+and we have none to give.</p>
+<p>The evidence can be compound, since h is only ever required to
+prove <code>p w</code>, whatever proposition that turns out to be. To prove
+that some dog is suitable, exhibit Iris together with a proof of
+the conjunction.</p>
+<pre><code class="language-lean">example : ∃ (d : Dog), Suitable d :=
+  Exists.intro Iris (And.intro Friendly.irisIs irisIs)
+</code></pre>
+<h3 id="the-same-rule-more-examples"><a class="header" href="#the-same-rule-more-examples">The Same Rule, More Examples</a></h3>
+<p>Nothing about the rule is special to dogs. Here it is on <code>Nat</code>,
+where the witness is a number and the evidence is a proof about
+that number.</p>
+<pre><code class="language-lean">example : ∃ n : Nat, n = 3 :=
+  Exists.intro 3 rfl
+
+example : ∃ n : Nat, n + 1 = 4 := Exists.intro 3 rfl
+</code></pre>
+<p>The angle-bracket notation <code>⟨w, pf⟩</code> is Lean’s <em>anonymous
+constructor</em>: it means “apply the sole constructor of the expected
+type to these arguments.” For an existential it means exactly
+<code>Exists.intro w pf</code>. We used it for <code>And.intro</code> above, and it
+works here for the same reason: one constructor, so there is
+nothing to disambiguate.</p>
+<pre><code class="language-lean">example : ∃ n : Nat, n + 1 = 4 := ⟨3, rfl⟩
+example : ∃ n : Nat, n &gt; 3 := ⟨4, Nat.le.refl⟩
+</code></pre>
+<p>Nested existentials are nested pairs, and the anonymous
+constructor notation nests to match.</p>
+<pre><code class="language-lean">example : ∃ a : Nat, ∃ b : Nat, a + b = 5 := ⟨2, 3, rfl⟩
+</code></pre>
+<h3 id="which-witness-the-proposition-does-not-say"><a class="header" href="#which-witness-the-proposition-does-not-say">Which Witness? The Proposition Does Not Say</a></h3>
+<p>One last observation, and it is a crucial one. The <em>proposition</em>
+<code>∃ n : Nat, n &lt; 10</code> records only that a witness exists. Two proofs
+can use different witnesses and still prove the very same
+proposition, and nothing in the proposition tells us which one was
+used.</p>
+<pre><code class="language-lean">example : ∃ n : Nat, n &lt; 10 := ⟨0, Nat.zero_lt_succ 9⟩
+example : ∃ n : Nat, n &lt; 10 := ⟨9, Nat.le.refl⟩
+</code></pre>
+<p>Hold on to that point. It is the reason the elimination rule, the
+subject of the next section, comes with a restriction.</p>
+<h2 id="elimination-unpack-the-witness"><a class="header" href="#elimination-unpack-the-witness">Elimination: Unpack the Witness</a></h2>
+<p>To <em>use</em> a proof of <code>∃ x : α, R x</code>, take it apart. Because there
+is only one constructor, a proof must have been built as
+<code>Exists.intro w pf</code>, so we may pattern match to recover a name
+w for the witness and a proof pf of <code>R w</code>, then use them to build
+whatever we are trying to prove.</p>
+<p>Two constraints govern this unpacking. First, w is a <em>local</em>
+name, bound only inside the branch of the match. Second, and as a
+consequence, the goal being proved must be stated without
+mentioning w: we are proving one fixed conclusion no matter which
+value was hidden inside.</p>
+<p>Here is the general rule, stated and proved by matching. Read the
+second hypothesis as “whatever the witness turns out to be, it
+lets us conclude S.”</p>
+<pre><code class="language-lean">example {α : Type} (R : α → Prop) (S : Prop) :
+    (∃ x : α, R x) → (∀ x : α, R x → S) → S :=
+  fun existsRx =&gt;
+    fun useWitness =&gt;
+      match existsRx with
+      | Exists.intro w pf =&gt; useWitness w pf
+</code></pre>
+<p>The same rule is packaged in the standard library as
+<code>Exists.elim</code>, so this pattern need not be rewritten each time.</p>
+<pre><code class="language-lean">#check @Exists.elim
+</code></pre>
+<pre><code class="language-lean">Exists.elim.{u}                 -- *IF* u is any universe level
+  {α : Sort u}                  -- and if α is any type in universe u
+  {p : α → Prop}                -- and if p is any property of α values
+  {b : Prop}                    -- and if b is any desired conclusion
+
+  -- the two explicit arguments to exists.elim
+  (h₁ : ∃ x, p x)               -- and if there is at least one x with p
+  (h₂ : ∀ (a : α), p a → b)   -- and if any a has property p, then b
+  :                             -- *THEN*
+  b
+```                           -- b, by the rule of false elimination
+
+The main source of confusion arises from bad parsing (precedence)
+
+- (h₂ : ∀ (a : α), p a → b) as
+- (h₂ : (∀ (a : α), p a) → b))    -- wrong, → precedence than ∀
+- (h₂ : ∀ (a : α), (p a → b))     -- right, → grabs (p a) and b before ∀
+
+So the correct reading of (h₂ : ∀ (a : α), p a → b) is "given any a, if
+a has property p then b" rather than "if every a has property p, then b".
+
+Now the logical reasoning should be clear. Focus on seeing how the last two
+assumptions make the conclusion true. First, suppose there is at least one
+x with propery p, Second, if a is *any* α value, then if a has property p,
+then (you can have a proof of) b. Put the two together and you get b by the
+logical inference rule of Exists elimination (Exists.elim in Lean).
+Anonymous constructor notation works in patterns, too, which makes
+`fun ⟨w, pf⟩ =&gt; ...` the idiomatic way to eliminate an existential
+in term mode. In the next example we weaken what we know about the
+witness: we keep the same witness and upgrade its evidence.
+```lean
+example
+  {α : Type}
+  (P Q : α → Prop)
+  (imp : ∀ x : α, P x → Q x) :
+  (∃ x : α, P x) →
+  (∃ x : α, Q x) :=
+  fun ⟨w, pw⟩ =&gt; ⟨w, imp w pw⟩
+</code></pre>
+<p>Patterns nest, so a conjunction inside an existential can be
+unpacked in the same binder. Here we eliminate an existential and
+then immediately introduce a new one, reusing the witness we were
+handed.</p>
+<pre><code class="language-lean">example {α : Type} (P Q : α → Prop) :
+    (∃ x : α, P x ∧ Q x) →
+    (∃ x : α, Q x ∧ P x) :=
+  fun ⟨w, pw, qw⟩ =&gt; ⟨w, qw, pw⟩
+</code></pre>
+<p>Existentials and negation combine as expected. A witness that
+<em>fails</em> a predicate refutes the claim that the predicate holds
+universally: unpack the counterexample, apply the universal claim
+to that witness, and hand the result to the negation. The
+refutation of <code>∀ (d : Dog), Friendly d</code> above was this rule,
+specialized to Sargent.</p>
+<pre><code class="language-lean">example {α : Type} (P : α → Prop) :
+    (∃ x : α, ¬P x) →
+    ¬(∀ x : α, P x) :=
+  fun ⟨w, notPw⟩ =&gt;
+    fun allP =&gt; notPw (allP w)
+</code></pre>
+<h2 id="a-witness-is-not-data"><a class="header" href="#a-witness-is-not-data">A Witness Is Not Data</a></h2>
+<p>Finally, the boundary. The witness genuinely cannot escape the
+match. <code>Exists</code> lives in <code>Prop</code>, so a proof of an existential may
+be taken apart to build another <em>proof</em>, but not to compute a
+<em>value</em>. The following is rejected by Lean, and the error is worth
+reading: <code>recursor Exists.casesOn can only eliminate into Prop</code>.
+We were asking proof-level evidence to yield data. It is left
+commented out because its full error text includes metavariable
+numbers that shift between Lean versions.</p>
+<pre><code class="language-lean">/-
+example : (∃ n : Nat, n &gt; 3) → Nat :=
+  fun ⟨w, _⟩ =&gt; w
+-/
+</code></pre>
+<p>This is the same phenomenon we met with classical negation
+elimination. <code>∃</code> is a logical claim of existence. When we want a
+witness <em>as data</em>, usable in later computation, we need a value in
+<code>Type</code>, such as a <code>Subtype</code> or a dependent pair <code>Σ</code>, rather than a
+proof in <code>Prop</code>.</p>
+<h2 id="nonconstructive-existence"><a class="header" href="#nonconstructive-existence">Nonconstructive Existence</a></h2>
+<p>Everything above introduced an existential by exhibiting a
+witness. Classically, we can also prove existence <em>by
+contradiction</em>, without constructing anything: assume that no
+such x exists, derive False, and conclude that one does. This is
+our earlier double-negation elimination with <code>∃ x, R x</code>
+substituted for P. See <code>E03_ClassicalVsConstructive.lean</code> for an
+introduction to <code>open Classical</code> and the <code>em</code> it provides.</p>
+<pre><code class="language-lean">open Classical
+
+example
+  {α : Type}
+  (R : α → Prop)
+  :
+  (¬(∃ x : α, R x) → False) →
+  ∃ x : α, R x :=
+fun notNotExists =&gt;
+  match em (∃ x : α, R x) with
+  | Or.inl existsRx =&gt; existsRx
+  | Or.inr notExists =&gt; False.elim (notNotExists notExists)
+</code></pre>
+<p>Read what this proof does and does not deliver. It establishes
+the proposition <code>∃ x : α, R x</code>. It names no witness, and there is
+nothing in it to run. The next section makes that cost concrete.</p>
+<h3 id="example-is-there-an-odd-perfect-number"><a class="header" href="#example-is-there-an-odd-perfect-number">Example: Is There an Odd Perfect Number?</a></h3>
+<p>Before any Lean, here is the question.</p>
+<p>Call a positive number <em>perfect</em> if it is the sum of its proper
+divisors, meaning its divisors other than itself. 6 is perfect:
+its proper divisors are 1, 2, and 3, and 1 + 2 + 3 = 6. So is 28,
+since 1 + 2 + 4 + 7 + 14 = 28. Perfect numbers appear in Euclid’s
+<em>Elements</em>, so people have been studying them for a very long time.</p>
+<p>Every perfect number anyone has ever found is even. Nobody has
+produced an odd one, and nobody has proved that none exists. This
+is not for lack of effort: it is known that an odd perfect number,
+if there is one, must be greater than 10^2200, and must satisfy a
+long list of further constraints. The question</p>
+<p>Is there an odd perfect number? is one of the oldest unresolved
+questions in mathematics.</p>
+<p>Hold that question in mind. It is an existential claim, so this
+chapter has given us two ways to try to settle it. We can exhibit
+a witness, or we can go classical. Watch what each one delivers.
+First, the part that is ordinary programming. Summing the proper
+divisors of a number is a computation. Every proper divisor of n
+is smaller than n, so it suffices to scan the numbers below n.
+Don’t worry about the programming of this function for now.</p>
+<pre><code class="language-lean">def sumProperDivisors (n : Nat) : Nat :=
+  (List.range n).foldl
+    (fun acc d =&gt; if d &gt; 0 &amp;&amp; n % d == 0 then acc + d else acc) 0
+
+
+-- Translate this computable "Boolaen predicate"
+def isPerfect (n : Nat) : Bool := n &gt; 0 &amp;&amp; sumProperDivisors n == n
+</code></pre>
+<p>These are total functions, and we can run them. Lean prints the
+results below, and <code>#guard_msgs</code> checks that they are what we
+claim they are.</p>
+<pre><code class="language-lean">-- not perfect numbers
+/-- info: 0 -/
+#guard_msgs in
+#eval sumProperDivisors 1
+
+/-- info: 1 -/
+#guard_msgs in
+#eval sumProperDivisors 2
+
+/-- info: 1 -/
+#guard_msgs in
+#eval sumProperDivisors 3
+
+/-- info: 3 -/
+#guard_msgs in
+#eval sumProperDivisors 4
+
+/-- info: 1 -/
+#guard_msgs in
+#eval sumProperDivisors 5
+
+-- two perfect numbers
+/-- info: 6 -/
+#guard_msgs in
+#eval sumProperDivisors 6
+
+/-- info: 28 -/
+#guard_msgs in
+#eval sumProperDivisors 28
+</code></pre>
+<p>Searching a <em>bounded</em> range is also ordinary programming. Here
+are all the perfect numbers below ten thousand. This is a real
+mathematical result about a finite range, and the code that
+produced it is the evidence: we can rerun it, and we can read it
+to see what it checked. (Comment out the #guard line to run it).</p>
+<pre><code class="language-lean">/-- info: [6, 28, 496, 8128] -/
+#guard_msgs in
+#eval (List.range 10000).filter isPerfect
+</code></pre>
+<p>Look at that output: 6, 28, 496, 8128. Every one of them is even.
+That is the observation that makes the open question interesting,
+and we just computed it ourselves.</p>
+<p>Testing whether a <em>given</em> number is an odd perfect number is
+equally ordinary. 28 is perfect but even, so it fails.</p>
+<pre><code class="language-lean">def isOddPerfect (n : Nat) : Bool := n % 2 == 1 &amp;&amp; isPerfect n
+
+/-- info: false -/
+#guard_msgs in
+#eval isOddPerfect 28
+</code></pre>
+<p>So far nothing is in doubt. Each function above carries executable
+content, and every answer we got came out of running it.</p>
+<p>Now state the open question as a proposition. It is exactly an
+existential: not a claim about any particular n, nor about any
+finite range of them, but the claim that some n works. Assert:
+there is an odd perfect number.</p>
+<pre><code class="language-lean">def SomeOddPerfect : Prop := ∃ n, isOddPerfect n = true
+</code></pre>
+<p>To prove this the way the introduction rule asks, we would write
+<code>⟨w, pf⟩</code> for some specific numeral w, together with a proof that
+<code>isOddPerfect w = true</code>. But today nobody has a way to fill in w.
+A witness would settle a question that has stood for centuries. We
+do know that if one exists it has more than 2200 digits (base 10).</p>
+<p>Now watch how cheap the classical route is. A single application
+of excluded middle settles the disjunction, right now, with no
+search and no witness whatsoever.</p>
+<pre><code class="language-lean">theorem oddPerfectOrNot : SomeOddPerfect ∨ ¬SomeOddPerfect :=
+  em SomeOddPerfect
+</code></pre>
+<p>That is a complete proof, and Lean checks it. Read carefully what
+we have and what we do not have. We have a proof that the question
+has an answer. We do not have the answer. No n comes out of
+<code>oddPerfectOrNot</code>, and there is nothing in it to run. A question
+that has resisted mathematicians for centuries was not settled
+here; only the claim that it has <em>some</em> answer, which we got for
+free from <em>em</em> (by applying the additional non-constructive axiom
+of the excluded middle).</p>
+<p>The gap turns into a compiler error the moment we try to <em>use</em> the
+answer in a program. Recall the <code>open Classical</code> above, which
+brings <code>Classical.propDecidable</code> into scope. That makes every
+proposition count as <code>Decidable</code>, so the <code>if</code> below typechecks:
+Lean accepts it as a well-formed program that branches on whether
+an odd perfect number exists. Then code generation runs, and fails.
+The error names exactly what is missing.</p>
+<pre><code class="language-lean">-- The precise error if code is unguarded, as a doc string.
+-- Comment out the guard to see the error.
+/--
+error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'propDecidable', which is 'noncomputable'
+-/
+#guard_msgs in
+def oddPerfectAnswer : String :=
+  if SomeOddPerfect then "one exists" else "none exists"
+</code></pre>
+<p>We are allowed to keep the definition if we mark it
+<code>noncomputable</code>, because that marking is an honest declaration
+that no code will be produced for it. The definition is then
+accepted, and <code>#eval</code> still cannot run it.</p>
+<pre><code class="language-lean">noncomputable def oddPerfectAnswer' : String :=
+  if SomeOddPerfect then "one exists" else "none exists"
+
+-- comment out docstring and @guard to see the error
+/--
+error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'oddPerfectAnswer'', which is 'noncomputable'
+-/
+#guard_msgs in
+#eval oddPerfectAnswer'
+</code></pre>
+<p>Compare the two parts of this example. <code>isPerfect</code> and the
+filter that finds all perfect numbers up to 10000 are computable.
+<code>oddPerfectAnswer</code> on the other hand looks like a program but the
+constructive reading of <code>∃</code> would demand a witness that we do not
+have. Classical logic, with excluded middle (em), gave us the
+proposition “this question has an answer” one way or the other,
+for free, but gave us no way to compute it. That is the price of
+nonconstructive existence.</p>
+<p>One caution about what this example does and does not show. For
+this one fixed question, some constant program is correct: either
+“one exists” or “none exists” is the right answer, and we simply
+do not know which. So what failed here is <em>extraction</em> of code
+from the proof. The classical proof does not hand us a program we
+can run.</p>
+<h3 id="another-example-the-halting-problem"><a class="header" href="#another-example-the-halting-problem">Another Example: The Halting Problem</a></h3>
+<p>The stronger claim is about <code>em</code> read uniformly, as the machine
+<code>∀ P : Prop, P ∨ ¬P</code> that answers for <em>every</em> P. No such machine
+can have executable code. To see why, specialize it to
+propositions of the form <code>∃ n, f n = true</code> for an arbitrary
+<code>f : Nat → Bool</code>, which is the shape of <code>SomeOddPerfect</code>. A
+program implementing that case would decide whether an arbitrary
+computation ever succeeds, and that is the halting problem, which
+is known to be undecidable. So the absence of code behind <code>em</code> is
+not a gap in Lean’s implementation that a better compiler might
+close. It is a theorem about computation.</p>
+<pre><code class="language-lean">Exists.elim.{u}                 -- Given u as any universe level
+  {α : Sort u}                  -- α as any type in any universe
+  {p : α → Prop}                -- p as any property of α values
+  {b : Prop}                    -- and b is any arbitrary proposition
+
+  -- you can have a proof of `b` if ...
+  (h₁ : ∃ a, p a)               -- (1) at least one `a` has propery `p`
+  (h₂ : ∀ (a : α), p a → b)     -- (2) if *any* -- and if every `a` having `p` means `b` is true
+  :                             -- *THEN*
+  b                             -- b is true
+</code></pre>
+<p>Example: Suppose, <code>h₁</code>, there’s at least one red dog,
+and, <code>h₂</code>, if every dog is red means you needn’t worry
+then <code>b</code>, you needn’t worry.
+First we’ll define the <em>predicate</em>, <code>Red</code>, on Dogs,
+with proofs for all three dogs, which is all of them.</p>
+<pre><code class="language-lean">inductive Red : Dog → Prop
+| irisIs : Red Iris
+| fidoIs : Red Fido
+| sargentIs : Red Sargent
+open Red
+</code></pre>
+<p>Now we can have a theorem proving all dogs are red.</p>
+<pre><code class="language-lean">theorem allDogsRed : ∀ d, Red d :=
+  fun d =&gt;
+    match d with
+    | Iris =&gt; irisIs
+    | Fido =&gt; fidoIs
+    | Sargent =&gt; sargentIs
+</code></pre>
+<p>Next, we’ll show that with the additional
+assumption that if all dogs are red then you
+needn’t worry, and show from that and boh
+Finally we’ll prove there’s at least one red
+dog. Recall that a proof of ∃ x, P x has the
+shape of a (dependent) pair, where the first
+element is a value and the second is a proof
+of the property for that specific dog. Having
+to provide a witness shows there’s at least
+one value of the type, while the proof shows
+that that dog (whichever it might be) is red,
+then together these facts prove that there is
+at least one red dog.</p>
+<pre><code class="language-lean">theorem existsRedDog : ∃ d, Red d :=
+  Exists.intro    -- introduction rule for ∃
+    Iris          -- proposed witness to the ∃ claim
+    irisIs        -- proof that that dog is red
+</code></pre>
+<p>Note: Here’s the same code using a nice notation.
+It de-sugars to that type’s single constructor, in
+this case, <code>Exists.intro</code>.</p>
+<pre><code class="language-lean">example : ∃ d, Red d := ⟨ Iris, irisIs ⟩
+</code></pre>
+<p>Now we have all the pieces to show that from
+<code>∃ d, Red d</code>, these additional facts, and the
+assumption that if every dog being red means
+<code>b</code>, you needn’t worry, the we can prove that
+you needn’t worry. Note: we assume <code>noWorry</code>
+(aka, <code>b</code>) can be any proposition at all.</p>
+<pre><code class="language-lean">example
+  {noWorry : Prop}
+  (allRedRelax : (∀ d : Dog, (Red d → noWorry))) :
+  noWorry :=
+  Exists.elim  existsRedDog allRedRelax
+</code></pre>
+<p>I keep telling you the wrong thing here. Look at
+<code>allRedRelax</code>. It now has the parentheses right. It
+<em>if any dog is red the you have no worries</em>. It is
+that fact combined with the fact that <em>there is at
+least one red dog</em> that means you can relax now.
+No worries!</p>
+<p><code>∀ d</code> translates to <em>for any dog, <code>d</code></em>. Then the
+part after the comma says, *if <code>d</code> (which now could
+be <em>any</em> dog) is red, then <code>b</code>: you needn’t worry:
+if any dog is red you needn’t worry.</p>
+<p>Note that it’s <em>not</em> enough in general to leave out
+the existence proof. That’s what ensures that there
+is at least one red dog. Without that, were the Dog
+type empty. We’ve already seen that you can always
+have a function from any <code>uninhabited</code> type to <code>False</code>
+(or to anything you want), as your only obligation is
+to define a total function taking <em>every</em> value of the
+uninhabited type, <em>of which there are none</em>, to proofs
+or values of the return type.</p>
+<pre><code class="language-lean">-- Suppose there are exactly zero Cows
+inductive Cow where
+
+-- and being Red or not is a property of a Cow
+inductive RedCow : Cow → Prop
+</code></pre>
+<p>Then <em>all</em> cows, of which there are zero, are red.
+To prove it, as usual you first assume you’re given
+any cow as an argument. As there aren’t any, all of
+them are red.</p>
+<pre><code class="language-lean">theorem allCowsRed : ∀ c, RedCow c :=
+  fun c =&gt;      -- assume an impossibility
+    nomatch c   -- then anything goes
+</code></pre>
+<p>From that we can prove that the proposition
+asserting that if any cow is red, then there
+is a proof of False, precisely because there
+is no Cow at all, so the assumption that there
+is one is inconsistent.</p>
+<pre><code class="language-lean">theorem ifAllCowsRedThenFalse : ∀ c, (RedCow c → False) :=
+  fun c =&gt; nomatch c
+</code></pre>
+<p>Finally let’s use Lean’s <code>axiom</code> keyword to force
+it to accept a bad definition of exists elmination:
+one that fails to require a proof of existence (which
+we just comment out here to make the change visible).
+This bad axiom makes our logic inconsistent, enabling
+us to prove that False is true.</p>
+<pre><code class="language-lean">axiom badExistsElim.{u}         -- If given `u` as any universe level
+  {α : Sort u}                  -- `α` as any type in universe `u`
+  {p : α → Prop}                -- `p` as any property of `α` values
+  {b : Prop}                    -- and `b` as any proposition at all
+
+  (h₂ : ∀ (a : α), p a → b) :   -- then from `∀ (a : α), (p a → b)`
+  b                             -- we can derive a proof of `b`
+
+-- Here we derive a proof of False
+theorem oops : False := badExistsElim ifAllCowsRedThenFalse
+</code></pre>
+<p>OOPS! This is very, very bad. Adding badFalseElim
+as an axiom to our logic makes it <em>inconsistent</em>.
+and an inconsistent logic is useless, as everything
+then becomes true, or false, as you wish.</p>
+<pre><code class="language-lean">#check oops
+</code></pre>
+<p>The precondition that <code>α</code> be inhabited is what
+protects us from such a logical catastrophe, as
+it ensures that we’re <em>not</em> quantifying over an
+empty set so we <em>cannot</em> derive a proof of false
+from it. Remember: you can never define a total
+funciton from an inhabited to an uninhabited set,
+as you’d have to return an result from the latter
+for at least that one inhabitant, and that is not
+possible, as there are no values of that type to
+return. Here we’ll use the correct rule of exists
+elimination to derive a proof of False. You figure
+out where is the inconsistent assumption that makes
+this possible? If we didn’t have that argument, we
+would simple be unable to apply <code>Exists.elim</code> as it
+requires such an argument even to be fully applied.</p>
+<pre><code class="language-lean">example
+  (h₁ : ∃ (c : Cow), RedCow c)               -- if at least one `a` has property `p`
+  (h₂ : ∀ (c : Cow), RedCow c → False) :   -- if *any* `a` has `p` then `b`
+  False :=
+Exists.elim h₁ h₂
+</code></pre>
+<p>Of course we don’t need <code>Exists.elim</code> here.
+We can just eliminate the inconsisten assumption,
+showing that <em>this can never happen</em>, and be
+done with it.</p>
+<pre><code class="language-lean">example
+  (h₁ : ∃ (c : Cow), RedCow c)               -- if at least one `a` has property `p`
+  (_h₂ : ∀ (c : Cow), RedCow c → False) :   -- if *any* `a` has `p` then `b`
+  False :=
+    nomatch h₁
+</code></pre>
+<p>Universal quantifications over uninhabited types
+are always trivially true. You can use the word
+<code>vacuous</code> to describe what you learn from such a
+proof, which is nothing at all. A real failure
+mode to avoid in writing proofs is to show that
+something interesting theorem is true only to find
+out that that’s meaningless because you actually
+quantified over an empty set to obtain get it. In
+logical circles, you will see the term <code>ex falso</code>
+used for the axiom that anything is provable from
+a proof of false. In this class you learn that it’s
+just the elimination for false: to use a proof of
+False to prove any other proposition, just apply
+this axiom. In Lean, it’s <code>False.elim</code>. Now look
+at the recursor, or induction principle, for such
+a proof. That’s <em>ex falso</em>.</p>
+<pre><code class="language-lean">theorem exFalso {P : Prop} : False → P :=
+  fun f =&gt; nomatch f
+
+-- And that in turn is just *induction on False*
+#check (@False.elim)
+#check (@False.rec)
+</code></pre>
+<p>As a concrete example, consider the proposition,
+if <code>False</code> has a proof then every dog is friendly,
+even though by our definition that is clearly false.</p>
+<p>That assumption of something that’s not true is
+what entitles you to accept the entire argument as
+it’s premised on an assumption that can never hold.</p>
+<pre><code class="language-lean">-- If there's a proof of false then there's a
+-- proof of anything: here, all dogs are friendly
+
+example : False → ∀ d, Friendly d :=
+  fun f =&gt; nomatch f
+</code></pre>
+<p>What to remember. The inference rule of predicate
+logic states that it’s valid to reason as follows:
+(1) if there <code>exists</code> some object <code>o</code> with property
+<code>P</code>, and (2) if <em>any</em> such object has property <code>p</code>
+then <code>b</code> is valid, then there’s a proof <code>b</code> is valid.</p>
+<p>And remember too, a proof of <code>b</code> is meaningless if
+it’s derived from either a proof of an impossibility,
+such as proof of <code>False</code>, or from a vacuous universal
+quantification over an empty set (an uninhabited type
+in Lean / type theory).</p>
+<pre><code class="language-lean">example : ∀ (_c : Cow), False := fun c =&gt; nomatch c
+</code></pre>
+<p>You can’t do that derivation from an inhabited set.</p>
+<pre><code class="language-lean">/--
+error: Missing cases:
+Iris
+Fido
+Sargent
+-/
+#guard_msgs in
+example : ∀ (d : Dog), False := fun d =&gt; nomatch d
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E04_Negation.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E06_MoreAboutTypes.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E04_Negation.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E06_MoreAboutTypes.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

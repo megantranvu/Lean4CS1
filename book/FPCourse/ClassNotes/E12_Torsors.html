@@ -1,0 +1,800 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Torsors: Free and Transitive Group Actions - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="torsors-free-and-transitive-group-actions"><a class="header" href="#torsors-free-and-transitive-group-actions">Torsors: Free and Transitive Group Actions</a></h1>
+<p>So far we’ve studied groups as abstract algebraic objects. But groups
+are most interesting when they <em>act</em> on something: a rotation acts on
+the corners of a square, a permutation acts on a sequence of elements,
+a translation acts on the points of a plane.</p>
+<p>A <em>torsor</em> for a group <code>G</code> is a set <code>T</code> where <code>G</code> acts on elements of
+<code>T</code> in two special ways:</p>
+<ul>
+<li><em>Free</em>: no non-identity element of <code>G</code> leaves any point of <code>T</code> fixed</li>
+<li><em>Transitive</em>: any two points of <code>T</code> are related by some element of <code>G</code></li>
+</ul>
+<p>Together, these properties mean that <code>T</code> has no intrinsic identity or
+structure – all points are equivalent, and they’re only distinguished
+by the group action. A torsor is “a group without a distinguished element.”</p>
+<p>The phrase is worth unpacking, because it is the whole idea. A group has a
+distinguished element: the identity. A torsor for <code>G</code> looks exactly like <code>G</code>
+once you arbitrarily nominate one of its points to serve as “zero” – but
+nothing in the structure nominates one for you. Clock positions are like this.
+There is nothing intrinsically special about 12 o’clock; it is a convention.
+What <em>is</em> intrinsic is the three-hour shift that takes 12 to 3, and that
+shift is a group element, not a position.</p>
+<p>Examples: clock hours under time shifts, calendar dates under day shifts,
+points in a plane under translations, directions in space under rotations.</p>
+<p>This lesson builds on the <code>Group</code> class from the previous one, which we
+import rather than redefine.</p>
+<pre><code class="language-lean">import FPCourse.ClassNotes.E11_Groups
+
+namespace Torsors
+
+open Groups
+</code></pre>
+<h2 id="the-torsor-class"><a class="header" href="#the-torsor-class">The <code>Torsor</code> Class</a></h2>
+<p>Four fields of data and law, plus one field that is easy to skim past and
+worth slowing down for.</p>
+<pre><code class="language-lean">class Torsor (G T : Type) where
+  [groupG : Group G]
+  act        : G → T → T
+  actId      : ∀ t : T, act groupG.id t = t
+  actComp    : ∀ g h : G, ∀ t : T, act (groupG.op g h) t = act g (act h t)
+  actFree    : ∀ g : G, ∀ t : T, act g t = t → g = groupG.id
+  actTransitive : ∀ t₁ t₂ : T, ∃ g : G, act g t₁ = t₂
+</code></pre>
+<h3 id="why-groupg--group-g-is-in-square-brackets"><a class="header" href="#why-groupg--group-g-is-in-square-brackets">Why <code>[groupG : Group G]</code> Is in Square Brackets</a></h3>
+<p><code>groupG</code> is a field like any other – the laws below refer to it, writing
+<code>groupG.id</code> and <code>groupG.op</code> – but it is declared in square brackets rather
+than with a colon alone. Those brackets make it <em>instance-implicit</em>, and they
+change two things.</p>
+<p>When you <strong>build</strong> a <code>Torsor</code>, you are not expected to type the group
+structure out; Lean will look for a <code>Group G</code> instance and fill the field in.
+Every instance below still mentions it, as <code>groupG := inferInstance</code>, which
+is a way of saying out loud “find it by instance search” – we keep it
+explicit here because the field is new, and the following paragraph is the
+only place in the course where <code>inferInstance</code> gets introduced.</p>
+<p>When you <strong>use</strong> a <code>Torsor G T</code>, the group structure on <code>G</code> comes along for
+free: you never have to pass <code>[Group G]</code> separately, because a torsor already
+carries the group it acts by. Contrast this with <code>solve</code> in the previous
+lesson, which took <code>[g : Group α]</code> as a function argument. There the brackets
+were on a parameter; here they are on a <em>field</em>, so the dependency is baked
+into the structure instead of being requested at each call.</p>
+<p>The alternative design – a plain <code>groupG : Group G</code> field – would work, but
+every instance would have to spell the group out and every user would have to
+project it by hand.
+One caveat about this definition, stated plainly because it is a real gap
+rather than a subtlety. The axioms above are all satisfied <em>vacuously</em> when
+<code>T</code> is empty: there is no point for a group element to fix, and no pair of
+points to relate. So by these axioms the empty type is a “torsor” for every
+group, which is not what anyone means. The standard definition additionally
+requires <code>T</code> to be nonempty, and only then does “a group without a
+distinguished element” follow – a nonempty torsor really is in bijection
+with <code>G</code>. We leave the axioms as they are for readability, but the
+nonemptiness requirement is part of the real definition.</p>
+<h2 id="a-tool-we-will-need-congrarg"><a class="header" href="#a-tool-we-will-need-congrarg">A Tool We Will Need: <code>congrArg</code></a></h2>
+<p>Before any instances, one small piece of equipment, because it does most of
+the work in this file.</p>
+<p><code>congrArg</code> is the principle that <strong>a function applied to equal arguments
+gives equal results</strong>. Its type says exactly that:</p>
+<p><code>congrArg : (f : α → β) → a₁ = a₂ → f a₁ = f a₂</code></p>
+<p>So if you have a proof <code>h : a₁ = a₂</code> and any function <code>f</code>, then
+<code>congrArg f h</code> is a proof that <code>f a₁ = f a₂</code>. That is all it does. It is the
+workhorse for turning an equation you already have into the equation you
+want, by applying the same thing to both sides.</p>
+<p>Two uses recur below. Applying a function to both sides of a hypothesis:</p>
+<p><code>congrArg (fun x =&gt; Monoid.op x c) h   -- from </code>a = b<code>get</code>a ∘ c = b ∘ c``</p>
+<p>and lifting an equation from a representation up to a wrapper type, which is
+what the plane instance does repeatedly.</p>
+<h2 id="two-facts-about-any-group"><a class="header" href="#two-facts-about-any-group">Two Facts About Any Group</a></h2>
+<p>Now something the previous lesson did not do: prove a theorem about <em>all</em>
+groups at once. Both facts below are about an arbitrary <code>[Group α]</code>. Neither
+mentions ℚ, or <code>Fin 12</code>, or pairs. We prove each once here and then use them
+at two different instances further down – which is the whole argument for
+bothering with an abstraction, made concrete rather than asserted.</p>
+<p>The first says: <strong>in a group, the only element that fixes anything is the
+identity.</strong> If combining <code>g</code> with <code>t</code> gives back <code>t</code>, then <code>g</code> was the
+identity all along. This is exactly the <code>actFree</code> axiom for a group acting on
+itself, so proving it here means two of our three instances get freeness for
+free.</p>
+<p>The proof is cancellation. Compose both sides with the inverse of <code>t</code> on the
+right, then regroup: the <code>t</code> and its inverse annihilate, leaving <code>g</code> on one
+side and the identity on the other.</p>
+<p>Recall that <code>op</code>, <code>id</code>, <code>assoc</code>, <code>idLeft</code> and <code>idRight</code> are fields of
+<code>Monoid</code>, which <code>Group</code> extends, so they are reached as <code>Monoid.op</code> and so
+on. Only <code>inv</code>, <code>invLeft</code> and <code>invRight</code> belong to <code>Group</code> itself. Mixing the
+two prefixes in one proof looks odd until you remember the <code>extends</code>.</p>
+<pre><code class="language-lean">theorem eq_id_of_op_eq_self {α : Type} [Group α] {g t : α}
+    (h : Monoid.op g t = t) : g = Monoid.id :=
+  calc g
+      -- Pad `g` out with the identity, so there is something to work on.
+      = Monoid.op g Monoid.id                    := (Monoid.idRight g).symm
+      -- The identity is `t` composed with its inverse.
+    _ = Monoid.op g (Monoid.op t (Group.inv t))  :=
+          congrArg (Monoid.op g) (Group.invRight t).symm
+      -- Regroup, so that `g` and `t` sit together.
+    _ = Monoid.op (Monoid.op g t) (Group.inv t)  :=
+          (Monoid.assoc g t (Group.inv t)).symm
+      -- That is exactly the hypothesis, applied under a function.
+    _ = Monoid.op t (Group.inv t)                :=
+          congrArg (fun x =&gt; Monoid.op x (Group.inv t)) h
+      -- And `t` cancels against its own inverse.
+    _ = Monoid.id                                := Group.invRight t
+</code></pre>
+<p>The second fact is the computation we will need for transitivity: composing
+<code>a</code> with the inverse of <code>b</code>, then with <code>b</code>, gets you back to <code>a</code>. The <code>b</code>
+cancels. Read it as “go to <code>a</code> the long way round, via <code>b</code>.”</p>
+<pre><code class="language-lean">theorem op_inv_op_cancel {α : Type} [Group α] (a b : α) :
+    Monoid.op (Monoid.op a (Group.inv b)) b = a :=
+  calc Monoid.op (Monoid.op a (Group.inv b)) b
+      = Monoid.op a (Monoid.op (Group.inv b) b) := Monoid.assoc a (Group.inv b) b
+    _ = Monoid.op a Monoid.id                   := congrArg (Monoid.op a) (Group.invLeft b)
+    _ = a                                       := Monoid.idRight a
+</code></pre>
+<h2 id="instance-1-clock-hours-integers-modulo-12"><a class="header" href="#instance-1-clock-hours-integers-modulo-12">Instance 1: Clock Hours (Integers Modulo 12)</a></h2>
+<p>The motivating example from the start of this lesson. The positions are
+<code>Fin 12</code>, the shifts are also <code>Fin 12</code>, and the action is addition mod 12.
+Adding an hour offset to a current hour gives the new hour, wrapping at 12.</p>
+<p>First the group of shifts. Note that <code>op</code> is <em>defined to be</em> <code>Fin 12</code>’s own
+<code>+</code>, and <code>inv</code> its own negation, so the group’s abstract operation and the
+arithmetic you can type at the keyboard are the same function here.</p>
+<p>Every law is proved by <code>of_decide_eq_true rfl</code>, which deserves unpacking
+since it recurs below and is the first genuinely new idiom in this file.
+<code>Fin 12</code> is finite, so each law is a <em>decidable</em> proposition: there is a
+procedure that checks it. <code>decide p</code> runs that procedure and returns a
+<code>Bool</code>. The library theorem</p>
+<p><code>of_decide_eq_true : decide p = true → p</code></p>
+<p>turns a successful run into a proof of <code>p</code>. And <code>rfl</code> proves
+<code>decide p = true</code> whenever Lean can evaluate <code>decide p</code> and get <code>true</code> –
+which it can, by checking every case. So the three words
+<code>of_decide_eq_true rfl</code> mean “I checked all of them, and they all held.”</p>
+<pre><code class="language-lean">instance : Group (Fin 12) where
+  op      : Fin 12 → Fin 12 → Fin 12 := (· + ·)
+  id      : Fin 12 := 0
+  assoc   : ∀ a b c : Fin 12, (a + b) + c = a + (b + c) := of_decide_eq_true rfl
+  idLeft  : ∀ a : Fin 12, 0 + a = a := of_decide_eq_true rfl
+  idRight : ∀ a : Fin 12, a + 0 = a := of_decide_eq_true rfl
+  inv     : Fin 12 → Fin 12 := fun a =&gt; -a
+  invLeft : ∀ a : Fin 12, (-a) + a = 0 := of_decide_eq_true rfl
+  invRight: ∀ a : Fin 12, a + (-a) = 0 := of_decide_eq_true rfl
+</code></pre>
+<p>Nothing in those five proofs mentions how <code>Fin</code> arithmetic works – no
+unfolding to <code>Nat</code> and a <code>% 12</code>, no lemma names to look up. Exhaustive
+checking does not need to know <em>why</em> a law holds, only that it holds in
+every case. That is the bargain finiteness offers, and the rest of this file
+shows what you do when it is not on the table.</p>
+<p>Negation deserves a second look, because <code>Fin 12</code> contains no negative
+numbers and yet <code>-a</code> is perfectly well defined. The inverse of a shift is
+the shift that undoes it, which for a cyclic group means going the rest of
+the way around.</p>
+<blockquote>
+<p><strong>Checkpoint — inverses on a finite group.</strong> <code>Fin 12</code> has no negative
+values, so <code>-(3 : Fin 12)</code> must be one of <code>0 … 11</code>. <strong>Predict which one</strong>
+from <code>invRight</code> (<code>a + (-a) = 0</code>) before evaluating, and predict the second
+line from the same law.</p>
+</blockquote>
+<pre><code class="language-lean">#eval (-(3 : Fin 12))                    -- predict from invRight
+#eval ((3 : Fin 12) + (-(3 : Fin 12)))   -- predict from invRight
+</code></pre>
+<p>And now the torsor, by the same method – unavailable for ℚ – of exhaustive
+case analysis. <code>of_decide_eq_true rfl</code> checks every one of the 12, 144, or
+1728 cases and reports back. This is worth seeing once: for finite
+structures, “is this a theorem?” can be a decidable question, and Lean will
+simply answer it.</p>
+<pre><code class="language-lean">instance : Torsor (Fin 12) (Fin 12) where
+  groupG        := inferInstance
+  act           := (· + ·)
+  actId         := of_decide_eq_true rfl
+  actComp       := of_decide_eq_true rfl
+  actFree       := of_decide_eq_true rfl
+  actTransitive := of_decide_eq_true rfl
+
+#eval (3 : Fin 12) + (5 : Fin 12)   -- 8
+#eval (10 : Fin 12) + (5 : Fin 12)  -- 3 (wraps around)
+#eval (0 : Fin 12) + (7 : Fin 12)   -- 7
+</code></pre>
+<p>Freeness is the interesting axiom here. It says that the only shift leaving
+any hour unchanged is the zero shift – a 5-hour shift moves <em>every</em> position.
+Transitivity says you can get from any hour to any other by some shift. Taken
+together: the twelve positions are interchangeable, and all the structure
+lives in the shifts.</p>
+<p>Note that <code>eq_id_of_op_eq_self</code> would also have discharged <code>actFree</code> here,
+since the action <em>is</em> the group operation. We checked exhaustively instead,
+to show the decidable route while we have a finite type to show it on.</p>
+<h2 id="instance-2-ℚ-rational-numbers"><a class="header" href="#instance-2-ℚ-rational-numbers">Instance 2: ℚ (Rational Numbers)</a></h2>
+<p>The rational numbers form a torsor under themselves via addition.
+Every rational can be shifted to every other rational by adding an
+appropriate rational offset, and only 0 leaves any rational unchanged.</p>
+<p>This uses the <code>Group ℚ</code> instance from the groups lesson. Note that here we
+cannot appeal to <code>decide</code>: ℚ is infinite, so the proofs must be genuine
+arguments rather than exhaustive checks.</p>
+<p>And here the abstraction starts paying. <code>actFree</code> is not an argument about
+rationals at all – it is <code>eq_id_of_op_eq_self</code>, already proved above for
+every group. The whole field is the name of that theorem.</p>
+<pre><code class="language-lean">instance : Torsor Rat Rat where
+  groupG    := inferInstance
+  act       := (· + ·)
+  actId     := Rat.zero_add
+  actComp   := fun g h t =&gt; Rat.add_assoc g h t
+  actFree   := fun _ _ h =&gt; eq_id_of_op_eq_self h
+  actTransitive := fun t₁ t₂ =&gt; ⟨t₂ - t₁, Rat.sub_add_cancel⟩
+</code></pre>
+<h2 id="instance-3-the-rational-plane-with-points-and-vectors-as-distinct-types"><a class="header" href="#instance-3-the-rational-plane-with-points-and-vectors-as-distinct-types">Instance 3: The Rational Plane, With Points and Vectors as Distinct Types</a></h2>
+<p>The two instances above both use <em>the same type</em> for the group and for the
+set it acts on: <code>Torsor (Fin 12) (Fin 12)</code> and <code>Torsor Rat Rat</code>. That is
+convenient, and it is also exactly the thing a torsor is supposed to rule
+out. If positions and shifts are the same type, then <code>t₁ + t₂</code> typechecks –
+and “the sum of 3 o’clock and 5 o’clock” is not a thing. Nothing in the
+<em>axioms</em> is wrong; the <em>types</em> are simply too permissive to stop us writing
+nonsense.</p>
+<p>So for the plane we do it properly. We give the positions and the shifts
+distinct types, <code>Point2</code> and <code>Vector2</code>, even though both are <em>implemented</em>
+as a pair of rationals.</p>
+<pre><code class="language-lean">structure Vector2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+
+structure Point2 where
+  ofPair ::
+  toPair : Rat × Rat
+deriving DecidableEq
+</code></pre>
+<h3 id="reading-those-two-declarations"><a class="header" href="#reading-those-two-declarations">Reading Those Two Declarations</a></h3>
+<p>Three pieces of syntax, two of them new.</p>
+<p><code>ofPair ::</code> names the constructor. Without it the constructor would be
+<code>Vector2.mk</code>; with it we get <code>Vector2.ofPair</code>, which reads better at use
+sites and, more importantly, reads better in the proofs below where the
+constructor appears as a <em>function</em> being handed to <code>congrArg</code>.</p>
+<p><code>toPair : Rat × Rat</code> is the single field, so <code>v.toPair</code> is the pair inside
+<code>v</code>. A one-field structure is the standard way to say “same representation,
+different type”: <code>Vector2</code> and <code>Point2</code> have identical representations and
+are nonetheless unrelated types, which is precisely what we want.</p>
+<p><code>⟨…⟩</code> is the <em>anonymous constructor</em>, available for any structure. Writing
+<code>⟨(3, 4)⟩</code> means “build the expected structure from these fields”, with the
+expected type deciding which constructor is meant. So <code>Vector2.ofPair (3, 4)</code>
+and <code>(⟨(3, 4)⟩ : Vector2)</code> are the same value, and you will see both below:
+the explicit form where the type is not otherwise determined, the anonymous
+form inside instance fields where it is.</p>
+<p>One consequence of a one-field structure is worth stating because the proofs
+below rely on it silently. For any <code>v : Vector2</code>, the value
+<code>Vector2.ofPair v.toPair</code> <em>is</em> <code>v</code> – not merely equal to it, but the same
+term as far as Lean is concerned. (This is called eta for structures: taking
+a structure apart and putting it back together changes nothing.) That is why
+a proof of <code>Vector2.ofPair x = Vector2.ofPair v.toPair</code> counts as a proof of
+<code>Vector2.ofPair x = v</code>, which happens in every law we prove below.
+Next, printing. Lean does not know how to display our new types, so <code>#eval</code>
+would refuse. A <code>Repr</code> instance says how. Its one method, <code>reprPrec</code>, takes
+the value and a <em>precedence</em> – used by Lean to decide whether to parenthesize
+in a larger expression – and returns formatted output. We ignore the
+precedence (that is the <code>_</code>) and print the underlying pair tagged with the
+type it came from, so the <code>#eval</code>s below say what they mean.</p>
+<pre><code class="language-lean">instance : Repr Vector2 where reprPrec v _ := "Vector2 " ++ repr v.toPair
+instance : Repr Point2  where reprPrec p _ := "Point2 "  ++ repr p.toPair
+</code></pre>
+<h3 id="the-group-of-displacements"><a class="header" href="#the-group-of-displacements">The Group of Displacements</a></h3>
+<p><code>Vector2</code> needs to be a group, since that is what acts. Rather than redo the
+componentwise arithmetic, we <em>transport</em> the <code>Group (ℚ × ℚ)</code> instance from the
+previous lesson across the wrapper: each operation unwraps its arguments,
+defers to the pair instance, and wraps the result.</p>
+<p>Every law then follows from the corresponding law on pairs by <code>congrArg</code>, with
+<code>f</code> the constructor <code>Vector2.ofPair</code>. Read <code>idLeft</code> as the pattern: the pair
+instance supplies <code>Monoid.idLeft a.toPair</code>, an equation between <em>pairs</em>;
+applying the constructor to both sides lifts it to an equation between
+<code>Vector2</code>s; and structure eta makes the right-hand side <code>a</code> itself. No
+arithmetic is redone and no law is reproved.</p>
+<pre><code class="language-lean">instance : Group Vector2 where
+  op v w      := ⟨Monoid.op v.toPair w.toPair⟩
+  id          := ⟨Monoid.id⟩
+  inv v       := ⟨Group.inv v.toPair⟩
+  assoc a b c := congrArg Vector2.ofPair (Monoid.assoc a.toPair b.toPair c.toPair)
+  idLeft a    := congrArg Vector2.ofPair (Monoid.idLeft a.toPair)
+  idRight a   := congrArg Vector2.ofPair (Monoid.idRight a.toPair)
+  invLeft a   := congrArg Vector2.ofPair (Group.invLeft a.toPair)
+  invRight a  := congrArg Vector2.ofPair (Group.invRight a.toPair)
+</code></pre>
+<h3 id="the-torsor-of-points"><a class="header" href="#the-torsor-of-points">The Torsor of Points</a></h3>
+<p>Now the action: a displacement applied to a point yields a point. Note the
+type of <code>act</code> for this instance – <code>Vector2 → Point2 → Point2</code>. The two
+argument types are different, so the operands cannot be swapped and two
+points cannot be combined. That is the improvement over the instances above.</p>
+<p>All four laws are now one line each, and two of them are the general group
+theorems from the top of the file:</p>
+<ul>
+<li><code>actId</code> and <code>actComp</code> lift the pair laws with <code>congrArg</code>, as in the group
+instance just above.</li>
+<li><code>actFree</code> unwraps the hypothesis with <code>congrArg Point2.toPair</code> (the
+<em>field</em>, used as a function, going the other direction from the
+constructor), hands it to <code>eq_id_of_op_eq_self</code>, and wraps the conclusion
+back up. Notice that nothing in this step knows the entries are rationals.</li>
+<li><code>actTransitive</code> must <em>exhibit</em> a displacement, and <code>op_inv_op_cancel</code>
+says that <code>q</code> composed with the inverse of <code>p</code> is the one that works.</li>
+</ul>
+<pre><code class="language-lean">instance : Torsor Vector2 Point2 where
+  groupG        := inferInstance
+  act v p       := ⟨Monoid.op v.toPair p.toPair⟩
+  actId p       := congrArg Point2.ofPair (Monoid.idLeft p.toPair)
+  actComp v w p := congrArg Point2.ofPair (Monoid.assoc v.toPair w.toPair p.toPair)
+  actFree _v _p h :=
+    congrArg Vector2.ofPair (eq_id_of_op_eq_self (congrArg Point2.toPair h))
+  actTransitive p q :=
+    ⟨⟨Monoid.op q.toPair (Group.inv p.toPair)⟩,
+     congrArg Point2.ofPair (op_inv_op_cancel _ _)⟩
+</code></pre>
+<p>The outer <code>⟨_, _⟩</code> in <code>actTransitive</code> builds the <code>∃</code>: its first component is
+the displacement, its second the proof that this displacement works. The
+inner <code>⟨_⟩</code> builds the <code>Vector2</code>. Nested anonymous constructors are compact
+and take some getting used to; written out, the first component is
+<code>Vector2.ofPair (Monoid.op q.toPair (Group.inv p.toPair))</code>.
+The operations compute. Below, a displacement moves a point, and two
+displacements compose – with the types in the output showing which role each
+value plays.</p>
+<blockquote>
+<p><strong>Checkpoint — the action and the group operation are different
+operations.</strong> One of the two lines below combines a displacement with a
+point and the other combines two displacements. <strong>Predict both results and
+both type tags</strong> before evaluating, then say which law each line is an
+instance of.</p>
+</blockquote>
+<pre><code class="language-lean">#eval Torsor.act (Vector2.ofPair (3, 4)) (Point2.ofPair (1, 1))
+      -- Point2 (4, 5)
+
+#eval Monoid.op (Vector2.ofPair (3, 0)) (Vector2.ofPair (-2, 3))
+      -- Vector2 (1, 3): displacements compose, because they form a group
+</code></pre>
+<p>And the type distinction really is enforced. Rather than claim that in a
+comment, we can ask Lean. <code>#check_failure</code> succeeds exactly when the term it
+is given <strong>fails</strong> to typecheck, so the three commands below are live,
+machine-checked evidence that these expressions are rejected. Each reports
+the instance Lean looked for and could not find.</p>
+<pre><code class="language-lean">/- Points do not add: there is no `Monoid Point2`. -/
+#check_failure Monoid.op (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))
+
+/- A point is not a displacement: there is no `Torsor Point2 Point2`. -/
+#check_failure Torsor.act (Point2.ofPair (1, 1)) (Point2.ofPair (2, 2))
+
+/- The operands cannot be swapped: there is no `Torsor Vector2 Vector2`. -/
+#check_failure Torsor.act (Vector2.ofPair (3, 4)) (Vector2.ofPair (1, 1))
+</code></pre>
+<p>Each failure is reported as an inability to synthesize an instance – which
+is the type checker saying, correctly, that there is no such operation. This
+is what we bought with two wrapper types: the geometry that is meaningless is
+now unwritable rather than merely unintended.</p>
+<h2 id="reasoning-once-for-every-torsor"><a class="header" href="#reasoning-once-for-every-torsor">Reasoning Once, For Every Torsor</a></h2>
+<p>The two group theorems at the top of this file were about any <code>[Group α]</code>.
+Here is one about any <code>[Torsor G T]</code>, which is the real test of whether the
+class earns its keep.</p>
+<p><strong>Acting by a fixed group element is injective</strong>: if <code>g</code> moves <code>t₁</code> and <code>t₂</code>
+to the same place, then <code>t₁</code> and <code>t₂</code> were the same point. Intuitively,
+shifting the whole clock by five hours cannot make two different hours
+coincide, because you can always shift back.</p>
+<p>That intuition is the proof. Act by the inverse of <code>g</code> on both sides –
+<code>congrArg</code> again – then use <code>actComp</code> backwards to regroup each side into a
+single action, and <code>inv g</code> composed with <code>g</code> is the identity, which <code>actId</code>
+says moves nothing.</p>
+<p>Note what the proof does <em>not</em> mention: no <code>Fin</code>, no ℚ, no pairs, no
+<code>decide</code>, and not even <code>actFree</code> or <code>actTransitive</code>. It needs only two of the
+four axioms, so it holds for all three instances below and for any torsor
+anyone writes later.</p>
+<pre><code class="language-lean">theorem act_left_cancel {G T : Type} [tor : Torsor G T] (g : G) {t₁ t₂ : T}
+    (h : tor.act g t₁ = tor.act g t₂) : t₁ = t₂ :=
+  calc t₁
+      -- Pad with the identity action, which moves nothing.
+      = tor.act tor.groupG.id t₁                          := (tor.actId t₁).symm
+      -- The identity is `inv g` composed with `g`.
+    _ = tor.act (tor.groupG.op (tor.groupG.inv g) g) t₁   :=
+          congrArg (fun x =&gt; tor.act x t₁) (tor.groupG.invLeft g).symm
+      -- Split the composite action into two actions.
+    _ = tor.act (tor.groupG.inv g) (tor.act g t₁)         := tor.actComp _ _ _
+      -- Here is the hypothesis, under `act (inv g)`.
+    _ = tor.act (tor.groupG.inv g) (tor.act g t₂)         :=
+          congrArg (tor.act (tor.groupG.inv g)) h
+      -- Now run the same three steps backwards on `t₂`.
+    _ = tor.act (tor.groupG.op (tor.groupG.inv g) g) t₂   := (tor.actComp _ _ _).symm
+    _ = tor.act tor.groupG.id t₂                          :=
+          congrArg (fun x =&gt; tor.act x t₂) (tor.groupG.invLeft g)
+    _ = t₂                                                := tor.actId t₂
+</code></pre>
+<p>And now the payoff, which is the point of the whole lesson. Below, the same
+theorem is applied at two instances with completely different carriers. Note
+what is absent from both: any proof at all, only the theorem’s name.</p>
+<pre><code class="language-lean">example (g t₁ t₂ : Fin 12) (h : Torsor.act g t₁ = Torsor.act g t₂) : t₁ = t₂ :=
+  act_left_cancel g h
+
+example (v : Vector2) (p q : Point2) (h : Torsor.act v p = Torsor.act v q) : p = q :=
+  act_left_cancel v h
+</code></pre>
+<h2 id="what-the-torsor-abstraction-buys"><a class="header" href="#what-the-torsor-abstraction-buys">What the Torsor Abstraction Buys</a></h2>
+<p>All four axioms are machine-checked for all three instances – no <code>sorry</code>
+anywhere – so each instance is also computable and its operations run.</p>
+<p>The laws ensure that:</p>
+<ul>
+<li>Applying the identity doesn’t move anything</li>
+<li>Actions compose consistently</li>
+<li>Every point can reach every other point</li>
+<li>No non-identity element fixes any point</li>
+</ul>
+<p>One abstraction, and clocks, rationals, and the plane all satisfy it. The
+payoff is not a slogan here but three named theorems:
+<code>eq_id_of_op_eq_self</code> and <code>op_inv_op_cancel</code>, each proved once for every
+group and then used to discharge axioms at two instances, and
+<code>act_left_cancel</code>, proved once for every torsor and applied at two carriers
+with nothing in common. Reasoning done once about <code>Torsor G T</code> really does
+apply to every instance, whether the underlying set is finite or infinite,
+and whether or not the group and the set it acts on are the same type.</p>
+<h2 id="where-this-goes-next"><a class="header" href="#where-this-goes-next">Where This Goes Next</a></h2>
+<p>Separating <code>Point2</code> from <code>Vector2</code> fixed one of the two problems with the
+plane example. The other one remains, and it is in the class itself.
+Transitivity is stated as an <em>existence claim</em>:</p>
+<p><code>actTransitive : ∀ t₁ t₂ : T, ∃ g : G, act g t₁ = t₂</code></p>
+<p>Read that carefully: it says a displacement relating any two points <em>exists</em>.
+It does not give you one. The witness is buried inside a proof, so there is
+no operation to call, nothing to <code>#eval</code>, and no way to write “the vector from
+<code>p</code> to <code>q</code>” as an expression. Our instance happens to construct the witness
+explicitly, with <code>op_inv_op_cancel</code>, but the class cannot oblige an instance
+to, and cannot hand the witness back to a caller.</p>
+<p>The next lesson replaces that existential with an operation, <code>vsub : P → P → V</code>,
+which <em>computes</em> the displacement between two points. A proof that something
+exists becomes a function that produces it. That structure – distinct types
+for points and vectors, plus <code>vsub</code> – is an <em>affine space</em>, and it is a
+torsor with better ergonomics.</p>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<p>Each exercise carries a banner – <code>[id] · competency · tier · level · target</code>
+– and, where it asks you to build something, an <strong>acceptance check</strong>: paste
+it beneath your definition in your own file and it must succeed. <code>#guard</code> is
+silent on success and errors on failure, so the compiler is your grader. See
+<code>EXERCISE_CONVENTIONS.md</code> for the schema. Do every <strong>core</strong> exercise;
+<strong>stretch</strong> exercises go deeper and are optional.</p>
+<hr>
+<p><strong>[E12.1]</strong> · <em>decidability identification</em> · tier 1 · <strong>core</strong></p>
+<p>Instance 1 closed all four axioms by exhaustive checking; Instance 2 could
+not. For each proposition below, say <strong>whether <code>decide</code> can close it and
+why</strong> –
+is the domain finite, is the predicate decidable? – <em>before</em> checking. The
+judgment is the point, not the tool-use.</p>
+<p>(a) <code>∀ g t : Fin 7, g + t = t → g = 0</code>
+(b) <code>∀ t₁ t₂ : Fin 7, ∃ g : Fin 7, g + t₁ = t₂</code>
+(c) <code>∀ g t : Rat, g + t = t → g = 0</code></p>
+<pre><code class="language-lean">#guard ∀ g t : Fin 7, g + t = t → g = 0
+#guard ∀ t₁ t₂ : Fin 7, ∃ g : Fin 7, g + t₁ = t₂
+-- (c) has no check on purpose: say why `decide` cannot close it, and name
+--     the theorem in this file that settles it instead.
+</code></pre>
+<p>In one line each: what is <code>(a)</code> the freeness axiom <em>for</em>, and what is <code>(b)</code>?</p>
+<hr>
+<p><strong>[E12.2]</strong> · <em>type-directed derivation</em> · tier 1 · <strong>core</strong> · target <code>Torsor (Fin 7) (Fin 7)</code></p>
+<p>Days of the week are a torsor for the group of day-shifts. Build
+<code>instance : Group (Fin 7)</code> and <code>instance : Torsor (Fin 7) (Fin 7)</code>, following
+the <code>Fin 12</code> pattern in Instance 1. <em>First-step hint:</em> the group fields are
+<code>(· + ·)</code>, <code>0</code> and negation, and all four torsor axioms are
+<code>of_decide_eq_true rfl</code> because the type is finite. Effort: ~12 lines, no
+hand-written proof.</p>
+<pre><code class="language-lean">#guard (3 : Fin 7) + 5 = 1
+#guard ∀ g t : Fin 7, g + t = t → g = 0
+</code></pre>
+<p>Then say in one line what changes in your file if you replace <code>Fin 7</code> with
+<code>Nat</code>, and which axiom breaks first.</p>
+<hr>
+<p><strong>[E12.3]</strong> · <em>counterexample finding</em> · tier 1 · <strong>core</strong> · target <code>natNotTransitive</code></p>
+<p>A student claims <code>Nat</code> is a torsor for itself under addition, with
+<code>act := (· + ·)</code>. Transitivity fails. Find concrete <code>t₁ t₂ : Nat</code> for which
+<strong>no</strong> <code>g : Nat</code> satisfies <code>g + t₁ = t₂</code>, and encode the witness so the check
+<strong>succeeds</strong> – that is, phrase it as the inequality that must hold. A bounded
+<code>∀</code> over a literal list is decidable, which is what makes this checkable.</p>
+<pre><code class="language-lean">#guard ∀ g ∈ (List.range 20), g + 5 ≠ 3
+</code></pre>
+<p>Then answer in one line: is the failure in <code>actTransitive</code>, or does it
+actually start earlier, at <code>Group Nat</code>?</p>
+<hr>
+<p><strong>[E12.4]</strong> · <em>specification reading</em> · tier 1 (+ tier-3 reading) · <strong>core</strong> · target <code>UniqueDisplacementSpec</code></p>
+<p><code>act_left_cancel</code> cancels the <em>point</em>: from <code>act g t₁ = act g t₂</code> it concludes
+<code>t₁ = t₂</code>. Its companion cancels the <em>group element</em>: from
+<code>act g₁ t = act g₂ t</code> it should conclude <code>g₁ = g₂</code> – “the displacement
+between two points is unique.”</p>
+<p>Do <strong>not</strong> prove the general statement; read the provided proof of
+<code>act_left_cancel</code> above (tier 3) and say in two lines which axioms the
+companion would need instead. Then state the companion as a <code>Prop</code> and
+confirm it on a decidable instance:</p>
+<pre><code class="language-lean">-- def UniqueDisplacementSpec : Prop :=
+--   ∀ g₁ g₂ t : Fin 7, g₁ + t = g₂ + t → g₁ = g₂
+#guard ∀ g₁ g₂ t : Fin 7, g₁ + t = g₂ + t → g₁ = g₂
+</code></pre>
+<p>Which tier does the general statement live in, and which does the check?</p>
+<hr>
+<p><strong>[E12.5]</strong> · <em>type reading (free theorems)</em> · tier 2 · <strong>stretch</strong></p>
+<p>Read these two types and nothing else – no proofs, no instances:</p>
+<p><code>actTransitive : ∀ t₁ t₂ : T, ∃ g : G, act g t₁ = t₂</code>
+<code>vsub : P → P → V</code></p>
+<p>In three or four lines: what can a caller <em>do</em> with the second that it cannot
+do with the first? Your answer should explain why the file contains no
+<code>#eval</code> of a displacement computed from two points, even though Instance 3’s
+<code>actTransitive</code> plainly constructs one.</p>
+<hr>
+<p><strong>[E12.6]</strong> · <em>specification writing</em> · tier 1 · <strong>stretch</strong> · target <code>ZeroShiftSpec</code></p>
+<p>State, as a <code>Prop</code>, the specification <em>“translating a point by the zero
+displacement leaves it where it is”</em> for <code>Vector2</code> acting on <code>Point2</code>, then
+confirm it on instances. The zero displacement is <code>Monoid.id</code>, and the axiom
+that guarantees your spec is <code>actId</code>.</p>
+<pre><code class="language-lean">-- def ZeroShiftSpec : Prop :=
+--   ∀ p : Point2, Torsor.act (Monoid.id : Vector2) p = p
+#guard Torsor.act (Monoid.id : Vector2) (Point2.ofPair (3, 4))
+         = Point2.ofPair (3, 4)
+</code></pre>
+<p>Why can this one be <code>#guard</code>ed at all, when the ℚ facts in E13.1(c) could
+not? (Hint: look at what <code>deriving DecidableEq</code> bought us.)</p>
+<hr>
+<h3 id="coverage-audit"><a class="header" href="#coverage-audit">Coverage audit</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Competency</th><th>Exercises</th></tr>
+</thead>
+<tbody>
+<tr><td>specification writing</td><td>E13.6</td></tr>
+<tr><td>specification reading</td><td>E13.4</td></tr>
+<tr><td>type-directed derivation</td><td>E13.2</td></tr>
+<tr><td>counterexample finding</td><td>E13.3</td></tr>
+<tr><td>decidability identification</td><td>E13.1</td></tr>
+<tr><td>type reading (free theorems)</td><td>E13.5</td></tr>
+</tbody>
+</table>
+</div>
+<p>Six of six competencies, two tiers, one counterexample item, four core and
+two stretch. The tier-3 content (E13.4) is <em>reading</em> a provided proof, never
+authoring one.</p>
+<pre><code class="language-lean">end Torsors
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E11_Groups.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E13_AffineSpace.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E11_Groups.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E13_AffineSpace.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

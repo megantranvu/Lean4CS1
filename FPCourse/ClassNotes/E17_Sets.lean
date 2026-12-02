@@ -90,10 +90,16 @@ The brace notation `{1, 2, 3}` is built from two more primitive set operations,
 `insert` and the singleton `{·}` — `{1, 2, 3} = insert 1 (insert 2 {3})`. Both are
 still just membership predicates:
 
-The first proof below is `Iff.rfl`: the proof that *any* proposition implies
-itself, usable here only because `x ∈ insert a s` and `x = a ∨ x ∈ s` are the
-same proposition already — `insert a s`'s membership predicate is *defined*
-to be `fun x => x = a ∨ s x`, so there's nothing to prove, just unfold.
+Recall `Iff.intro : (a → b) → (b → a) → (a ↔ b)` builds an `↔` from two
+implications, one each way, and `.mp`/`.mpr` take one back apart. `Iff.rfl
+: a ↔ a` is the reflexive case — both directions are just the identity
+function, `Iff.intro (fun h => h) (fun h => h)` — so it proves *any*
+proposition equivalent to itself, the `↔` counterpart of plain `rfl` for `=`.
+
+The first proof below is `Iff.rfl`, usable here only because `x ∈ insert a s`
+and `x = a ∨ x ∈ s` are the same proposition already — `insert a s`'s
+membership predicate is *defined* to be `fun x => x = a ∨ s x`, so there's
+nothing to prove, just unfold.
 @@@ -/
 
 -- insert a s : Set α  (= fun x => x = a ∨ s x) -- adds a to s
@@ -187,23 +193,49 @@ Because sets are membership predicates, every set operation corresponds to a
 propositional connective — some *construct* a set from scratch (the first
 four rows, already met above), the rest *combine* sets that already exist.
 
-| Set operation | Logical meaning | Notation |
+Two columns below trace that correspondence to different depths. *Logical
+meaning* unfolds only the operator named on the left, exactly one level, by
+its own immediate definition — which may still mention `∈` (membership
+itself is not yet unfolded) or another named set operator. *Fully unfolded*
+keeps substituting, including what `∈` itself means for a `Set` — namely
+`x ∈ s` **is** `s x`, applying the membership predicate — until no set
+notation is left at all: only `∧`, `∨`, `¬`, `→`, `↔`, `∀`, and bare
+predicate applications like `s x` remain.
+
+Because of that, the two columns agree only for `∅`, `Set.univ`, and `{a}`
+— the three rows whose own definition never mentions `∈` or another
+operator in the first place. Every other row needs at least one more step:
+`s ∩ t`'s own definition already reaches `x ∈ s ∧ x ∈ t`, but reaching
+`s x ∧ t x` means additionally unfolding what `∈` means.
+
+| Set operation | Logical meaning | Fully unfolded |
 |--------------|----------------|---------|
-| `∅` (empty set) | `False` | `∅` |
-| `Set.univ` (universal set) | `True` | `Set.univ` |
-| `insert a s` (insert) | `x = a ∨ s x` | `insert` |
-| `{a}` (singleton) | `x = a` | `{a}` |
-| `s ∩ t` (intersection) | `s x ∧ t x` | `∩` |
-| `s ∪ t` (union) | `s x ∨ t x` | `∪` |
-| `sᶜ` (complement) | `¬ s x` | `ᶜ` |
-| `s \ t` (difference) | `s x ∧ ¬ t x` | `\` |
-| `s ⊆ t` (subset) | `∀ x, s x → t x` | `⊆` |
-| `s ⊇ t` (superset) | `∀ x, t x → s x`, i.e. `t ⊆ s` | `⊇` |
-| `s ⊂ t` (strict subset) | `(∀ x, s x → t x) ∧ s ≠ t` | `⊂` |
-| `s ⊃ t` (strict superset) | `(∀ x, t x → s x) ∧ s ≠ t` | `⊃` |
-| `s = t` (equality) | `∀ x, s x ↔ t x` | `=` |
-| `s ×ˢ t` (product) | `fun (a, b) => s a ∧ t b` | `×ˢ` |
-| `𝒫 s` (powerset) | `fun x => x ⊆ s` | `𝒫` |
+| `∅` (empty set) | `False` | `False` |
+| `Set.univ` (universal set) | `True` | `True` |
+| `insert a s` (insert) | `x = a ∨ x ∈ s` | `x = a ∨ s x` |
+| `{a}` (singleton) | `x = a` | `x = a` |
+| `s ∩ t` (intersection) | `x ∈ s ∧ x ∈ t` | `s x ∧ t x` |
+| `s ∪ t` (union) | `x ∈ s ∨ x ∈ t` | `s x ∨ t x` |
+| `sᶜ` (complement) | `¬ (x ∈ s)` | `¬ s x` |
+| `s \ t` (difference) | `x ∈ s ∧ ¬ (x ∈ t)` | `s x ∧ ¬ t x` |
+| `s ⊆ t` (subset) | `∀ x, x ∈ s → x ∈ t` | `∀ x, s x → t x` |
+| `s ⊇ t` (superset) | `t ⊆ s` | `∀ x, t x → s x` |
+| `s ⊂ t` (strict subset) | `s ⊆ t ∧ ¬ (t ⊆ s)` | `(∀ x, s x → t x) ∧ ¬ (∀ x, t x → s x)` |
+| `s ⊃ t` (strict superset) | `t ⊂ s` | `(∀ x, t x → s x) ∧ ¬ (∀ x, s x → t x)` |
+| `s = t` (equality) | `∀ x, x ∈ s ↔ x ∈ t` | `∀ x, s x ↔ t x` |
+| `s ×ˢ t` (product) | `fun (a, b) => a ∈ s ∧ b ∈ t` | `fun (a, b) => s a ∧ t b` |
+| `𝒫 s` (powerset) | `fun x => x ⊆ s` | `fun x => ∀ a, x a → s a` |
+
+Two rows don't fit that otherwise-mechanical pattern. `s ⊇ t` and `s ⊃ t`
+name *another operator* (`⊆`, or `⊂` itself) rather than `∈` at their own
+one-level step, so getting to the fully unfolded form takes an extra
+substitution beyond just unfolding `∈` — `⊆` itself has to be unfolded too.
+And `s = t`'s row is the one entry where neither column is a definitional
+unfolding at all: `=` does not unfold into `∧`/`∨`/`¬` the way the others
+do (it is not even a propositional connective). `∀ x, x ∈ s ↔ x ∈ t` is
+`Set.ext_iff`, and what the detailed walkthrough below proves `=` is
+*equivalent to*, using two new principles — not a substitution any `rfl`
+can see through.
 
 Read `s ⊆ t` aloud: "for every `x`, if `x` belongs to `s` then `x` belongs to `t`."
 `s ∩ t = s ∪ t` would mean that for every `x`, `x ∈ s ∧ x ∈ t` iff
@@ -328,8 +360,13 @@ is *function extensionality*: two functions (sets, recall, are functions)
 are equal exactly when they agree on every input — the only way to prove an
 equality between two sets without already having one. `propext : (P ↔ Q) →
 P = Q` is *propositional extensionality*: two propositions are equal exactly
-when they're equivalent. And `h ▸ e`, for `h : a = b`, rewrites `a` to `b`
-in the type of `e` — the term-mode counterpart of the `rw` tactic.
+when they're equivalent. `funext` is a theorem — Lean proves it from the more
+primitive `Quot.sound`, via a quotient-type encoding of functions — but
+`propext` cannot be derived from anything more basic at all; it is itself
+one of the handful of core axioms Lean adds beyond its type theory (`#print
+axioms propext` shows it depends on no others, because it *is* one). And
+`h ▸ e`, for `h : a = b`, rewrites `a` to `b` in the type of `e` — the
+term-mode counterpart of the `rw` tactic.
 @@@ -/
 
 -- ⊂, unlike the five above, is not definitional: ⊆ gives no `≠`, so this

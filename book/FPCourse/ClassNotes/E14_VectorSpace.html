@@ -1,0 +1,585 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Vector Spaces: Modules Over a Field - CS6501, Fall 2026</title>
+
+
+        <!-- Custom HTML head -->
+        <!-- Link previews.  Without these, Facebook and the rest fall back to the page
+             <title>, which on the cover is the single word "Cover". -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="CS6501, Fall 2026">
+        <meta property="og:title" content="Software Logic">
+        <meta property="og:description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+        <meta property="og:image" content="https://kevinsullivan.github.io/Lean4CS1/og-cover.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="2400">
+        <meta property="og:image:height" content="1260">
+        <meta property="og:image:alt" content="Title page: Software Logic, Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia, CS6501-010, Fall 2026.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="description" content="Intellectual Control, Assurance, and Accountability in the Era of Agentic Software Engineering and Autoformalized Mathematics. Kevin Sullivan, University of Virginia.">
+
+        <meta name="description" content="CS6501, Fall 2026">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../issue-box-a202b338.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-ea988f7b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-17a981eb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CS6501, Fall 2026</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/kevinsullivan/Lean4CS1" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <pre><code class="language-lean">import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Real.Basic
+</code></pre>
+<h1 id="vector-spaces-modules-over-a-field"><a class="header" href="#vector-spaces-modules-over-a-field">Vector Spaces: Modules Over a Field</a></h1>
+<h2 id="what-vector-spaces-are-linear-combinations-and-dimension"><a class="header" href="#what-vector-spaces-are-linear-combinations-and-dimension">What Vector Spaces Are: Linear Combinations and Dimension</a></h2>
+<p>A <em>vector space</em> is an algebraic structure that lets you add elements
+together and scale them by numbers from a field (like ℚ or ℝ). The key
+idea is <em>linearity</em>: the operations are simple, predictable, and compose
+in a way that lets you reason about high-dimensional geometry using
+low-dimensional intuitions.</p>
+<p>More formally, a vector space <code>V</code> over a field <code>F</code> is:</p>
+<ul>
+<li>An abelian (commutative) group under addition, with identity <code>0</code></li>
+<li>A scalar multiplication operation <code>• : F → V → V</code> for <code>f : F</code> and <code>v : V</code></li>
+<li>Compatibility laws that ensure scalar multiplication “respects” both
+the field structure and the vector space structure</li>
+</ul>
+<p>Vector spaces are the language of linear algebra: every line, plane,
+or hyperplane you’ve encountered is a vector space. The span of a set
+of vectors is a vector space. The kernel of a linear map is a vector
+space. The central concept of <em>linear independence</em> and <em>dimension</em>
+emerge naturally from the structure.</p>
+<p>In today’s lesson, we formalize vector spaces using Lean’s standard library
+definitions. Rather than re-implementing everything from scratch, we’ll
+leverage mathlib’s <code>Field</code> typeclass for scalars and the <code>Module</code> typeclass,
+which bundles the vector space operations and laws together in Lean’s
+modern typeclass system.</p>
+<h2 id="why-use-mathlib-here"><a class="header" href="#why-use-mathlib-here">Why Use Mathlib Here?</a></h2>
+<p>Previous lessons (E11–E13) built custom typeclasses to understand structure.
+Here, we shift strategy: Lean’s mathlib has mature, battle-tested definitions
+of fields and modules. Rather than re-derive everything, we leverage them.</p>
+<p>This is realistic: in practice, you build custom types for <em>new</em> problems,
+but reuse standard library abstractions for well-understood mathematics.</p>
+<p>The Module typeclass is exactly what we need: a vector space is a module
+over a field. Mathlib’s instances automatically handle 1D, 2D, 3D, etc.
+without requiring you to re-prove the axioms for each dimension.</p>
+<p><strong>The payoff</strong>: one theorem about modules instantly applies to ℚ, ℚ², ℚ³,
+spaces of polynomials, and infinite-dimensional Hilbert spaces—anywhere
+the Module structure holds.</p>
+<h2 id="why-vector-spaces-matter"><a class="header" href="#why-vector-spaces-matter">Why Vector Spaces Matter</a></h2>
+<p>Vector spaces unify a hundred different-looking problems into a single
+framework:</p>
+<ul>
+<li>Solutions to systems of linear equations</li>
+<li>Probability distributions (if you drop the “must be positive” constraint)</li>
+<li>Images and filters in computer graphics</li>
+<li>Quantum states in quantum mechanics</li>
+<li>Gradients and optimization in machine learning</li>
+</ul>
+<p>The structure is so fundamental that once you understand one vector space,
+you understand them all.</p>
+<pre><code class="language-lean">namespace VectorSpaces
+</code></pre>
+<h2 id="vector-space-instances-in-leans-mathlib"><a class="header" href="#vector-space-instances-in-leans-mathlib">Vector Space Instances in Lean’s Mathlib</a></h2>
+<p>Mathlib has a mature definition of this structure, but it pays to be precise
+about what it is <em>called</em>, because a reasonable expectation turns out to be
+wrong: <strong>mathlib has no <code>VectorSpace</code> typeclass.</strong> Looking for one is a dead
+end. There is only <code>Module</code>.</p>
+<p><code>Module R M</code> says that <code>M</code> is a module over the semiring <code>R</code>: <code>M</code> is an
+additive commutative group, and <code>R</code> acts on it by a scalar multiplication
+satisfying the usual compatibility laws.</p>
+<p>A vector space is then not a separate structure but a <em>special case</em> of that
+one: <code>Module K V</code> where the scalars <code>K</code> form a field. “Vector space” is
+vocabulary for that situation rather than a class to instantiate, so there is
+nothing additional to declare. If you have a <code>Module</code> and your scalars are a
+field, you already have a vector space, and every <code>Module</code> lemma applies to
+it unchanged.</p>
+<p>What the field assumption adds is that non-zero scalars become invertible, so
+a scaling can be undone. That is what gives vector spaces bases and a
+well-defined dimension, which modules in general may lack.</p>
+<p>The key operations are:</p>
+<ul>
+<li><code>+ : V → V → V</code> (addition)</li>
+<li><code>• : F → V → V</code> (scalar multiplication, written with the <code>•</code> symbol)</li>
+<li><code>0 : V</code> (additive identity)</li>
+<li><code>- : V → V</code> (negation)</li>
+</ul>
+<p>These come with laws bundled into the typeclasses <code>Add</code>, <code>SMul</code>, <code>Zero</code>, <code>Neg</code>,
+and the full <code>Module</code> structure.</p>
+<h2 id="instance-1-ℚ-as-a-vector-space-over-itself"><a class="header" href="#instance-1-ℚ-as-a-vector-space-over-itself">Instance 1: ℚ as a Vector Space Over Itself</a></h2>
+<p>The rational numbers ℚ form a vector space over themselves. Addition is
+ordinary rational addition, and scalar multiplication is ordinary rational
+multiplication. This is the simplest non-trivial example.</p>
+<p>In mathlib this instance is built-in: any field is a module over itself, and
+being a field, it is therefore a vector space over itself.</p>
+<p>Rather than assert that, we can ask Lean. The two <code>#check</code>s below are the
+whole content of “ℚ is a ℚ-vector space” – a <code>Module</code> instance plus the fact
+that the scalars are a field. There is no third <code>VectorSpace</code> instance to
+look for, which is the point made above.</p>
+<pre><code class="language-lean">/- ℚ is a module over itself... -/
+#check (inferInstance : Module Rat Rat)
+
+/- ...and ℚ is a field. Together: ℚ is a vector space over ℚ. -/
+#check (inferInstance : Field Rat)
+
+/- Basic operations in the 1D vector space ℚ -/
+#eval (2 : Rat) * (3 : Rat)  -- 6 (scalar multiplication)
+#eval (1 : Rat) * (5 : Rat)  -- 5 (identity element: 1 • v = v)
+#eval (2 : Rat) + (3 : Rat)  -- 5 (vector addition)
+</code></pre>
+<p>In a 1-dimensional space, any two vectors are linearly <em>dependent</em>: one is a
+scalar multiple of the other (or one is zero). This is true for ℚ: any rational
+q₁ can be expressed as <code>c * q₂</code> for some c, as long as q₂ ≠ 0.</p>
+<h2 id="naming-our-vector-types"><a class="header" href="#naming-our-vector-types">Naming Our Vector Types</a></h2>
+<p>Before the next two instances, a change of representation that matters for
+everything that follows. So far the vectors have <em>been</em> ℚ, and the obvious
+next step would be to let them be ℚ × ℚ. That works, and it is what mathlib’s
+generic product instance gives us for free – but it leaves the vectors of the
+plane with no name of their own, and <code>ℚ × ℚ</code> says nothing about what the pair
+is <em>for</em>.</p>
+<p>So we give them names: <code>Vector2</code> and <code>Vector3</code>. Lean offers two devices for
+“a new name for an existing representation”, and choosing between them is a
+real design decision rather than a formality.</p>
+<h3 id="def-or-structure"><a class="header" href="#def-or-structure"><code>def</code> or <code>structure</code>?</a></h3>
+<p>A <strong><code>structure</code></strong> with one field makes a genuinely <em>new</em> type. <code>Vector2</code> and
+<code>ℚ × ℚ</code> become unrelated, and so do two structures over the same
+representation. That is exactly what the torsors and affine space lessons
+need: <code>Point2</code> and <code>Vector2</code> are both pairs of rationals there, and the whole
+point is that <code>p + q</code> for two points must not typecheck.</p>
+<p>A <strong><code>def</code></strong> makes an <em>abbreviation that instance search will not see through</em>.
+<code>Vector2</code> is still definitionally <code>ℚ × ℚ</code>, so values pass back and forth
+freely, but Lean will not automatically apply a <code>ℚ × ℚ</code> instance to it.</p>
+<p>The cost of <code>structure</code> is that mathlib’s <code>Module ℚ (ℚ × ℚ)</code> instance genuinely
+does not apply to it – a different type needs its own instance – so the
+structure must be <em>transported</em> across the wrapper: define every operation,
+then invoke mathlib’s transport lemmas (<code>Function.Injective.addCommGroup</code> and
+<code>Function.Injective.module</code>, which take an injection into a known module and
+hand back the structure on the source). That is around twenty lines per type.</p>
+<p>The cost of <code>def</code> is that it buys no type safety at all. With
+<code>def Vector2 := ℚ × ℚ</code> and <code>def Point2 := ℚ × ℚ</code>, a <code>Point2</code> is accepted
+wherever a <code>Vector2</code> is expected, silently – the two are the same type wearing
+different names.</p>
+<p><strong>This lesson has no points.</strong> Its subject is vectors, there is no second role
+to confuse them with, and nothing here needs <code>p + q</code> to fail. So we take the
+cheap device and spend three lines instead of twenty:</p>
+<p><code>def Vector2 := ℚ × ℚ</code> plus two <code>inferInstanceAs</code> lines</p>
+<p>and mathlib’s product instance carries straight across by definitional
+equality. Where a second role <em>does</em> exist – <code>Point2</code> against <code>Vector2</code> in
+the affine lessons – <code>def</code> is not an option and <code>structure</code> is worth its
+twenty lines.</p>
+<p>The principle is worth naming, because it recurs: <strong>reach for the weakest
+device that does the job.</strong> A new type is a strong tool. It buys real
+guarantees and it costs real work, so spend it where there is a confusion to
+prevent, not by reflex.</p>
+<h2 id="instance-2-vector2-the-rational-plane"><a class="header" href="#instance-2-vector2-the-rational-plane">Instance 2: <code>Vector2</code>, the Rational Plane</a></h2>
+<p>The canonical 2-dimensional vector space over ℚ: the type, and the two
+instances pulled across from <code>ℚ × ℚ</code>.</p>
+<pre><code class="language-lean">def Vector2 := Rat × Rat
+
+instance : AddCommGroup Vector2 := inferInstanceAs (AddCommGroup (Rat × Rat))
+instance : Module Rat Vector2   := inferInstanceAs (Module Rat (Rat × Rat))
+</code></pre>
+<p><code>inferInstanceAs T</code> means “run instance search for <code>T</code>, and accept the result
+here.” The two types involved are definitionally equal, so the instance found
+for <code>ℚ × ℚ</code> <em>is</em> an instance for <code>Vector2</code>; all <code>inferInstanceAs</code> does is
+tell Lean where to look, since it will not unfold a <code>def</code> on its own while
+searching.</p>
+<p>Note what is absent: no operation definitions, no transport lemmas, no proofs.
+Not one module axiom is restated, because the instance is mathlib’s, unchanged.</p>
+<p>Watch the output of the <code>#eval</code>s below, though, because it reports on the
+bargain honestly. There is no <code>Vector2</code> tag on the results, and there cannot
+be: asking Lean <code>#check ((2, 3) : Vector2) + ((1, -1) : Vector2)</code> gets the
+answer <code>ℚ × ℚ</code>. The ascription is consumed during elaboration and the name
+does not survive it. <code>Vector2</code> is a label for the reader and a signpost for
+instance search; it is not a thing Lean carries around. Contrast the affine
+space lesson, where <code>#eval</code> prints <code>Vector2 (3, 0)</code> because there the name
+belongs to a real type with a real constructor.</p>
+<pre><code class="language-lean">#check (inferInstance : Module Rat Vector2)
+
+#eval ((2, 3) : Vector2) + ((1, -1) : Vector2)
+      -- (3, 2) -- componentwise addition; note: no `Vector2` tag
+
+#eval (1/2 : Rat) • ((2, 3) : Vector2)
+      -- (1, 3 / 2) -- scalar multiplication
+</code></pre>
+<p>Compare this with the affine space lesson, which hand-wrote componentwise
+arithmetic and proved each law. Here we wrote no operations and no proofs at
+all. The rational plane is our first “true” vector space: it has dimension 2,
+and linear combinations of two independent vectors (say <code>(1, 0)</code> and <code>(0, 1)</code>)
+span all of it.</p>
+<p>One caveat for later, when you write proofs about these types. Tactics do not
+see through a <code>def</code> any more than instance search does, so a <code>simp</code> aimed at a
+goal stated at <code>Vector2</code> reports no progress and needs the goal restated at
+<code>ℚ × ℚ</code> first. Term-mode proofs are unaffected – the elaborator unfolds
+definitions freely when checking a term against its type – which is one
+reason the proofs in this file are terms.</p>
+<h2 id="instance-3-vector3-3d-rational-space"><a class="header" href="#instance-3-vector3-3d-rational-space">Instance 3: <code>Vector3</code>, 3D Rational Space</a></h2>
+<p>The pattern extends to three dimensions without a new idea – which is the
+point of showing it. The representation is <code>ℚ × ℚ × ℚ</code>, mathlib’s product
+instances make that a module over ℚ, and the same two lines carry the
+structure across.</p>
+<pre><code class="language-lean">def Vector3 := Rat × Rat × Rat
+
+instance : AddCommGroup Vector3 := inferInstanceAs (AddCommGroup (Rat × Rat × Rat))
+instance : Module Rat Vector3   := inferInstanceAs (Module Rat (Rat × Rat × Rat))
+
+#eval ((1, 2, 3) : Vector3) + ((1, 1, 1) : Vector3)
+      -- (2, 3, 4) -- componentwise addition
+
+#eval (1/2 : Rat) • ((2, 4, 6) : Vector3)
+      -- (1, 2, 3) -- scalar multiplication
+</code></pre>
+<p>In 3D space, three linearly independent vectors (such as the standard basis
+<code>(1, 0, 0)</code>, <code>(0, 1, 0)</code>, <code>(0, 0, 1)</code>) span the whole space. This is the
+geometric foundation of 3D computer graphics, physics simulations, and much of
+applied mathematics.</p>
+<p>Note what the types do and do not prevent here. Adding a 2D vector to a 3D one
+is a type error, because <code>ℚ × ℚ</code> and <code>ℚ × ℚ × ℚ</code> are different types and our
+two names inherit that difference. But <code>Vector2</code> <em>is</em> <code>ℚ × ℚ</code>, so nothing
+stops a bare pair being used as a <code>Vector2</code>. That is the bargain we struck
+above: separation between the dimensions, none between a vector and its
+representation – indeed, as the <code>#check</code> above showed, not even a name that
+survives elaboration. In this lesson nothing needs the second kind, and the affine
+lessons, which do, pay for it with a <code>structure</code>.</p>
+<h2 id="vector-space-properties-from-mathlib"><a class="header" href="#vector-space-properties-from-mathlib">Vector Space Properties from Mathlib</a></h2>
+<p>Once we have the vector space structure in place, mathlib provides powerful
+theorems that hold automatically:</p>
+<ul>
+<li><strong>Distributivity</strong>: <code>s • (v + w) = s • v + s • w</code></li>
+<li><strong>Compatibility</strong>: <code>(s * t) • v = s • (t • v)</code></li>
+<li><strong>Identity</strong>: <code>1 • v = v</code></li>
+<li><strong>Zero properties</strong>: <code>0 • v = 0</code> and <code>s • 0 = 0</code></li>
+</ul>
+<p>These laws ensure that any computation we do with scalar multiplication and
+addition is consistent and well-defined.</p>
+<p>Unlike our custom formalization in the affine space lesson, we don’t need to
+re-prove these axioms for each instance. Mathlib’s generic instances handle
+the boilerplate, and we get the theorems “for free” as long as we build our
+instances from mathlib’s building blocks – which is exactly what the two
+<code>inferInstanceAs</code> lines above did. Naming our vector types cost us nothing at
+all here, because we chose the naming device that keeps the instances.</p>
+<h2 id="linear-maps-preview"><a class="header" href="#linear-maps-preview">Linear Maps (Preview)</a></h2>
+<p>In the full theory of vector spaces, we’re interested not just in the spaces
+themselves, but in <em>functions between them that preserve the structure</em>.</p>
+<p>A linear map <code>f : V → W</code> between vector spaces is one that satisfies:</p>
+<ul>
+<li><code>f (v₁ + v₂) = f v₁ + f v₂</code> (respects addition)</li>
+<li><code>f (s • v) = s • f v</code> (respects scalar multiplication)</li>
+</ul>
+<p>Linear maps are crucial because they let us translate geometric intuitions
+(rotation, projection, reflection) into algebraic calculations. The space of
+all linear maps from <code>V</code> to <code>W</code> is itself a vector space!</p>
+<p>Mathlib formalizes this through the <code>LinearMap</code> type, which bundles a function
+with proofs of linearity. We’ll explore linear maps more deeply in the next
+lesson.</p>
+<h3 id="an-example-a-shear-on-vector2"><a class="header" href="#an-example-a-shear-on-vector2">An Example: A Shear on <code>Vector2</code></a></h3>
+<p>Here is a concrete linear map on the rational plane we built above: the
+<em>shear</em> that slides each vector sideways by an amount equal to its height.</p>
+<p><code>(x, y) ↦ (x + y, y)</code></p>
+<p>The notation <code>V →ₗ[F] W</code> is mathlib’s for <code>LinearMap F V W</code>: the type of
+<em>bundled</em> linear maps, each one a function packaged together with proofs that
+it respects addition and scalar multiplication. So defining one is not just
+giving the function, <code>toFun</code>; it also means discharging those two obligations,
+here called <code>map_add'</code> and <code>map_smul'</code>.</p>
+<p>Each obligation is an equation between pairs, so <code>Prod.ext</code> reduces it to one
+equation per component. <code>map_add'</code> needs
+<code>(v₁ + w₁) + (v₂ + w₂) = (v₁ + v₂) + (w₁ + w₂)</code>, which is mathlib’s
+<code>add_add_add_comm</code>; its second component is <code>rfl</code>. <code>map_smul'</code> needs
+<code>s * v₁ + s * v₂ = s * (v₁ + v₂)</code>, which is <code>mul_add</code> read backwards.</p>
+<p>A remark on the <code>def</code> choice above, since this is where you would expect to
+pay for it. Tactics decline to unfold a <code>def</code>: a <code>simp</code> aimed at these goals
+reports making no progress, and would need the goal restated at <code>ℚ × ℚ</code> with
+<code>show</code> first. Term-mode proofs have no such trouble, because the <em>elaborator</em>
+does unfold definitions when it checks that a term has the required type. The
+bill arrives only if you reach for tactics.</p>
+<pre><code class="language-lean">def shear : Vector2 →ₗ[Rat] Vector2 where
+  toFun v := ((v.1 + v.2, v.2) : Rat × Rat)
+  map_add' _ _  := Prod.ext (add_add_add_comm _ _ _ _) rfl
+  map_smul' s v := Prod.ext (mul_add s v.1 v.2).symm rfl
+
+/- The map in action: the vector (3, 4) slides right by 4. -/
+#eval shear ((3, 4) : Vector2)                                 -- (7, 4)
+</code></pre>
+<p>Because the linearity proofs are part of the value, the two laws are not
+claims we have to check input by input; they hold for <em>all</em> inputs, and we can
+ask Lean for them by name. The <code>#eval</code>s illustrate; the <code>example</code>s prove.</p>
+<pre><code class="language-lean">#eval shear (((1, 2) : Vector2) + ((3, 4) : Vector2))          -- (10, 6)
+#eval shear ((1, 2) : Vector2) + shear ((3, 4) : Vector2)      -- (10, 6)
+
+#eval shear ((2 : Rat) • ((1, 2) : Vector2))                   -- (6, 4)
+#eval (2 : Rat) • shear ((1, 2) : Vector2)                     -- (6, 4)
+
+example (v w : Vector2) : shear (v + w) = shear v + shear w :=
+  shear.map_add v w
+
+example (s : Rat) (v : Vector2) : shear (s • v) = s • shear v :=
+  shear.map_smul s v
+</code></pre>
+<p>One consequence of linearity worth noticing: every linear map must send <code>0</code> to
+<code>0</code>, since <code>f 0 = f (0 • 0) = 0 • f 0 = 0</code>. Mathlib has this as <code>map_zero</code>.</p>
+<pre><code class="language-lean">example : shear 0 = 0 := shear.map_zero
+</code></pre>
+<p>That rules out maps you might otherwise call “linear” from school algebra. The
+translation <code>(x, y) ↦ (x + 1, y)</code> sends <code>(0, 0)</code> to <code>(1, 0)</code>, so no amount of
+cleverness will produce the <code>map_add'</code> and <code>map_smul'</code> proofs for it: it is
+<em>affine</em>, not linear, which is exactly the distinction the affine space lesson
+was drawing. Lines through the origin are linear; lines in general are not.</p>
+<h2 id="from-concrete-to-abstract"><a class="header" href="#from-concrete-to-abstract">From Concrete to Abstract</a></h2>
+<p>What we’ve done here is take concrete types (ℚ itself, and our own <code>Vector2</code>
+and <code>Vector3</code> over pairs and triples of rationals) and shown that they’re all
+instances of an abstract algebraic concept (a module over a field, aka a
+vector space). This is the power of abstraction: write a theorem once, and it
+applies to infinitely many instances.</p>
+<p>For example, suppose we prove:
+<code>theorem span_of_two_independent_vecs (v w : V) (hind : ¬ LinearDependent (v, w)) :     Submodule.span ℚ {v, w} = ⊤</code></p>
+<p>This theorem holds for <em>any</em> vector space V over ℚ (or any field). We don’t
+need to re-prove it for ℚ², ℚ³, spaces of polynomials, or any other instance.
+The abstraction pays dividends.</p>
+<h2 id="the-big-picture"><a class="header" href="#the-big-picture">The Big Picture</a></h2>
+<p>Vector spaces are fundamental to modern mathematics and science. They appear in:</p>
+<ul>
+<li><strong>Linear algebra</strong>: systems of equations, eigenvalues, matrix decompositions</li>
+<li><strong>Functional analysis</strong>: infinite-dimensional spaces, Hilbert spaces, operators</li>
+<li><strong>Differential geometry</strong>: tangent spaces, differential forms</li>
+<li><strong>Quantum mechanics</strong>: state spaces, observables, probability amplitudes</li>
+<li><strong>Machine learning</strong>: feature spaces, embeddings, neural network architectures</li>
+<li><strong>Signal processing</strong>: Fourier analysis, wavelets, compression</li>
+</ul>
+<p>By formalizing vector spaces, we’re equipping ourselves to reason rigorously
+about all of these domains. The structure is so universal that understanding
+it well pays off across the entire landscape of mathematical and computational
+practice.</p>
+<pre><code class="language-lean">end VectorSpaces
+</code></pre>
+<div class="issue-box">📝 <a href="https://github.com/kevinsullivan/Lean4CS1/issues/new">Report an issue</a> with this section</div>
+
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../FPCourse/ClassNotes/E13_AffineSpace.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../FPCourse/ClassNotes/E15_Theory_Impl_Proof.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../FPCourse/ClassNotes/E13_AffineSpace.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../FPCourse/ClassNotes/E15_Theory_Impl_Proof.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-3a6b472a.min.js"></script>
+        <script src="../../mermaid-init-0989cfd5.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

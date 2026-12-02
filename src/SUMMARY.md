@@ -76,6 +76,7 @@
 - [Graph Folds and Specification Validation](./FPCourse/ClassNotes/E16_GraphFold.md)
 - [Sets](./FPCourse/ClassNotes/E17_Sets.md)
 - [Sets: Library Proof Supplement](./FPCourse/ClassNotes/E17_Sets_LibraryProofs.md)
+- [Sets: Tactic Mode](./FPCourse/ClassNotes/E17_Sets_TacticMode.md)
 - [Relations](./FPCourse/ClassNotes/E18_Relations.md)
 
 ---
