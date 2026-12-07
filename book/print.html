@@ -52,7 +52,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a7699b25.js";
+            window.path_to_searchindex_js = "searchindex-359a1c86.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6406fcc.js"></script>
@@ -341,7 +341,7 @@
 <div><a class="cover-cta" href="#greetingss">Boot!</a></div>
 
     
-<div class="cover-status">Semper crescens · Commit <span class="cover-commit">482d82e</span></div>
+<div class="cover-status">Semper crescens · Commit <span class="cover-commit">851b8cc</span></div>
 
   </div>
 
@@ -10847,15 +10847,34 @@ namespace E18
 </code></pre>
 <h1 id="relations"><a class="header" href="#relations">Relations</a></h1>
 <p>In <a href="#sets">Sets</a>, membership was a proposition about one element.
-Relations use a proposition about two elements.</p>
-<p>A <em>relation</em> between types <code>α</code> and <code>β</code> is a predicate on pairs:</p>
+Relations use a proposition about two or more elements.</p>
+<p>In traditional mathematics, a relation on a sequence of sets, <code>S1, S2, ..., Sn</code>, is a set of tuples from the product set, <code>S1 × S2 × ... × Sn</code>. Under
+this definition, a relation on just one set is a set of 1-tuples, one for
+each element of the set. This tuple set is isomorphic to the original set,
+and mathematicians are generally satisfied to ignore this distinction as a
+technicality.</p>
+<p>In the type theory of Lean and related proof assistants, we generally
+represent a set as a (membership) predicate on the values of one member
+type. We now generalize to n-ary relations, representing them as predicates
+with n type parameters.</p>
+<p>A particularly important case is where <code>n = 2</code>. We call such relations
+<em>binary</em> relations. If the two types are distinct, we obtain <em>heterogeneous</em>
+relations; and if the same, <em>homogeneous</em>. The homogeneous case is an
+especially important case, as such relations are <em>composable</em>.</p>
+<p>A binary relation between types <code>α</code> and <code>β</code> is thus a predicate on pairs:</p>
 <pre><code class="language-lean">abbrev Rel (α β : Type*) := α → β → Prop
 </code></pre>
 <p>A term <code>r : Rel α β</code> applied to <code>a : α</code> and <code>b : β</code> gives a proposition
-<code>r a b</code>: the claim that <code>a</code> and <code>b</code> are related.</p>
-<p>A set <code>Set α</code> is a unary predicate. A binary relation <code>Rel α β</code> can also be
-viewed as a set of pairs, <code>Set (α × β)</code>, by testing a pair <code>(a, b)</code> with <code>r a b</code>.
-When the two argument types are the same, <code>Rel α α</code> is a <em>homogeneous relation</em>.</p>
+<code>r a b</code>: the claim that <code>a</code> and <code>b</code> are related. Viewed through the tuple
+definition above, <code>r</code> is equally a set of pairs, <code>Set (α × β)</code>, tested by
+applying <code>r</code> to the components of a pair <code>(a, b)</code>.</p>
+<p>Finally, the major emphasis in this chapter is on the formal definition of
+properties of relations, of binary relations more specifically, and of
+homogeneous binary relations in particular. You have already learned that
+such a relation can have the property of being single valued. Such a
+relation then represents a function, for which, given a first “input”
+argument, <code>a</code>, there is never more than one distinct second element, <code>b</code>,
+with the pair satisfying the membership predicate.</p>
 <pre><code class="language-lean">-- A binary relation is a curried predicate.
 abbrev Rel (α β : Type*) := α → β → Prop
 
@@ -10898,22 +10917,41 @@ def RelReflexive (r : Rel α α) : Prop := ∀ a, r a a
 -- Symmetric: if a is related to b then b is related to a
 def RelSymmetric (r : Rel α α) : Prop := ∀ a b, r a b → r b a
 
+-- Antisymmetric: if a is related to b and b is related to a, they're equal
+def RelAntisymmetric (r : Rel α α) : Prop := ∀ a b, r a b → r b a → a = b
+
+-- Asymmetric: if a is related to b, then b is never related to a
+def RelAsymmetric (r : Rel α α) : Prop := ∀ a b, r a b → ¬ r b a
+
 -- Transitive: r a b and r b c implies r a c
 def RelTransitive (r : Rel α α) : Prop := ∀ a b c, r a b → r b c → r a c
 
--- An equivalence relation satisfies all three:
+-- An equivalence relation satisfies reflexivity, symmetry, and transitivity:
 def Equivalence' (r : Rel α α) : Prop :=
   RelReflexive r ∧ RelSymmetric r ∧ RelTransitive r
 
--- ≤ on Nat is reflexive and transitive but not symmetric:
+-- ≤ on Nat is reflexive and transitive but not symmetric. Rather than just
+-- citing Nat.le_refl and Nat.le_trans, these proofs build the witnesses
+-- directly: Nat.le is itself an inductive type with constructors `refl` and
+-- `step`, so reflexivity is just the constructor, and transitivity recurses
+-- on the proof that b ≤ c, exactly as Nat.le_trans does internally.
 example : RelReflexive (· ≤ · : Rel Nat Nat) :=
-  fun a =&gt; Nat.le_refl a
+  fun _ =&gt; Nat.le.refl
 
 example : RelTransitive (· ≤ · : Rel Nat Nat) :=
-  fun _ _ _ =&gt; Nat.le_trans
+  fun a _ _ hab hbc =&gt;
+    hbc.rec (motive := fun c _ =&gt; a ≤ c) hab (fun _ ih =&gt; ih.step)
 
 example : ¬ RelSymmetric (· ≤ · : Rel Nat Nat) :=
   fun h =&gt; absurd (h 0 1 (Nat.zero_le 1)) (by decide)
+
+-- ≤ on Nat is antisymmetric: a ≤ b and b ≤ a forces a = b
+example : RelAntisymmetric (· ≤ · : Rel Nat Nat) :=
+  fun _ _ =&gt; Nat.le_antisymm
+
+-- &lt; on Nat is asymmetric: a &lt; b rules out b &lt; a
+example : RelAsymmetric (· &lt; · : Rel Nat Nat) :=
+  fun _ _ =&gt; Nat.lt_asymm
 
 -- = on Nat is an equivalence relation:
 example : Equivalence' (· = · : Rel Nat Nat) :=
@@ -10945,6 +10983,71 @@ this instance chaining <code>1 ≤ 2</code> and <code>2 ≤ 3</code>, then check
 <strong>Predict</strong> this bundle — <code>2 = 2</code> and (<code>2 = 3 → 3 = 2</code>) — then check.</p>
 </blockquote>
 <pre><code class="language-lean">#eval decide ((2 : Nat) = 2 ∧ ((2 : Nat) = 3 → (3 : Nat) = 2))   -- predict first
+</code></pre>
+<h2 id="orders"><a class="header" href="#orders">Orders</a></h2>
+<p>A homogeneous relation that is reflexive, antisymmetric, and transitive is
+called a <em>partial order</em> — “partial” because two elements need not be
+comparable at all. If, in addition, <em>every</em> pair of elements is comparable
+(one relates to the other, possibly both when they’re equal), the order is
+<em>total</em> (also called <em>linear</em>). <code>≤</code> on <code>Nat</code> is total: any two natural
+numbers are comparable. Divisibility, <code>∣</code>, on <code>Nat</code> is only partial: <code>2</code>
+and <code>3</code> are each unrelated to the other.</p>
+<pre><code class="language-lean">def RelPartialOrder (r : Rel α α) : Prop :=
+  RelReflexive r ∧ RelAntisymmetric r ∧ RelTransitive r
+
+def RelTotalOrder (r : Rel α α) : Prop :=
+  RelPartialOrder r ∧ ∀ a b, r a b ∨ r b a
+
+-- ≤ on Nat is a partial order, and in fact total:
+example : RelPartialOrder (· ≤ · : Rel Nat Nat) :=
+  ⟨fun _ =&gt; Nat.le.refl,
+   fun _ _ =&gt; Nat.le_antisymm,
+   fun a _ _ hab hbc =&gt; hbc.rec (motive := fun c _ =&gt; a ≤ c) hab (fun _ ih =&gt; ih.step)⟩
+
+example : RelTotalOrder (· ≤ · : Rel Nat Nat) :=
+  ⟨⟨fun _ =&gt; Nat.le.refl,
+    fun _ _ =&gt; Nat.le_antisymm,
+    fun a _ _ hab hbc =&gt; hbc.rec (motive := fun c _ =&gt; a ≤ c) hab (fun _ ih =&gt; ih.step)⟩,
+   Nat.le_total⟩
+
+-- ∣ on Nat is a partial order but not total: 2 and 3 are incomparable
+example : ¬ RelTotalOrder (· ∣ · : Rel Nat Nat) :=
+  fun ⟨_, htotal⟩ =&gt;
+    (htotal 2 3).elim (fun h =&gt; absurd h (by decide)) (fun h =&gt; absurd h (by decide))
+</code></pre>
+<blockquote>
+<p><strong>Checkpoint — totality.</strong> <code>RelTotalOrder r</code> adds <code>∀ a b, r a b ∨ r b a</code> to a partial
+order. <strong>Predict</strong> whether <code>2 ∣ 3</code> or <code>3 ∣ 2</code> holds — neither should — then check.</p>
+</blockquote>
+<pre><code class="language-lean">#eval decide (¬ ((2 : Nat) ∣ 3) ∧ ¬ ((3 : Nat) ∣ 2))   -- predict first (⇒ ∣ is not total)
+</code></pre>
+<p>A <em>well-founded</em> order has no infinite strictly descending chain
+<code>a0, a1, a2, ...</code> with <code>a0</code> “above” <code>a1</code> “above” <code>a2</code>, and so on forever.
+Equivalently (and this is how Lean’s library states it), every element is
+<em>accessible</em>: reachable by only finitely many descending steps from
+“below.” <code>&lt;</code> on <code>Nat</code> is well-founded — you cannot step down from a natural
+number forever, since <code>0</code> has nothing below it. <code>&lt;</code> on <code>Int</code>, by contrast,
+is <em>not</em> well-founded: <code>0 &gt; -1 &gt; -2 &gt; ...</code> descends forever.</p>
+<p>Well-foundedness is exactly the property that makes recursion well-defined.
+When you write a recursive function, Lean must rule out the possibility
+that it unfolds forever on some input — a definition that compiles but never
+finishes would make every type inhabited (from <code>False</code>, trivially) and
+collapse the logic. Lean’s termination checker works by finding a
+<em>measure</em>: a function from the argument(s) to some type equipped with a
+well-founded relation (<code>Nat</code> and <code>&lt;</code> by default), together with a proof
+that the measure strictly decreases on every recursive call. Structural
+recursion (recursing on a smaller constructor argument, as with <code>List</code> or
+<code>Nat</code>) is just the common case where this measure and its well-foundedness
+proof are inferred automatically; <code>termination_by</code> and <code>decreasing_by</code> let
+you supply them yourself when the recursion is not structural. Either way,
+the well-founded relation is <em>why</em> the recursive call is on strictly
+smaller input than the one you started with, so the chain of calls cannot
+descend forever and must reach a base case.</p>
+<pre><code class="language-lean">def RelWellFounded (r : Rel α α) : Prop := WellFounded r
+
+-- &lt; on Nat is well-founded: this is exactly what licenses recursion that
+-- decreases a Nat-valued measure, e.g. structural recursion on Nat itself.
+example : RelWellFounded (· &lt; · : Rel Nat Nat) := Nat.lt_wfRel.wf
 </code></pre>
 <h2 id="relational-composition-and-image"><a class="header" href="#relational-composition-and-image">Relational composition and image</a></h2>
 <p><em>Composition</em> of relations: following <code>r</code> and then <code>s</code> relates <code>a</code> to <code>c</code>
@@ -11047,11 +11150,12 @@ same way:</p>
 <p>Why is the general <code>IsOrder (· ≤ ·)</code> statement itself <strong>not</strong> <code>decide</code>-checkable?</p>
 <hr>
 <p><strong>[E18.4]</strong> · <em>type reading (free theorems)</em> · tier 2 · <strong>stretch</strong></p>
-<h2 id="look-at-the-type-of-relcomp-namely-rel-α-β--rel-β-γ--rel-α-γ-polymorphic-in-α-β-γ-why-does-the-definition-quantify-over-a-bridging-b--β-what-would-the-composition-mean-if-β-were-empty-give-a-different-definition-with-the-same-type-to-show-that-the-type-alone-does-not-require-composition-this-echoes-the-free-theorems-of-week-7-72-no-code-to-submit"><a class="header" href="#look-at-the-type-of-relcomp-namely-rel-α-β--rel-β-γ--rel-α-γ-polymorphic-in-α-β-γ-why-does-the-definition-quantify-over-a-bridging-b--β-what-would-the-composition-mean-if-β-were-empty-give-a-different-definition-with-the-same-type-to-show-that-the-type-alone-does-not-require-composition-this-echoes-the-free-theorems-of-week-7-72-no-code-to-submit">Look at the type of <code>relComp</code>, namely <code>Rel α β → Rel β γ → Rel α γ</code>, polymorphic
+<p>Look at the type of <code>relComp</code>, namely <code>Rel α β → Rel β γ → Rel α γ</code>, polymorphic
 in <code>α</code>, <code>β</code>, <code>γ</code>. Why does the definition quantify over a bridging <code>b : β</code>?
 What would the composition mean if <code>β</code> were empty? Give a different definition
 with the same type to show that the type alone does not require composition.
-This echoes the free theorems of Week 7 (§7.2). No code to submit.</a></h2>
+This echoes the free theorems of Week 7 (§7.2). No code to submit.</p>
+<hr>
 <p><strong>[E18.5]</strong> · <em>specification writing + decidability identification</em> · tier 1 · <strong>stretch</strong> · target <code>IsPrefix</code></p>
 <p>Define the relation <code>IsPrefix : Rel (List α) (List α)</code> — <code>xs</code> is a prefix of <code>ys</code> when some
 <code>zs</code> extends it:</p>

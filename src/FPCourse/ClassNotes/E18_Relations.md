@@ -7,20 +7,43 @@ namespace E18
 # Relations
 
 In [Sets](./E17_Sets.md), membership was a proposition about one element.
-Relations use a proposition about two elements.
+Relations use a proposition about two or more elements.
 
-A *relation* between types `α` and `β` is a predicate on pairs:
+In traditional mathematics, a relation on a sequence of sets, `S1, S2, ...,
+Sn`, is a set of tuples from the product set, `S1 × S2 × ... × Sn`. Under
+this definition, a relation on just one set is a set of 1-tuples, one for
+each element of the set. This tuple set is isomorphic to the original set,
+and mathematicians are generally satisfied to ignore this distinction as a
+technicality.
+
+In the type theory of Lean and related proof assistants, we generally
+represent a set as a (membership) predicate on the values of one member
+type. We now generalize to n-ary relations, representing them as predicates
+with n type parameters.
+
+A particularly important case is where `n = 2`. We call such relations
+*binary* relations. If the two types are distinct, we obtain *heterogeneous*
+relations; and if the same, *homogeneous*. The homogeneous case is an
+especially important case, as such relations are *composable*.
+
+A binary relation between types `α` and `β` is thus a predicate on pairs:
 
 ```lean
 abbrev Rel (α β : Type*) := α → β → Prop
 ```
 
 A term `r : Rel α β` applied to `a : α` and `b : β` gives a proposition
-`r a b`: the claim that `a` and `b` are related.
+`r a b`: the claim that `a` and `b` are related. Viewed through the tuple
+definition above, `r` is equally a set of pairs, `Set (α × β)`, tested by
+applying `r` to the components of a pair `(a, b)`.
 
-A set `Set α` is a unary predicate. A binary relation `Rel α β` can also be
-viewed as a set of pairs, `Set (α × β)`, by testing a pair `(a, b)` with `r a b`.
-When the two argument types are the same, `Rel α α` is a *homogeneous relation*.
+Finally, the major emphasis in this chapter is on the formal definition of
+properties of relations, of binary relations more specifically, and of
+homogeneous binary relations in particular. You have already learned that
+such a relation can have the property of being single valued. Such a
+relation then represents a function, for which, given a first "input"
+argument, `a`, there is never more than one distinct second element, `b`,
+with the pair satisfying the membership predicate.
 ```lean
 -- A binary relation is a curried predicate.
 abbrev Rel (α β : Type*) := α → β → Prop
@@ -67,22 +90,41 @@ def RelReflexive (r : Rel α α) : Prop := ∀ a, r a a
 -- Symmetric: if a is related to b then b is related to a
 def RelSymmetric (r : Rel α α) : Prop := ∀ a b, r a b → r b a
 
+-- Antisymmetric: if a is related to b and b is related to a, they're equal
+def RelAntisymmetric (r : Rel α α) : Prop := ∀ a b, r a b → r b a → a = b
+
+-- Asymmetric: if a is related to b, then b is never related to a
+def RelAsymmetric (r : Rel α α) : Prop := ∀ a b, r a b → ¬ r b a
+
 -- Transitive: r a b and r b c implies r a c
 def RelTransitive (r : Rel α α) : Prop := ∀ a b c, r a b → r b c → r a c
 
--- An equivalence relation satisfies all three:
+-- An equivalence relation satisfies reflexivity, symmetry, and transitivity:
 def Equivalence' (r : Rel α α) : Prop :=
   RelReflexive r ∧ RelSymmetric r ∧ RelTransitive r
 
--- ≤ on Nat is reflexive and transitive but not symmetric:
+-- ≤ on Nat is reflexive and transitive but not symmetric. Rather than just
+-- citing Nat.le_refl and Nat.le_trans, these proofs build the witnesses
+-- directly: Nat.le is itself an inductive type with constructors `refl` and
+-- `step`, so reflexivity is just the constructor, and transitivity recurses
+-- on the proof that b ≤ c, exactly as Nat.le_trans does internally.
 example : RelReflexive (· ≤ · : Rel Nat Nat) :=
-  fun a => Nat.le_refl a
+  fun _ => Nat.le.refl
 
 example : RelTransitive (· ≤ · : Rel Nat Nat) :=
-  fun _ _ _ => Nat.le_trans
+  fun a _ _ hab hbc =>
+    hbc.rec (motive := fun c _ => a ≤ c) hab (fun _ ih => ih.step)
 
 example : ¬ RelSymmetric (· ≤ · : Rel Nat Nat) :=
   fun h => absurd (h 0 1 (Nat.zero_le 1)) (by decide)
+
+-- ≤ on Nat is antisymmetric: a ≤ b and b ≤ a forces a = b
+example : RelAntisymmetric (· ≤ · : Rel Nat Nat) :=
+  fun _ _ => Nat.le_antisymm
+
+-- < on Nat is asymmetric: a < b rules out b < a
+example : RelAsymmetric (· < · : Rel Nat Nat) :=
+  fun _ _ => Nat.lt_asymm
 
 -- = on Nat is an equivalence relation:
 example : Equivalence' (· = · : Rel Nat Nat) :=
@@ -114,6 +156,77 @@ example : Equivalence' (· = · : Rel Nat Nat) :=
 > **Predict** this bundle — `2 = 2` and (`2 = 3 → 3 = 2`) — then check.
 ```lean
 #eval decide ((2 : Nat) = 2 ∧ ((2 : Nat) = 3 → (3 : Nat) = 2))   -- predict first
+```
+
+## Orders
+
+A homogeneous relation that is reflexive, antisymmetric, and transitive is
+called a *partial order* — "partial" because two elements need not be
+comparable at all. If, in addition, *every* pair of elements is comparable
+(one relates to the other, possibly both when they're equal), the order is
+*total* (also called *linear*). `≤` on `Nat` is total: any two natural
+numbers are comparable. Divisibility, `∣`, on `Nat` is only partial: `2`
+and `3` are each unrelated to the other.
+```lean
+def RelPartialOrder (r : Rel α α) : Prop :=
+  RelReflexive r ∧ RelAntisymmetric r ∧ RelTransitive r
+
+def RelTotalOrder (r : Rel α α) : Prop :=
+  RelPartialOrder r ∧ ∀ a b, r a b ∨ r b a
+
+-- ≤ on Nat is a partial order, and in fact total:
+example : RelPartialOrder (· ≤ · : Rel Nat Nat) :=
+  ⟨fun _ => Nat.le.refl,
+   fun _ _ => Nat.le_antisymm,
+   fun a _ _ hab hbc => hbc.rec (motive := fun c _ => a ≤ c) hab (fun _ ih => ih.step)⟩
+
+example : RelTotalOrder (· ≤ · : Rel Nat Nat) :=
+  ⟨⟨fun _ => Nat.le.refl,
+    fun _ _ => Nat.le_antisymm,
+    fun a _ _ hab hbc => hbc.rec (motive := fun c _ => a ≤ c) hab (fun _ ih => ih.step)⟩,
+   Nat.le_total⟩
+
+-- ∣ on Nat is a partial order but not total: 2 and 3 are incomparable
+example : ¬ RelTotalOrder (· ∣ · : Rel Nat Nat) :=
+  fun ⟨_, htotal⟩ =>
+    (htotal 2 3).elim (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+```
+
+> **Checkpoint — totality.** `RelTotalOrder r` adds `∀ a b, r a b ∨ r b a` to a partial
+> order. **Predict** whether `2 ∣ 3` or `3 ∣ 2` holds — neither should — then check.
+```lean
+#eval decide (¬ ((2 : Nat) ∣ 3) ∧ ¬ ((3 : Nat) ∣ 2))   -- predict first (⇒ ∣ is not total)
+```
+
+A *well-founded* order has no infinite strictly descending chain
+`a0, a1, a2, ...` with `a0` "above" `a1` "above" `a2`, and so on forever.
+Equivalently (and this is how Lean's library states it), every element is
+*accessible*: reachable by only finitely many descending steps from
+"below." `<` on `Nat` is well-founded — you cannot step down from a natural
+number forever, since `0` has nothing below it. `<` on `Int`, by contrast,
+is *not* well-founded: `0 > -1 > -2 > ...` descends forever.
+
+Well-foundedness is exactly the property that makes recursion well-defined.
+When you write a recursive function, Lean must rule out the possibility
+that it unfolds forever on some input — a definition that compiles but never
+finishes would make every type inhabited (from `False`, trivially) and
+collapse the logic. Lean's termination checker works by finding a
+*measure*: a function from the argument(s) to some type equipped with a
+well-founded relation (`Nat` and `<` by default), together with a proof
+that the measure strictly decreases on every recursive call. Structural
+recursion (recursing on a smaller constructor argument, as with `List` or
+`Nat`) is just the common case where this measure and its well-foundedness
+proof are inferred automatically; `termination_by` and `decreasing_by` let
+you supply them yourself when the recursion is not structural. Either way,
+the well-founded relation is *why* the recursive call is on strictly
+smaller input than the one you started with, so the chain of calls cannot
+descend forever and must reach a base case.
+```lean
+def RelWellFounded (r : Rel α α) : Prop := WellFounded r
+
+-- < on Nat is well-founded: this is exactly what licenses recursion that
+-- decreases a Nat-valued measure, e.g. structural recursion on Nat itself.
+example : RelWellFounded (· < · : Rel Nat Nat) := Nat.lt_wfRel.wf
 ```
 
 ## Relational composition and image
@@ -249,6 +362,7 @@ in `α`, `β`, `γ`. Why does the definition quantify over a bridging `b : β`?
 What would the composition mean if `β` were empty? Give a different definition
 with the same type to show that the type alone does not require composition.
 This echoes the free theorems of Week 7 (§7.2). No code to submit.
+
 ---
 
 **[E18.5]** · *specification writing + decidability identification* · tier 1 · **stretch** · target `IsPrefix`
