@@ -189,8 +189,9 @@ theorem FriendlyAndWhiteA : FriendlyAndWhite A :=
 
 -- 12/2
 -- relation is predicate on pairs of elements from sets
--- properties of relations:
+-- example properties of relations:
 -- single valued (each element maps to at most one element)
+-- reflexive, symmetric, transitive...
 
 -- diff between abbrev and def:
 -- abbrev is like a type alias, it doesn't create a new type
@@ -216,3 +217,21 @@ inductive ID : Person → Nat → Prop where
 
 example : ¬ (ID Joe 3) :=
   fun h => nomatch h
+
+
+-- 12/7
+-- framing lemmas / axioms - things that are not allowed to change in a program
+-- daphne - programming language for writing provably correct programs
+
+-- relations - set of pairs, any subset of the universal set of pairs
+-- other properties of relations:
+-- antisymmetric - if (a,b) and (b,a) are in the relation, then a = b
+-- ex: ≤ is antisymmetric, because if a ≤ b and b ≤ a, then a = b
+-- asymmetric - if (a,b) is in the relation, then (b,a) is not in the relation
+-- ex: < is asymmetric, because if a < b, then b < a is not true
+
+-- partial order - a relation that is reflexive, antisymmetric, and transitive
+-- ex: subset is a partial order on sets
+-- it is reflexive because every set is a subset of itself
+-- it is antisymmetric because if A ⊆ B and B ⊆ A, then A = B
+-- it is transitive because if A ⊆ B and B ⊆ C, then A ⊆ C
